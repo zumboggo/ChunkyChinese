@@ -1,3 +1,4 @@
+import {intertitleAudio} from './intertitleAudio'
 import {intertitlePages,usesIntertitles} from './intertitlePages'
 import ComicPanel from './comic/ComicPanel'
 import PixelScene from './pixel/PixelScene'
@@ -100,7 +101,7 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
   const listen=async(text:string)=>{
    setAudioModeStatus('Listening…');setAudioPlaying(true)
    setSpeaking(current.type==='say'&&current.actor!=='I')
-   try{await playAudioModeLine({text,line:pack.chinese?.lines[text],chinese:activeAudio.chinese,english:activeAudio.english,pause:audioModeOptions.englishPause,volume:voiceVolume,signal,onAudio:a=>{sound.current=a}})}
+   try{await playAudioModeLine({...(intertitles&&current?.type!=='choice'?intertitleAudio(text,pack.chinese?.lines[text],pageIndex):{text,line:pack.chinese?.lines[text]}),chinese:activeAudio.chinese,english:activeAudio.english,pause:audioModeOptions.englishPause,volume:voiceVolume,signal,onAudio:a=>{sound.current=a}})}
    finally{if(!signal.aborted){setAudioPlaying(false);setSpeaking(false)}}
   }
   void (async()=>{
@@ -118,7 +119,7 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
      }
      if(!signal.aborted)latest.current.advance(option.id)
     }else{
-     if(autoPlay&&(!intertitles||pageIndex===0))await listen(current.text??'')
+     if(autoPlay)await listen(current.text??'')
      else await waitForAudioMode(audioModeOptions.readingSeconds*1000,signal)
      if(!signal.aborted)latest.current.advance(null)
     }
@@ -233,7 +234,7 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
   if(!text){setAudioPlaying(false);setSpeaking(false);return}
   const controller=new AbortController();slideAudioController.current=controller
   setError('');setAudioPlaying(true);setSpeaking(npc&&current?.type==='say'&&current.actor!=='I')
-  void playAudioModeLine({text,line:pack.chinese?.lines[text],chinese:activeAudio.chinese||!autoPlay,english:activeAudio.english,pause:audioModeOptions.englishPause,volume:voiceVolume,signal:controller.signal,onAudio:a=>{sound.current=a}})
+  void playAudioModeLine({...(intertitles&&current?.type!=='choice'?intertitleAudio(text,pack.chinese?.lines[text],pageIndex):{text,line:pack.chinese?.lines[text]}),chinese:activeAudio.chinese||!autoPlay,english:activeAudio.english,pause:audioModeOptions.englishPause,volume:voiceVolume,signal:controller.signal,onAudio:a=>{sound.current=a}})
    .catch(e=>{if(!controller.signal.aborted)setError(e instanceof Error?e.message:String(e))})
    .finally(()=>{if(slideAudioController.current===controller){slideAudioController.current=null;setAudioPlaying(false);setSpeaking(false)}})
  }
@@ -246,7 +247,7 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
  const hasReveal=!!pixelShot||(!pixelPilot&&(!pack.presentation?.animationLabels.length||animationBeats.has(state.cursor)))
  const withinPassage=current.type==='choice'?0:(imageActive||pixelActive?pages.length:pageIndex)/(pages.length+(hasReveal?1:0))
  const completion=state.ended?100:Math.min(99.9,100*(passageIndex+withinPassage)/Math.max(1,readingPositions.length))
- const navigation=<>{reading&&<button className="reading-previous" aria-label="Previous sentence" onClick={()=>back()} disabled={encounter===1&&!progress.steps.length&&(!intertitles||(!imageActive&&pageIndex===0))}>‹</button>}{(autoPlay||intertitles)&&!imageActive&&<button className="audio-play" aria-label={audioPlaying?"Pause audio":intertitles?"Play passage audio":"Play audio"} title="Play / pause (Space)" onClick={()=>play()}>{audioPlaying?'Pause':<PlayIcon/>}</button>}<button data-next disabled={busy} onClick={()=>void advance(null)}>{busy?'Action playing…':'Continue →'}</button></>
+ const navigation=<>{reading&&<button className="reading-previous" aria-label="Previous sentence" onClick={()=>back()} disabled={encounter===1&&!progress.steps.length&&(!intertitles||(!imageActive&&pageIndex===0))}>‹</button>}{(autoPlay||intertitles)&&!imageActive&&<button className="audio-play" aria-label={audioPlaying?"Pause audio":intertitles?"Play slide audio":"Play audio"} title="Play / pause (Space)" onClick={()=>play()}>{audioPlaying?'Pause':<PlayIcon/>}</button>}<button data-next disabled={busy} onClick={()=>void advance(null)}>{busy?'Action playing…':'Continue →'}</button></>
  return <div className={`animated-story story-modern${reading?' story-reading':''}${intertitles?' story-intertitles':''}`} data-reading-screen={reading?(imageActive?'image':pixelActive?'pixel':animationScreen?'animation':'text'):undefined} data-story-step={`${state.cursor}:${encounter}${pixelPilot?pixelActive?':pixel':':text':''}`} ref={root} onClick={event=>{
   if(busy||state.ended||current.type==='choice'||window.getSelection()?.toString())return;
   const target=event.target as HTMLElement;

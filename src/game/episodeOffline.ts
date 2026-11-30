@@ -1,3 +1,4 @@
+import {intertitleAudioMedia} from './animation/intertitleAudio'
 import {bundledCatalog,loadBundledEntry,type CatalogEntry} from './bundledLibrary'
 import {prepareOfflineAppShell} from '../flightOffline'
 
@@ -44,7 +45,7 @@ export async function downloadEpisodes(onProgress:(p:DownloadProgress)=>void,sig
   onProgress({done,total:catalog.length,title:entry.summary?.title??entry.id,failed:[...failed]})
   try{
    const release=await loadBundledEntry(entry,{requireStorage:true,signal})
-   for(const url of episodeMedia([entry,release.pack]))await media(url)
+   for(const url of episodeMedia([entry,release.pack,intertitleAudioMedia(release.pack)]))await media(url)
    done++
   }catch(error){if(signal.aborted)throw error;failed.push(entry.summary?.title??entry.id)}
  }

@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs'
+import {intertitleAudioMedia} from './animation/intertitleAudio'
 import {afterEach,beforeEach,expect,it,vi} from 'vitest'
 vi.mock('./bundledLibrary',()=>({bundledCatalog:[],loadBundledEntry:vi.fn()}))
 vi.mock('../flightOffline',()=>({prepareOfflineAppShell:vi.fn()}))
@@ -44,4 +46,13 @@ it('stops before another episode when cancelled and preserves saved files',async
  vi.mocked(loadBundledEntry).mockImplementationOnce(async()=>{controller.abort();throw Error('aborted')})
  await expect(downloadEpisodes(vi.fn(),controller.signal,catalog)).rejects.toThrow()
  expect(loadBundledEntry).toHaveBeenCalledTimes(1)
+})
+
+it('includes the matching slide recordings in an episode download',async()=>{
+ const pack=JSON.parse(readFileSync('public/stories/animated/supportive-22.json','utf8'))
+ vi.mocked(loadBundledEntry).mockResolvedValue({id:'one',created:'',pack} as never)
+ await downloadEpisodes(vi.fn(),new AbortController().signal,catalog.slice(0,1))
+ const clips=intertitleAudioMedia(pack)
+ expect(clips.length).toBeGreaterThan(0)
+ for(const clip of clips)expect(saved.has(import.meta.env.BASE_URL+clip)).toBe(true)
 })
