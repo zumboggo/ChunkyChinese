@@ -1,171 +1,206 @@
 {
   "repository": "https://github.com/zumboggo/Learningisfun",
-  "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7",
+  "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c",
   "files": [
     {
       "source": "functions/learning-content/src/story-engine.js",
       "target": "engine/story-engine.js",
-      "sha256": "9ce7ddd07f64d29286c89be3692cf3a93608dce8526ef5deb85a7185632cbc52"
+      "sha256": "9ce7ddd07f64d29286c89be3692cf3a93608dce8526ef5deb85a7185632cbc52",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/story-engine.d.ts",
       "target": "engine/story-engine.d.ts",
-      "sha256": "d33b4531138fb4c0029436a4b5c41555acfc78830608dc3ec539be0436efda32"
+      "sha256": "d33b4531138fb4c0029436a4b5c41555acfc78830608dc3ec539be0436efda32",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/acting-library.js",
       "target": "engine/acting-library.js",
-      "sha256": "b680c5d05de434545349d49073e1938c8450ac71ef8c4d971afe7f9a66b73eae"
+      "sha256": "b680c5d05de434545349d49073e1938c8450ac71ef8c4d971afe7f9a66b73eae",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/acting-library.d.ts",
       "target": "engine/acting-library.d.ts",
-      "sha256": "e36194f6cd89b3f6ecd3ae7c607e99187f4b1d34e368860467efc4c47bb0d92e"
+      "sha256": "e36194f6cd89b3f6ecd3ae7c607e99187f4b1d34e368860467efc4c47bb0d92e",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/scene-beats.js",
       "target": "engine/scene-beats.js",
-      "sha256": "2f042663335f7791938b45634e05ec7b3cfa210cab8dd8d52a67bf8201371066"
+      "sha256": "2f042663335f7791938b45634e05ec7b3cfa210cab8dd8d52a67bf8201371066",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/scene-beats.d.ts",
       "target": "engine/scene-beats.d.ts",
-      "sha256": "2d8cc0cc52d64d061a6a319a346563e7976cf747dce980b089f4f6796f6d6743"
+      "sha256": "2d8cc0cc52d64d061a6a319a346563e7976cf747dce980b089f4f6796f6d6743",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/character-builder.js",
       "target": "engine/character-builder.js",
-      "sha256": "9669ff0581da4d2b739d62951d303e925e7279f06cd3a257ae584d0dc9418983"
+      "sha256": "9669ff0581da4d2b739d62951d303e925e7279f06cd3a257ae584d0dc9418983",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "functions/learning-content/src/character-builder.d.ts",
       "target": "engine/character-builder.d.ts",
-      "sha256": "ab0ee3f1868573e401403999aa6bb5073273ef49b00ae2784f3742a025faa5cc"
+      "sha256": "ab0ee3f1868573e401403999aa6bb5073273ef49b00ae2784f3742a025faa5cc",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+    },
+    {
+      "source": "src/components/animated/classroom-art.ts",
+      "target": "components/classroom-art.ts",
+      "sha256": "c9c90a32699adab03cde74883a9a38c1f0115d6eb508f1da884c6f7d83c2caf9"
+    },
+    {
+      "source": "src/components/animated/kevin-art.ts",
+      "target": "components/kevin-art.ts",
+      "sha256": "eaa10a2a14835aabded2597d5b88c9e0488faa4de86e2cfb7b030b110e772a35"
     },
     {
       "source": "src/components/animated/AngleFace.tsx",
       "target": "components/AngleFace.tsx",
-      "sha256": "316546ded66daedb8b2d5249859fac8a1c63333d13d58736a5767ea6ec914fd7"
+      "sha256": "2cb4261427d858419b6ec3704bb0f7a8f65a096abe775adde3a47d5487c0142a"
     },
     {
       "source": "src/components/animated/character-angles.ts",
       "target": "components/character-angles.ts",
-      "sha256": "4bfbe9ad1d91bbdd26401dca3ed887f632167df90bbac34e47a5128f013bd4d3"
+      "sha256": "4bfbe9ad1d91bbdd26401dca3ed887f632167df90bbac34e47a5128f013bd4d3",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/acting-motion.ts",
       "target": "components/acting-motion.ts",
-      "sha256": "7b82dec960cf648ceb6a52ef52fce86cfc2f63d1c0930f236dfa02ab37a72227"
+      "sha256": "d6e1c19ca698c9ab08efee195cfab7ac696cf64cb060ab535d1068820594895d"
     },
     {
       "source": "src/components/animated/ActivityRunner.tsx",
       "target": "components/ActivityRunner.tsx",
-      "sha256": "4b7fbfce2a428451bb4d30e1c9d82765021ddba678994893d4207606ddd83d35"
+      "sha256": "4b7fbfce2a428451bb4d30e1c9d82765021ddba678994893d4207606ddd83d35",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/activity-motion.ts",
       "target": "components/activity-motion.ts",
-      "sha256": "8adda9e5e13d85be0900a077c52e78d14954e76508c16a1ec8eed4afd038dcee"
+      "sha256": "b1acd20a7364c292feaf94f3ccd5b14d183ff3e9484ce474efa46165d1b00d6b"
     },
     {
       "source": "src/components/animated/BackgroundLibrary.tsx",
       "target": "components/BackgroundLibrary.tsx",
-      "sha256": "e7fb537e3f2599bdf8ee87ac28a70b4c3e4edf28276c9b3421a923672587f514"
+      "sha256": "e7fb537e3f2599bdf8ee87ac28a70b4c3e4edf28276c9b3421a923672587f514",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/CartoonActor.tsx",
       "target": "components/CartoonActor.tsx",
-      "sha256": "4ef3bfb77783283c716e9bc64e836bdbacfc39a9de17c7b7778f49be6ac84505"
+      "sha256": "d1e31c92246d241d2cd09eddc4c5037f26cd35c238875c26f828d8992b7a9253"
     },
     {
       "source": "src/components/animated/RefinedFace.tsx",
       "target": "components/RefinedFace.tsx",
-      "sha256": "1ff1fe2e0ef70ef0a4d2aa82c5fc52d30bd64d5bf7144b1b64bd17a2572a67fc"
+      "sha256": "1ff1fe2e0ef70ef0a4d2aa82c5fc52d30bd64d5bf7144b1b64bd17a2572a67fc",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/KevinFace.tsx",
       "target": "components/KevinFace.tsx",
-      "sha256": "310c966d6f4807704b30f8a816df058f1e205592a1984061afd98d656c12fffe"
+      "sha256": "3475df6f6038278c0f7220fe44571d955400976f42682dce7577d1aa87bc4f61"
     },
     {
       "source": "src/components/animated/MountedActor.tsx",
       "target": "components/MountedActor.tsx",
-      "sha256": "86622c9afe9e80cbeafc31776da0d7940e6d47b0b4e892f04cceb21fd5baedec"
+      "sha256": "86622c9afe9e80cbeafc31776da0d7940e6d47b0b4e892f04cceb21fd5baedec",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/PuppetActor.tsx",
       "target": "components/PuppetActor.tsx",
-      "sha256": "8152abd076ad54607df5eb95dab3a3756b06e963fc080c696eb1eba75daee30f"
+      "sha256": "8152abd076ad54607df5eb95dab3a3756b06e963fc080c696eb1eba75daee30f",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/StoryStage.tsx",
       "target": "components/StoryStage.tsx",
-      "sha256": "d83bcd5577879d2dd7507ff671ba1f2d766896d5363aaceebef3928aad059361"
+      "sha256": "80a183d8b97a654bfa4b52414cbfc3c6f84f2abb00119e47a32b161d3baff8c5"
     },
     {
       "source": "src/components/animated/action-motion.ts",
       "target": "components/action-motion.ts",
-      "sha256": "0759225de33f579573e559f17e7788ea10855c555173b128b633d92c7f03fdf9"
+      "sha256": "7a54afc60bdcb965e28d531344ee579f76f69d368c0c966fbf3f6fe450b15c1d"
     },
     {
       "source": "src/components/animated/scene-motion.ts",
       "target": "components/scene-motion.ts",
-      "sha256": "9f8c85342be2190ff0afbd5caf94737bcae47e7668570e61f6022eb210df5395"
+      "sha256": "9f8c85342be2190ff0afbd5caf94737bcae47e7668570e61f6022eb210df5395",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/camera-framing.ts",
       "target": "components/camera-framing.ts",
-      "sha256": "b09f7eb32831321a6f14b41caf8f20e33d57f768489ec38171a81832b86ba39a"
+      "sha256": "b09f7eb32831321a6f14b41caf8f20e33d57f768489ec38171a81832b86ba39a",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/scene-sound.ts",
       "target": "components/scene-sound.ts",
-      "sha256": "7c113a6c67bcc8f3613c4008563c9ef657c96719e25c2e1cfb3493de606c8a88"
+      "sha256": "7c113a6c67bcc8f3613c4008563c9ef657c96719e25c2e1cfb3493de606c8a88",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/StoryAtmosphere.tsx",
       "target": "components/StoryAtmosphere.tsx",
-      "sha256": "dd037feac6e336dad1a4c545b46b33c6aad8db382c1b7adb81078c16cd3e3840"
+      "sha256": "dd037feac6e336dad1a4c545b46b33c6aad8db382c1b7adb81078c16cd3e3840",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/character-geometry.ts",
       "target": "components/character-geometry.ts",
-      "sha256": "509d017a407928cf19fa6d8ec597f30905e2fbd809b3d1ab376b2baab4013f3b"
+      "sha256": "be978ddcd60e5ab0a823f74256b6c10fcf40077ff8417eafa5708fee9f2940a9"
     },
     {
       "source": "src/components/animated/story-player.css",
       "target": "components/story-player.css",
-      "sha256": "1fda328f46794c9c7b4b4c86e06db0092e1cf05bed4aa0656eb7c78b8dd10d11"
+      "sha256": "1fda328f46794c9c7b4b4c86e06db0092e1cf05bed4aa0656eb7c78b8dd10d11",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/ActingLibrary.tsx",
       "target": "components/ActingLibrary.tsx",
-      "sha256": "47d3af471a4ccf9e6b3b85fb8a95f36c0b319d3389cf9341ef539230a37d0bb7"
+      "sha256": "47d3af471a4ccf9e6b3b85fb8a95f36c0b319d3389cf9341ef539230a37d0bb7",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/ActionLibrary.tsx",
       "target": "components/ActionLibrary.tsx",
-      "sha256": "c086ab1e3531e0ff68926d757a3ad295e54d729ac1f9f0458b549d2c1bb77d97"
+      "sha256": "c086ab1e3531e0ff68926d757a3ad295e54d729ac1f9f0458b549d2c1bb77d97",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/CharacterBuilder.tsx",
       "target": "components/CharacterBuilder.tsx",
-      "sha256": "eca77bf28e157e9c9b8f2f6b78686e95b60d868c31bd032577158e3a63ed40ba"
+      "sha256": "eca77bf28e157e9c9b8f2f6b78686e95b60d868c31bd032577158e3a63ed40ba",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/SceneBeatLibrary.tsx",
       "target": "components/SceneBeatLibrary.tsx",
-      "sha256": "8c1f64adb655b95b9dfdf29da0a7f76b2b5f00958df0543aef3f40912de47b74"
+      "sha256": "8c1f64adb655b95b9dfdf29da0a7f76b2b5f00958df0543aef3f40912de47b74",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/ChoiceWorkshop.tsx",
       "target": "components/ChoiceWorkshop.tsx",
-      "sha256": "56aaedd836ab1f43dc2da0255d975f33573e72f8bfc79c5a6094695d9ffa4c8a"
+      "sha256": "56aaedd836ab1f43dc2da0255d975f33573e72f8bfc79c5a6094695d9ffa4c8a",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     },
     {
       "source": "src/components/animated/authoring-tools.ts",
       "target": "components/authoring-tools.ts",
-      "sha256": "5fa5cf563357030cc0fb5ef458dc4e08a698aab9315955bc310dd857bee5e393"
+      "sha256": "5fa5cf563357030cc0fb5ef458dc4e08a698aab9315955bc310dd857bee5e393",
+      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     }
   ]
 }

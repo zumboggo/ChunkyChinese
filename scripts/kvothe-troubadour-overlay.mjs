@@ -8,7 +8,7 @@ export function kvotheTroubadourOverlay(content){
  replace('const refined=weedOptionA||', 'const refined=troubadour||weedOptionA||');
  replace('<path d="M 106 161', '{troubadour&&<KvotheCloak/>}<path d="M 106 161');
  replace('{weedOptionA?<WeedOptionAShirt/>', '{troubadour?<KvotheCostume/>:weedOptionA?<WeedOptionAShirt/>');
- replace('{kevin?<KevinFace', '{troubadour?<KvotheFace blink={blink} mouth={mouth} startled={startled} laughing={laughing} firm={firm} worried={worried} gazeX={gazeX} gazeY={gazeY}/>:kevin?<KevinFace');
+ replace('{identity?<AngleFace', '{troubadour?<KvotheFace blink={blink} mouth={mouth} startled={startled} laughing={laughing} firm={firm} worried={worried} gazeX={gazeX} gazeY={gazeY}/>:identity?<AngleFace');
  replace("longSleeves=suit||cardigan","longSleeves=troubadour||suit||cardigan");
  replace("const trouserBase=weedOptionA?","const trouserBase=troubadour?'#444a51':weedOptionA?");
  replace("const shoes=historical?","const shoes=troubadour?'#694336':historical?");

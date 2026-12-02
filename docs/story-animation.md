@@ -74,3 +74,9 @@ The additive `lms-lineup-angles-v2.json` and `wind-angles-v2.json` bundles are s
 Game → Chinese cast · angles and acting compares all twelve cues, cast swaps, front/three-quarter/profile, facing, full/close framing, held objects, pause and reduced motion. It uses cached Mandarin audio and interlinear text. Settings are local to this rehearsal; no student results are created. Practice & demonstrations → Chinese cast · Angles and acting v1 exercises Continue, both directions, held sword, contact and normal saved progress in the real player. This maintenance rehearsal has no teaser or classroom assignment.
 
 Limitations: props, contact, activities and held rests deliberately use stable front geometry; no rear views, new handoff mechanics, sitting upgrade or phoneme synchronization. Kvothe’s lute is a slung costume accessory, not a playable instrument. Versioned vector designs are part of the shared host runtime, so exported ZIPs require this runtime for these custom faces.
+
+## Grounded movement and continuous transitions (2026-12-02)
+
+The SVG renderer shares planted walking strides, scale-matched scenery travel, connected leg geometry, displayed-pose blending and interruption recovery with Learning is Fun. Eating utensils track the blended wrists. Existing scripts, saved routes and audio are unchanged; comic and Pebble presentations retain their own renderers.
+
+`game:sync -- --source=... --files=CartoonActor.tsx,StoryStage.tsx,...` can update a bounded set of shared files plus their dependencies. Omitted files retain their recorded upstream revision in the manifest. Ordinary `game:parity` verifies every file against its recorded revision; an explicit `--source` compares the working checkout and should use the same `--files` selection when comparing a partial upgrade. Full sync remains available when parser and studio changes are intended too.

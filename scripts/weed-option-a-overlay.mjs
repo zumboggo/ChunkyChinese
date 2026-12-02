@@ -5,7 +5,7 @@ export function weedOptionAOverlay(content){
  replace(" const finish=experiment===", " const weedOptionA=actorId==='Hyun'||/Weed|Lee Hyun|李贤/.test(character.name);\n const finish=experiment===");
  replace(" const palette=character.rig.palette||{},skin=finish?", " const palette=weedOptionA?{...character.rig.palette,skin:'#dcaf8e',hair:'#282b2a',shirt:'#526d6c',trim:'#718b86'}:character.rig.palette||{},skin=weedOptionA?palette.skin:finish?");
  replace("shirt=finish?", "shirt=weedOptionA?palette.shirt:finish?");
- replace("ink='#344048'", "ink=weedOptionA?'#202c32':'#344048'");
+ replace("ink=appearance.face==='kevin'?'#51473e':'#344048'", "ink=weedOptionA?'#202c32':appearance.face==='kevin'?'#51473e':'#344048'");
  replace("const trouserBase=", "const trouserBase=weedOptionA?'#263d49':");
  replace("const trousers=finish?", "const trousers=weedOptionA?trouserBase:finish?");
  replace("const handSkin=finish?", "const handSkin=weedOptionA?skin:finish?");
