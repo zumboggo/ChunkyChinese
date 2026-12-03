@@ -36,3 +36,13 @@ it('counts repeat listens and resets coverage so a seek cannot reuse an earlier 
   expect(second.listens.one).toBe(2)
   expect(second.completed).toEqual(['one'])
 })
+
+ it('preserves other lesson history when the selected story is retired', () => {
+  const storage = { getItem: () => JSON.stringify({ lessonId: 'listening-031', seconds: 100, ranges: [[0, 50]], completed: ['listening-001'], listens: { 'listening-001': 3 } }) }
+  const progress = readCourseProgress('test', ['listening-001', 'listening-002'], storage)
+  expect(progress.lessonId).toBe('listening-001')
+  expect(progress.seconds).toBe(0)
+  expect(progress.ranges).toEqual([])
+  expect(progress.completed).toEqual(['listening-001'])
+  expect(progress.listens['listening-001']).toBe(3)
+})

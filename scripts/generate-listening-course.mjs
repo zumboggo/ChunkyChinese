@@ -91,6 +91,6 @@ for (const lesson of lessons) {
 let existing = { lessons: [] }
 try { existing = JSON.parse(await fs.readFile(path.join(output, 'course-v1.json'), 'utf8')) } catch { /* First generation. */ }
 const generatedIds = new Set(manifest.lessons.map(lesson => lesson.id))
-manifest.lessons.push(...existing.lessons.filter(lesson => !generatedIds.has(lesson.id)))
+manifest.lessons.push(...existing.lessons.filter(lesson => !generatedIds.has(lesson.id) && !['listening-031', 'listening-032', 'listening-033'].includes(lesson.id)))
 await fs.writeFile(path.join(output, 'course-v1.json'), JSON.stringify(manifest, null, 2) + '\n')
 if (manifest.lessons.some(l => generatedIds.has(l.id) && !l.withinTarget)) throw new Error('Adjust lesson timing before publishing. Generated clips are cached; reruns do not regenerate them.')

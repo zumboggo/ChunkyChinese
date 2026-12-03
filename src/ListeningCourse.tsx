@@ -60,6 +60,22 @@ export default function ListeningCourse({ scope, onComplete }: Props) {
 
   useEffect(() => {
     let cancelled = false
+    // Retired story recordings must not survive explicit offline downloads.
+    if ('caches' in window) {
+      void caches.open(OFFLINE_CACHE).then(async cache => {
+        for (const request of await cache.keys()) {
+          const path = new URL(request.url).pathname
+          if (/\/listening-03[123]-[^/]+\.mp3$/.test(path)) await cache.delete(request)
+          if (path.endsWith('/listening/course-v1.json')) {
+            const response = await cache.match(request)
+            if (!response) continue
+            const manifest = await response.json()
+            manifest.lessons = manifest.lessons.filter((item: { id: string }) => ids.includes(item.id))
+            await cache.put(request, new Response(JSON.stringify(manifest), { headers: { 'Content-Type': 'application/json' } }))
+          }
+        }
+      }).catch(() => { /* Cache maintenance must not interrupt listening. */ })
+    }
     fetch(`${base}course-v1.json`).then(response => {
       if (!response.ok) throw new Error('The lesson recordings could not be loaded. Please try again when online.')
       return response.json()
