@@ -2799,5 +2799,155 @@
     "dialogueQuestion": "",
     "dialogueAnswer": "",
     "closing": []
+  },
+  {
+    "id": "moonlight-audio-007",
+    "theme": "lms-audio",
+    "title": "LMS Audio 7 · More Than He Asked For",
+    "objective": "Five words through meaningful story choices and quiet recall. Short answers are enough. Includes a bilingual retelling and an uninterrupted Chinese replay.",
+    "prerequisites": [
+      "moonlight-audio-006"
+    ],
+    "focus": [
+      {
+        "zh": "交易",
+        "en": "trade; transaction",
+        "sourceConcept": null
+      },
+      {
+        "zh": "帖子",
+        "en": "online post",
+        "sourceConcept": null
+      },
+      {
+        "zh": "确实",
+        "en": "indeed; truly",
+        "sourceConcept": null
+      },
+      {
+        "zh": "涨",
+        "en": "to rise (prices, amounts)",
+        "sourceConcept": null
+      },
+      {
+        "zh": "足够",
+        "en": "enough; sufficient",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "大家看着这个帖子。",
+      "en": "People looked at this post."
+    },
+    "ladder": [
+      {
+        "zh": "他确实有这些装备。",
+        "en": "He really did have this equipment."
+      },
+      {
+        "zh": "他想卖，别人想买。",
+        "en": "He wanted to sell, and others wanted to buy."
+      },
+      {
+        "zh": "他们想做这次交易。",
+        "en": "They wanted to make this transaction."
+      },
+      {
+        "zh": "只卖一件装备，钱就足够了。",
+        "en": "Selling just one piece of equipment would bring enough money."
+      },
+      {
+        "zh": "价格涨了。",
+        "en": "The price rose."
+      },
+      {
+        "zh": "然后，价格又涨了。",
+        "en": "Then the price rose again."
+      },
+      {
+        "zh": "可是，他还在睡觉。",
+        "en": "But he was still asleep."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
+  },
+  {
+    "id": "moonlight-audio-008",
+    "theme": "lms-audio",
+    "title": "LMS Audio 8 · A Game They Still Remember",
+    "objective": "Five words through meaningful story choices and quiet recall. Short answers are enough. Includes a bilingual retelling and an uninterrupted Chinese replay.",
+    "prerequisites": [
+      "moonlight-audio-007"
+    ],
+    "focus": [
+      {
+        "zh": "拥有",
+        "en": "to own; to possess",
+        "sourceConcept": null
+      },
+      {
+        "zh": "保证",
+        "en": "to guarantee; to assure",
+        "sourceConcept": null
+      },
+      {
+        "zh": "无聊",
+        "en": "boring; bored",
+        "sourceConcept": null
+      },
+      {
+        "zh": "好奇",
+        "en": "curious; curiosity",
+        "sourceConcept": null
+      },
+      {
+        "zh": "自然",
+        "en": "naturally; of course",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "以前，有人觉得帖子很无聊。",
+      "en": "Earlier, some people thought the post was boring."
+    },
+    "ladder": [
+      {
+        "zh": "可是，他们很好奇。",
+        "en": "But they were curious."
+      },
+      {
+        "zh": "有人保证，图片是真的。",
+        "en": "Someone guaranteed that the pictures were real."
+      },
+      {
+        "zh": "有些人没有足够的钱。",
+        "en": "Some people did not have enough money."
+      },
+      {
+        "zh": "有钱的人也想买。",
+        "en": "People with money wanted to buy too."
+      },
+      {
+        "zh": "他们以前很喜欢这个游戏。",
+        "en": "They used to like this game very much."
+      },
+      {
+        "zh": "自然也想看看这个帖子。",
+        "en": "Naturally they wanted to look at this post too."
+      },
+      {
+        "zh": "他们想拥有这个角色。",
+        "en": "They wanted to own this character."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
   }
 ]
