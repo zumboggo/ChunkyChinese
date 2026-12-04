@@ -13410,6 +13410,2139 @@
           "text": "He has chosen to put earning money first. Now the old game asks him to confirm the deletion. Next time, before he answers, another possibility occurs to him."
         }
       ]
+    },
+    {
+      "id": "moonlight-audio-005",
+      "title": "One Click Away",
+      "file": "moonlight-audio-005-15592407.mp3",
+      "seconds": 533.8869166666667,
+      "provider": "Offline Qwen3-TTS",
+      "voice": "Aiden / F003",
+      "format": "interactive-audio-story",
+      "segments": [
+        {
+          "startSeconds": 0.0,
+          "endSeconds": 7.640541666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Today, one click could erase years of effort. A short answer in your head is enough. Here are our five words."
+        },
+        {
+          "startSeconds": 7.940541666666666,
+          "endSeconds": 8.728416666666666,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "永远。"
+        },
+        {
+          "startSeconds": 9.028416666666667,
+          "endSeconds": 9.52425,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "forever."
+        },
+        {
+          "startSeconds": 9.52425,
+          "endSeconds": 10.52425,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 10.52425,
+          "endSeconds": 11.414250000000001,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "网站。"
+        },
+        {
+          "startSeconds": 11.714250000000002,
+          "endSeconds": 12.457458333333335,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a website."
+        },
+        {
+          "startSeconds": 12.457458333333335,
+          "endSeconds": 13.457458333333335,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 13.457458333333335,
+          "endSeconds": 14.448416666666668,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "图片。"
+        },
+        {
+          "startSeconds": 14.74841666666667,
+          "endSeconds": 16.421041666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a picture; an image."
+        },
+        {
+          "startSeconds": 16.421041666666667,
+          "endSeconds": 17.421041666666667,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 17.421041666666667,
+          "endSeconds": 18.3675,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "价格。"
+        },
+        {
+          "startSeconds": 18.6675,
+          "endSeconds": 19.570958333333333,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a price."
+        },
+        {
+          "startSeconds": 19.570958333333333,
+          "endSeconds": 20.570958333333333,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 20.570958333333333,
+          "endSeconds": 21.272333333333332,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要。"
+        },
+        {
+          "startSeconds": 21.572333333333333,
+          "endSeconds": 23.07283333333333,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "as long as; provided that."
+        },
+        {
+          "startSeconds": 23.07283333333333,
+          "endSeconds": 24.07283333333333,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 24.07283333333333,
+          "endSeconds": 46.617916666666666,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun has decided to stop playing his old game and earn money for his family. The screen asks whether he really wants to delete his account. His mouse is over yes. One click, and the character he has built will be gone. But just before his finger moves, he thinks of another way to let go."
+        },
+        {
+          "startSeconds": 46.91791666666666,
+          "endSeconds": 53.79991666666666,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Bring back the person he plays in the game. Recall “my character.”"
+        },
+        {
+          "startSeconds": 53.79991666666666,
+          "endSeconds": 59.79991666666666,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 59.79991666666666,
+          "endSeconds": 60.80895833333333,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的角色。"
+        },
+        {
+          "startSeconds": 61.10895833333333,
+          "endSeconds": 77.09287499999999,
+          "phase": "Scene 1 — Before it disappears",
+          "kind": "speech",
+          "language": "en",
+          "text": "His character would disappear forever. Forever is what makes this tiny movement so final. Then he remembers reading that people buy and sell game characters. Instead of erasing all that effort, could he turn it into money?"
+        },
+        {
+          "startSeconds": 77.39287499999999,
+          "endSeconds": 86.10383333333333,
+          "phase": "Scene 1 — Before it disappears",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他不想再玩这个游戏了。可是，这个角色要永远离开他了。他想：我可以把角色卖给别人吗？"
+        },
+        {
+          "startSeconds": 86.40383333333332,
+          "endSeconds": 92.00320833333332,
+          "phase": "Scene 1 — Before it disappears",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色很强，装备也很好。只要有人想买，他就可以卖。"
+        },
+        {
+          "startSeconds": 92.30320833333332,
+          "endSeconds": 101.22270833333332,
+          "phase": "Scene 1 — Before it disappears",
+          "kind": "speech",
+          "language": "en",
+          "text": "Listen to the condition in that last thought: as long as someone wants to buy it. He has not found a buyer. He has found a possibility."
+        },
+        {
+          "startSeconds": 101.52270833333331,
+          "endSeconds": 105.05412499999998,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "en",
+          "text": "How long would the loss last? Recall “forever.”"
+        },
+        {
+          "startSeconds": 105.05412499999998,
+          "endSeconds": 111.05412499999998,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 111.05412499999998,
+          "endSeconds": 111.84199999999998,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "zh",
+          "text": "永远。"
+        },
+        {
+          "startSeconds": 112.14199999999998,
+          "endSeconds": 115.65558333333331,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now give his new hope a condition. Listen first."
+        },
+        {
+          "startSeconds": 115.95558333333331,
+          "endSeconds": 117.4960833333333,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要有人想买。"
+        },
+        {
+          "startSeconds": 117.7960833333333,
+          "endSeconds": 123.33949999999997,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "en",
+          "text": "Recall just that hopeful condition: “As long as someone wants to buy it.”"
+        },
+        {
+          "startSeconds": 123.33949999999997,
+          "endSeconds": 131.3395,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 131.3395,
+          "endSeconds": 132.88,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要有人想买。"
+        },
+        {
+          "startSeconds": 133.18,
+          "endSeconds": 140.06579166666668,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "en",
+          "text": "What is he offering? Bring back “my equipment.” If that feels easy, say “My equipment is very good.”"
+        },
+        {
+          "startSeconds": 140.06579166666668,
+          "endSeconds": 148.06579166666668,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 148.06579166666668,
+          "endSeconds": 149.10004166666667,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的装备。"
+        },
+        {
+          "startSeconds": 149.10004166666667,
+          "endSeconds": 150.10004166666667,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 150.10004166666667,
+          "endSeconds": 151.49591666666666,
+          "phase": "Practice 1 — Keep a possibility alive",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的装备很好。"
+        },
+        {
+          "startSeconds": 151.79591666666667,
+          "endSeconds": 172.91058333333334,
+          "phase": "Scene 2 — Give the effort a picture",
+          "kind": "speech",
+          "language": "en",
+          "text": "He searches for a place to sell the character. Many websites appear. He chooses the one with the most trading activity and puts up pictures. Other people can now see the character and the extraordinary equipment he has collected. The work that once happened alone in front of his computer is becoming visible to strangers."
+        },
+        {
+          "startSeconds": 173.21058333333335,
+          "endSeconds": 180.249875,
+          "phase": "Scene 2 — Give the effort a picture",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他找到一个网站。他想在这个网站上卖角色。他把角色的图片放在网站上。"
+        },
+        {
+          "startSeconds": 180.54987500000001,
+          "endSeconds": 187.11345833333334,
+          "phase": "Scene 2 — Give the effort a picture",
+          "kind": "speech",
+          "language": "zh",
+          "text": "图片里有他的角色，也有他的装备。别人可以看图片，再想要不要买。"
+        },
+        {
+          "startSeconds": 187.41345833333335,
+          "endSeconds": 191.264125,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "He needs somewhere to offer the character. Recall “a website.”"
+        },
+        {
+          "startSeconds": 191.264125,
+          "endSeconds": 197.264125,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 197.264125,
+          "endSeconds": 198.318125,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "一个网站。"
+        },
+        {
+          "startSeconds": 198.61812500000002,
+          "endSeconds": 205.514125,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Tell someone where you want to sell: “I want to sell on this website.” A short “on this website” is enough."
+        },
+        {
+          "startSeconds": 205.514125,
+          "endSeconds": 213.514125,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 213.514125,
+          "endSeconds": 214.92704166666667,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "在这个网站上。"
+        },
+        {
+          "startSeconds": 214.92704166666667,
+          "endSeconds": 215.92704166666667,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 215.92704166666667,
+          "endSeconds": 217.69650000000001,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想在这个网站上卖。"
+        },
+        {
+          "startSeconds": 217.99650000000003,
+          "endSeconds": 223.62587500000004,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Let a stranger see the result of all that work. Say “Look at the pictures.”"
+        },
+        {
+          "startSeconds": 223.62587500000004,
+          "endSeconds": 229.62587500000004,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 229.62587500000004,
+          "endSeconds": 230.7309166666667,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "看看图片。"
+        },
+        {
+          "startSeconds": 231.0309166666667,
+          "endSeconds": 240.7051666666667,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Would seeing the equipment make you more interested, or would you still want to know the cost? Think for a moment; either reaction is possible."
+        },
+        {
+          "startSeconds": 240.7051666666667,
+          "endSeconds": 244.7051666666667,
+          "phase": "Practice 2 — Help someone see what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 244.7051666666667,
+          "endSeconds": 266.76091666666673,
+          "phase": "Scene 3 — What he thinks it is worth",
+          "kind": "speech",
+          "language": "en",
+          "text": "He sets the starting price at fifty thousand won. He worries that asking too much will keep people away. The sale will last only one day. He needs decent clothes to look for work, and he wants money soon. Other listings might help him judge the value, but only paying members can see those details. He cannot check them."
+        },
+        {
+          "startSeconds": 267.06091666666674,
+          "endSeconds": 276.0407083333334,
+          "phase": "Scene 3 — What he thinks it is worth",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他不知道要卖多少钱。他想：价格太高，别人可能不想买。只要有人买，我就能有一点钱。"
+        },
+        {
+          "startSeconds": 276.3407083333334,
+          "endSeconds": 284.6280833333334,
+          "phase": "Scene 3 — What he thinks it is worth",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他把价格写好，图片也在网站上了。如今，他可以去睡觉了。明天，他还要找工作。"
+        },
+        {
+          "startSeconds": 284.9280833333334,
+          "endSeconds": 300.65287500000005,
+          "phase": "Scene 3 — What he thinks it is worth",
+          "kind": "speech",
+          "language": "en",
+          "text": "The account has not been deleted. The offer is posted. His small success is practical: something he was about to throw away might help him buy the clothes he needs. He goes to bed without knowing what strangers will make of it."
+        },
+        {
+          "startSeconds": 300.95287500000006,
+          "endSeconds": 304.1190416666667,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Name the part he is unsure about: “the price.”"
+        },
+        {
+          "startSeconds": 304.1190416666667,
+          "endSeconds": 310.1190416666667,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 310.1190416666667,
+          "endSeconds": 311.06550000000004,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "价格。"
+        },
+        {
+          "startSeconds": 311.36550000000005,
+          "endSeconds": 315.9745833333334,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Say the worry that made him ask for less: “The price is too high.”"
+        },
+        {
+          "startSeconds": 315.9745833333334,
+          "endSeconds": 323.9745833333334,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 323.9745833333334,
+          "endSeconds": 325.1795416666667,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "价格太高了。"
+        },
+        {
+          "startSeconds": 325.4795416666667,
+          "endSeconds": 333.3831666666667,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Put hope before the result: “As long as someone buys it, I can have a little money.” Just the first part is enough."
+        },
+        {
+          "startSeconds": 333.3831666666667,
+          "endSeconds": 341.3831666666667,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 341.3831666666667,
+          "endSeconds": 342.76845833333334,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要有人买。"
+        },
+        {
+          "startSeconds": 342.76845833333334,
+          "endSeconds": 343.76845833333334,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 343.76845833333334,
+          "endSeconds": 346.74625000000003,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要有人买，我就能有一点钱。"
+        },
+        {
+          "startSeconds": 347.04625000000004,
+          "endSeconds": 354.4446666666667,
+          "phase": "Practice 3 — Put his worry into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Notice how letting go has changed. He still intends to leave the game, but his effort may have value outside it."
+        },
+        {
+          "startSeconds": 354.7446666666667,
+          "endSeconds": 361.21695833333337,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now the story in short Chinese phrases. One second to think, then the English meaning."
+        },
+        {
+          "startSeconds": 361.5169583333334,
+          "endSeconds": 363.90745833333335,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这个角色要永远离开他了。"
+        },
+        {
+          "startSeconds": 363.90745833333335,
+          "endSeconds": 364.90745833333335,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 364.90745833333335,
+          "endSeconds": 367.58933333333334,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "The character was about to leave him forever."
+        },
+        {
+          "startSeconds": 367.58933333333334,
+          "endSeconds": 368.58933333333334,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 368.58933333333334,
+          "endSeconds": 372.107125,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是，他想到可以把角色卖给别人。"
+        },
+        {
+          "startSeconds": 372.107125,
+          "endSeconds": 373.107125,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 373.107125,
+          "endSeconds": 377.1263333333333,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But he thought of selling the character to someone else."
+        },
+        {
+          "startSeconds": 377.1263333333333,
+          "endSeconds": 378.1263333333333,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 378.1263333333333,
+          "endSeconds": 379.6130833333333,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他找到一个网站。"
+        },
+        {
+          "startSeconds": 379.6130833333333,
+          "endSeconds": 380.6130833333333,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 380.6130833333333,
+          "endSeconds": 381.85362499999997,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He found a website."
+        },
+        {
+          "startSeconds": 381.85362499999997,
+          "endSeconds": 382.85362499999997,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 382.85362499999997,
+          "endSeconds": 385.5168333333333,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他把角色的图片放在网站上。"
+        },
+        {
+          "startSeconds": 385.5168333333333,
+          "endSeconds": 386.5168333333333,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 386.5168333333333,
+          "endSeconds": 388.93604166666665,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He put pictures of the character on the website."
+        },
+        {
+          "startSeconds": 388.93604166666665,
+          "endSeconds": 389.93604166666665,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 389.93604166666665,
+          "endSeconds": 391.39549999999997,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他的装备很好。"
+        },
+        {
+          "startSeconds": 391.39549999999997,
+          "endSeconds": 392.39549999999997,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 392.39549999999997,
+          "endSeconds": 394.24087499999996,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His equipment was very good."
+        },
+        {
+          "startSeconds": 394.24087499999996,
+          "endSeconds": 395.24087499999996,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 395.24087499999996,
+          "endSeconds": 397.99499999999995,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是，他怕价格太高。"
+        },
+        {
+          "startSeconds": 397.99499999999995,
+          "endSeconds": 398.99499999999995,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 398.99499999999995,
+          "endSeconds": 401.58275,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But he was afraid the price would be too high."
+        },
+        {
+          "startSeconds": 401.58275,
+          "endSeconds": 402.58275,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 402.58275,
+          "endSeconds": 405.61879166666665,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要有人买，他就能有一点钱。"
+        },
+        {
+          "startSeconds": 405.61879166666665,
+          "endSeconds": 406.61879166666665,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 406.61879166666665,
+          "endSeconds": 409.62787499999996,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "As long as someone bought it, he could have a little money."
+        },
+        {
+          "startSeconds": 409.62787499999996,
+          "endSeconds": 410.62787499999996,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 410.62787499999996,
+          "endSeconds": 413.4153333333333,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他把价格写好，就去睡觉了。"
+        },
+        {
+          "startSeconds": 413.4153333333333,
+          "endSeconds": 414.4153333333333,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 414.4153333333333,
+          "endSeconds": 416.8365833333333,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He finished writing the price and went to sleep."
+        },
+        {
+          "startSeconds": 416.8365833333333,
+          "endSeconds": 417.8365833333333,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 417.8365833333333,
+          "endSeconds": 419.93041666666664,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "明天，他还要找工作。"
+        },
+        {
+          "startSeconds": 419.93041666666664,
+          "endSeconds": 420.93041666666664,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 420.93041666666664,
+          "endSeconds": 423.18879166666665,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Tomorrow he still needed to look for work."
+        },
+        {
+          "startSeconds": 423.18879166666665,
+          "endSeconds": 424.18879166666665,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 424.18879166666665,
+          "endSeconds": 431.99787499999996,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "en",
+          "text": "Hear exactly that story together now. No answers to prepare. Notice any phrase that feels easier to catch."
+        },
+        {
+          "startSeconds": 432.297875,
+          "endSeconds": 454.53679166666666,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这个角色要永远离开他了。可是，他想到可以把角色卖给别人。他找到一个网站。他把角色的图片放在网站上。他的装备很好。可是，他怕价格太高。只要有人买，他就能有一点钱。他把价格写好，就去睡觉了。明天，他还要找工作。"
+        },
+        {
+          "startSeconds": 454.53679166666666,
+          "endSeconds": 457.53679166666666,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 457.53679166666666,
+          "endSeconds": 462.664625,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Five final recalls. Think of the Chinese, then hear the word and its meaning."
+        },
+        {
+          "startSeconds": 462.964625,
+          "endSeconds": 463.46045833333335,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "forever."
+        },
+        {
+          "startSeconds": 463.46045833333335,
+          "endSeconds": 469.46045833333335,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 469.46045833333335,
+          "endSeconds": 470.24833333333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "永远。"
+        },
+        {
+          "startSeconds": 470.54833333333335,
+          "endSeconds": 471.0441666666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "forever."
+        },
+        {
+          "startSeconds": 471.3441666666667,
+          "endSeconds": 472.087375,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a website."
+        },
+        {
+          "startSeconds": 472.087375,
+          "endSeconds": 478.087375,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 478.087375,
+          "endSeconds": 478.977375,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "网站。"
+        },
+        {
+          "startSeconds": 479.277375,
+          "endSeconds": 480.0205833333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a website."
+        },
+        {
+          "startSeconds": 480.32058333333333,
+          "endSeconds": 481.9932083333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a picture; an image."
+        },
+        {
+          "startSeconds": 481.9932083333333,
+          "endSeconds": 487.9932083333333,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 487.9932083333333,
+          "endSeconds": 488.9841666666666,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "图片。"
+        },
+        {
+          "startSeconds": 489.28416666666664,
+          "endSeconds": 490.9567916666666,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a picture; an image."
+        },
+        {
+          "startSeconds": 491.25679166666663,
+          "endSeconds": 492.16024999999996,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a price."
+        },
+        {
+          "startSeconds": 492.16024999999996,
+          "endSeconds": 498.16024999999996,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 498.16024999999996,
+          "endSeconds": 499.1067083333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "价格。"
+        },
+        {
+          "startSeconds": 499.4067083333333,
+          "endSeconds": 500.31016666666665,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a price."
+        },
+        {
+          "startSeconds": 500.61016666666666,
+          "endSeconds": 502.11066666666665,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "as long as; provided that."
+        },
+        {
+          "startSeconds": 502.11066666666665,
+          "endSeconds": 508.11066666666665,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 508.11066666666665,
+          "endSeconds": 508.81204166666663,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要。"
+        },
+        {
+          "startSeconds": 509.11204166666664,
+          "endSeconds": 510.61254166666663,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "as long as; provided that."
+        },
+        {
+          "startSeconds": 510.91254166666664,
+          "endSeconds": 512.4530416666666,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "只要有人想买。"
+        },
+        {
+          "startSeconds": 512.4530416666666,
+          "endSeconds": 516.4530416666666,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 516.4530416666666,
+          "endSeconds": 522.2407916666666,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "As long as someone wants to buy it. A condition, not a promise that someone will."
+        },
+        {
+          "startSeconds": 522.5407916666666,
+          "endSeconds": 533.8869166666666,
+          "phase": "Next-story hook",
+          "kind": "speech",
+          "language": "en",
+          "text": "He goes to sleep. Less than an hour after the listing appears, people online are getting excited. Next time, we will hear why they do not believe what they are seeing."
+        }
+      ]
+    },
+    {
+      "id": "moonlight-audio-006",
+      "title": "They Finally See Him",
+      "file": "moonlight-audio-006-13cb2a6d.mp3",
+      "seconds": 578.559625,
+      "provider": "Offline Qwen3-TTS",
+      "voice": "Aiden / F003",
+      "format": "interactive-audio-story",
+      "segments": [
+        {
+          "startSeconds": 0.0,
+          "endSeconds": 14.124791666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Today, strangers see the character Lee Hyun nearly threw away. At first, they do not believe it. Answer quietly in your head; a short phrase is enough. Here are our five words."
+        },
+        {
+          "startSeconds": 14.424791666666668,
+          "endSeconds": 15.361875000000001,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "最高。"
+        },
+        {
+          "startSeconds": 15.661875000000002,
+          "endSeconds": 16.319583333333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "highest."
+        },
+        {
+          "startSeconds": 16.319583333333334,
+          "endSeconds": 17.319583333333334,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 17.319583333333334,
+          "endSeconds": 18.19879166666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "究竟。"
+        },
+        {
+          "startSeconds": 18.49879166666667,
+          "endSeconds": 22.529958333333337,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "actually; on earth, in an emphatic question."
+        },
+        {
+          "startSeconds": 22.529958333333337,
+          "endSeconds": 23.529958333333337,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 23.529958333333337,
+          "endSeconds": 24.635458333333336,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "武器。"
+        },
+        {
+          "startSeconds": 24.935458333333337,
+          "endSeconds": 26.850125000000002,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a weapon; weapons."
+        },
+        {
+          "startSeconds": 26.850125000000002,
+          "endSeconds": 27.850125000000002,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 27.850125000000002,
+          "endSeconds": 28.838708333333336,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "承认。"
+        },
+        {
+          "startSeconds": 29.138708333333337,
+          "endSeconds": 31.305125000000004,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "admit; acknowledge."
+        },
+        {
+          "startSeconds": 31.305125000000004,
+          "endSeconds": 32.305125000000004,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 32.305125000000004,
+          "endSeconds": 33.219750000000005,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "传闻。"
+        },
+        {
+          "startSeconds": 33.51975,
+          "endSeconds": 36.266125,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a rumor; something people have heard."
+        },
+        {
+          "startSeconds": 36.266125,
+          "endSeconds": 37.266125,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 37.266125,
+          "endSeconds": 60.072625,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun is asleep. On the website, his offer is attracting attention. The game has a level limit that people think no one could really reach. Yet here is a character at that very limit, offered for a surprisingly small amount. The first response is laughter. Someone must be trying to fool them. But the pictures keep drawing them back."
+        },
+        {
+          "startSeconds": 60.372625,
+          "endSeconds": 65.48729166666666,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Before we join them, recall why he posted the offer. Say “earn money.”"
+        },
+        {
+          "startSeconds": 65.48729166666666,
+          "endSeconds": 71.48729166666666,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 71.48729166666666,
+          "endSeconds": 72.474,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "挣钱。"
+        },
+        {
+          "startSeconds": 72.774,
+          "endSeconds": 78.22970833333333,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "And what had he decided to do with the game? Recall “let go of this game.”"
+        },
+        {
+          "startSeconds": 78.22970833333333,
+          "endSeconds": 86.22970833333333,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 86.22970833333333,
+          "endSeconds": 88.070875,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "放下这个游戏。"
+        },
+        {
+          "startSeconds": 88.370875,
+          "endSeconds": 103.506875,
+          "phase": "Scene 1 — Too good to believe",
+          "kind": "speech",
+          "language": "en",
+          "text": "The highest level is two hundred. People have heard of the limit; they have not seen anyone reach it. An offer like this sounds like a joke, or a trick to steal information. They try to ignore it, then come back for another look."
+        },
+        {
+          "startSeconds": 103.80687499999999,
+          "endSeconds": 110.79983333333332,
+          "phase": "Scene 1 — Too good to believe",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这个角色已经到了最高的等级。大家不相信。他们想：这究竟是不是真的？"
+        },
+        {
+          "startSeconds": 111.09983333333332,
+          "endSeconds": 115.84262499999998,
+          "phase": "Scene 1 — Too good to believe",
+          "kind": "speech",
+          "language": "zh",
+          "text": "最高的等级，真的有人能到吗？他们又去看图片。"
+        },
+        {
+          "startSeconds": 116.14262499999998,
+          "endSeconds": 126.46254166666665,
+          "phase": "Scene 1 — Too good to believe",
+          "kind": "speech",
+          "language": "en",
+          "text": "Our question word adds the feeling of really wanting to get to the bottom of something. Is this actually real? It does not turn a question into an answer."
+        },
+        {
+          "startSeconds": 126.76254166666665,
+          "endSeconds": 130.52895833333332,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Recall the limit everyone thought was unreachable: “highest.”"
+        },
+        {
+          "startSeconds": 130.52895833333332,
+          "endSeconds": 136.52895833333332,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 136.52895833333332,
+          "endSeconds": 137.46604166666665,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "最高。"
+        },
+        {
+          "startSeconds": 137.76604166666667,
+          "endSeconds": 139.603375,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Here is the whole useful phrase."
+        },
+        {
+          "startSeconds": 139.903375,
+          "endSeconds": 141.40841666666668,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "最高的等级。"
+        },
+        {
+          "startSeconds": 141.7084166666667,
+          "endSeconds": 149.012625,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Give their disbelief a question: “Is this actually real?” You can recall just “actually.”"
+        },
+        {
+          "startSeconds": 149.012625,
+          "endSeconds": 157.012625,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 157.012625,
+          "endSeconds": 157.89183333333335,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "究竟。"
+        },
+        {
+          "startSeconds": 157.89183333333335,
+          "endSeconds": 158.89183333333335,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 158.89183333333335,
+          "endSeconds": 160.773625,
+          "phase": "Practice 1 — Give doubt a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这究竟是不是真的？"
+        },
+        {
+          "startSeconds": 161.07362500000002,
+          "endSeconds": 181.59841666666668,
+          "phase": "Scene 2 — The pictures will not go away",
+          "kind": "speech",
+          "language": "en",
+          "text": "They open the attached pictures. The character's abilities and equipment are extraordinary. A complete set of dragon armor. A remarkable shield. Where could these weapons have come from? Some people still think the pictures must have been altered. Designers examine them closely, trying to find evidence of a fake."
+        },
+        {
+          "startSeconds": 181.8984166666667,
+          "endSeconds": 187.55912500000002,
+          "phase": "Scene 2 — The pictures will not go away",
+          "kind": "speech",
+          "language": "zh",
+          "text": "图片里的装备很好。有人问：他究竟怎么会有这些武器？"
+        },
+        {
+          "startSeconds": 187.85912500000003,
+          "endSeconds": 193.55158333333335,
+          "phase": "Scene 2 — The pictures will not go away",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他们看了又看，还是找不到问题。他们只好承认：图片是真的。"
+        },
+        {
+          "startSeconds": 193.85158333333337,
+          "endSeconds": 210.3347916666667,
+          "phase": "Scene 2 — The pictures will not go away",
+          "kind": "speech",
+          "language": "en",
+          "text": "The people who tried to expose the trick now confirm the pictures. They have changed their minds because of what they found. That is a different kind of progress: being able to admit that your first answer was wrong."
+        },
+        {
+          "startSeconds": 210.6347916666667,
+          "endSeconds": 214.40770833333337,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "en",
+          "text": "Name what makes them stare: “these weapons.”"
+        },
+        {
+          "startSeconds": 214.40770833333337,
+          "endSeconds": 220.40770833333337,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 220.40770833333337,
+          "endSeconds": 221.54741666666672,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这些武器。"
+        },
+        {
+          "startSeconds": 221.84741666666673,
+          "endSeconds": 226.45541666666674,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "en",
+          "text": "Put their surprise into a shorter question: “Whose weapons are these?”"
+        },
+        {
+          "startSeconds": 226.45541666666674,
+          "endSeconds": 234.45541666666674,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 234.45541666666674,
+          "endSeconds": 235.7960833333334,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这是谁的武器？"
+        },
+        {
+          "startSeconds": 236.0960833333334,
+          "endSeconds": 238.43100000000007,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now the useful phrase for changing your mind:"
+        },
+        {
+          "startSeconds": 238.73100000000008,
+          "endSeconds": 239.71958333333342,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "zh",
+          "text": "承认。"
+        },
+        {
+          "startSeconds": 240.01958333333343,
+          "endSeconds": 248.35108333333343,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "en",
+          "text": "Give one person a new answer: “I admit it. This is real.” Just “I admit it” is enough."
+        },
+        {
+          "startSeconds": 248.35108333333343,
+          "endSeconds": 256.35108333333346,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 256.35108333333346,
+          "endSeconds": 257.4900416666668,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我承认。"
+        },
+        {
+          "startSeconds": 257.4900416666668,
+          "endSeconds": 258.4900416666668,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 258.4900416666668,
+          "endSeconds": 260.51933333333346,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我承认，这是真的。"
+        },
+        {
+          "startSeconds": 260.8193333333335,
+          "endSeconds": 269.47108333333347,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "speech",
+          "language": "en",
+          "text": "If you were one of the people who laughed, would you feel embarrassed, or excited to learn more? Either reaction makes sense. Think quietly."
+        },
+        {
+          "startSeconds": 269.47108333333347,
+          "endSeconds": 273.47108333333347,
+          "phase": "Practice 2 — Let the evidence change the answer",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 273.47108333333347,
+          "endSeconds": 299.9692083333335,
+          "phase": "Scene 3 — Someone recognizes him",
+          "kind": "speech",
+          "language": "en",
+          "text": "Then players who know the game arrive. They recognize the character immediately. The name is Weed. He is famous among the people still playing, even though he avoids crowds and usually plays alone. Stories about the monsters he defeated have spread without him. The strangers are not discovering an invented hero. They are recognizing someone who was there all along."
+        },
+        {
+          "startSeconds": 300.2692083333335,
+          "endSeconds": 309.0008750000002,
+          "phase": "Scene 3 — Someone recognizes him",
+          "kind": "speech",
+          "language": "zh",
+          "text": "有人认识这个角色，也认识他的装备。他们听过关于他的传闻。他一个人就能打得过很强的怪物。"
+        },
+        {
+          "startSeconds": 309.3008750000002,
+          "endSeconds": 316.77691666666686,
+          "phase": "Scene 3 — Someone recognizes him",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这是真的。他们承认，图片里的武器就是他的。他的角色真的到了最高的等级。"
+        },
+        {
+          "startSeconds": 317.0769166666669,
+          "endSeconds": 331.72308333333353,
+          "phase": "Scene 3 — Someone recognizes him",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun does not know how famous he is. The people looking at the listing now know what they are seeing. Their disbelief has become recognition. The quiet hours he spent alone have left a mark on other people after all."
+        },
+        {
+          "startSeconds": 332.02308333333355,
+          "endSeconds": 337.5580000000002,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "en",
+          "text": "Recall something people have heard, but hearing alone does not prove: “a rumor.”"
+        },
+        {
+          "startSeconds": 337.5580000000002,
+          "endSeconds": 343.5580000000002,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 343.5580000000002,
+          "endSeconds": 344.4726250000002,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "zh",
+          "text": "传闻。"
+        },
+        {
+          "startSeconds": 344.77262500000023,
+          "endSeconds": 352.0004166666669,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "en",
+          "text": "Speak as someone who has heard the stories: “I have heard rumors about him.” “Heard rumors” is enough."
+        },
+        {
+          "startSeconds": 352.0004166666669,
+          "endSeconds": 360.0004166666669,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 360.0004166666669,
+          "endSeconds": 361.51191666666693,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "zh",
+          "text": "听过传闻。"
+        },
+        {
+          "startSeconds": 361.51191666666693,
+          "endSeconds": 362.51191666666693,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 362.51191666666693,
+          "endSeconds": 364.3787916666669,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我听过关于他的传闻。"
+        },
+        {
+          "startSeconds": 364.67879166666694,
+          "endSeconds": 369.4428333333336,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now listen to the difference between merely hearing something and acknowledging it."
+        },
+        {
+          "startSeconds": 369.74283333333364,
+          "endSeconds": 370.9878750000003,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我听过传闻。"
+        },
+        {
+          "startSeconds": 370.9878750000003,
+          "endSeconds": 371.9878750000003,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 371.9878750000003,
+          "endSeconds": 374.017166666667,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我承认，这是真的。"
+        },
+        {
+          "startSeconds": 374.317166666667,
+          "endSeconds": 379.08520833333364,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "en",
+          "text": "Which statement accepts that it is real? Recall the beginning: “I admit it.”"
+        },
+        {
+          "startSeconds": 379.08520833333364,
+          "endSeconds": 383.08520833333364,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 383.08520833333364,
+          "endSeconds": 384.224166666667,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我承认。"
+        },
+        {
+          "startSeconds": 384.524166666667,
+          "endSeconds": 397.0592500000003,
+          "phase": "Practice 3 — Hear the difference between a story and proof",
+          "kind": "speech",
+          "language": "en",
+          "text": "For him, the goal was to earn a little money. For them, a name from stories has suddenly become a person whose character they could own. We will leave the prices for next time."
+        },
+        {
+          "startSeconds": 397.3592500000003,
+          "endSeconds": 403.484041666667,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now hear the story again. Chinese phrase, one second, then its English meaning."
+        },
+        {
+          "startSeconds": 403.784041666667,
+          "endSeconds": 406.43425000000036,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这个角色到了最高的等级。"
+        },
+        {
+          "startSeconds": 406.43425000000036,
+          "endSeconds": 407.43425000000036,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 407.43425000000036,
+          "endSeconds": 409.7813333333337,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "This character had reached the highest level."
+        },
+        {
+          "startSeconds": 409.7813333333337,
+          "endSeconds": 410.7813333333337,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 410.7813333333337,
+          "endSeconds": 411.96029166666705,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "大家不相信。"
+        },
+        {
+          "startSeconds": 411.96029166666705,
+          "endSeconds": 412.96029166666705,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 412.96029166666705,
+          "endSeconds": 414.4687916666671,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "People did not believe it."
+        },
+        {
+          "startSeconds": 414.4687916666671,
+          "endSeconds": 415.4687916666671,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 415.4687916666671,
+          "endSeconds": 417.35058333333376,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这究竟是不是真的？"
+        },
+        {
+          "startSeconds": 417.35058333333376,
+          "endSeconds": 418.35058333333376,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 418.35058333333376,
+          "endSeconds": 420.0001250000004,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Was this actually real?"
+        },
+        {
+          "startSeconds": 420.0001250000004,
+          "endSeconds": 421.0001250000004,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 421.0001250000004,
+          "endSeconds": 422.57008333333374,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他们看了又看。"
+        },
+        {
+          "startSeconds": 422.57008333333374,
+          "endSeconds": 423.57008333333374,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 423.57008333333374,
+          "endSeconds": 425.6672916666671,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "They looked again and again."
+        },
+        {
+          "startSeconds": 425.6672916666671,
+          "endSeconds": 426.6672916666671,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 426.6672916666671,
+          "endSeconds": 428.93891666666707,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "图片里有很好的武器。"
+        },
+        {
+          "startSeconds": 428.93891666666707,
+          "endSeconds": 429.93891666666707,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 429.93891666666707,
+          "endSeconds": 432.1954166666671,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "There were very good weapons in the pictures."
+        },
+        {
+          "startSeconds": 432.1954166666671,
+          "endSeconds": 433.1954166666671,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 433.1954166666671,
+          "endSeconds": 435.64133333333376,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他们承认，图片是真的。"
+        },
+        {
+          "startSeconds": 435.64133333333376,
+          "endSeconds": 436.64133333333376,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 436.64133333333376,
+          "endSeconds": 438.6392083333338,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "They admitted that the pictures were real."
+        },
+        {
+          "startSeconds": 438.6392083333338,
+          "endSeconds": 439.6392083333338,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 439.6392083333338,
+          "endSeconds": 441.9054583333338,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "有人听过关于他的传闻。"
+        },
+        {
+          "startSeconds": 441.9054583333338,
+          "endSeconds": 442.9054583333338,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 442.9054583333338,
+          "endSeconds": 444.97729166666716,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Some people had heard rumors about him."
+        },
+        {
+          "startSeconds": 444.97729166666716,
+          "endSeconds": 445.97729166666716,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 445.97729166666716,
+          "endSeconds": 448.4489166666672,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "也有人认识他的角色和装备。"
+        },
+        {
+          "startSeconds": 448.4489166666672,
+          "endSeconds": 449.4489166666672,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 449.4489166666672,
+          "endSeconds": 452.5354166666672,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Some also recognized his character and equipment."
+        },
+        {
+          "startSeconds": 452.5354166666672,
+          "endSeconds": 453.5354166666672,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 453.5354166666672,
+          "endSeconds": 455.8790833333338,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是，他自己还不知道。"
+        },
+        {
+          "startSeconds": 455.8790833333338,
+          "endSeconds": 456.8790833333338,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 456.8790833333338,
+          "endSeconds": 459.0455000000005,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But he himself still did not know."
+        },
+        {
+          "startSeconds": 459.0455000000005,
+          "endSeconds": 460.0455000000005,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 460.0455000000005,
+          "endSeconds": 465.91750000000053,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now the same Chinese together. Let familiar phrases help you follow the whole story."
+        },
+        {
+          "startSeconds": 466.21750000000054,
+          "endSeconds": 485.71337500000055,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这个角色到了最高的等级。大家不相信。这究竟是不是真的？他们看了又看。图片里有很好的武器。他们承认，图片是真的。有人听过关于他的传闻。也有人认识他的角色和装备。可是，他自己还不知道。"
+        },
+        {
+          "startSeconds": 485.71337500000055,
+          "endSeconds": 488.71337500000055,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 488.71337500000055,
+          "endSeconds": 492.90112500000055,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Bring back the five words, one at a time. Six seconds for each."
+        },
+        {
+          "startSeconds": 493.20112500000056,
+          "endSeconds": 493.8588333333339,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "highest."
+        },
+        {
+          "startSeconds": 493.8588333333339,
+          "endSeconds": 499.8588333333339,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 499.8588333333339,
+          "endSeconds": 500.7959166666672,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "最高。"
+        },
+        {
+          "startSeconds": 501.0959166666672,
+          "endSeconds": 501.75362500000057,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "highest."
+        },
+        {
+          "startSeconds": 502.0536250000006,
+          "endSeconds": 506.08479166666723,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "actually; on earth, in an emphatic question."
+        },
+        {
+          "startSeconds": 506.08479166666723,
+          "endSeconds": 512.0847916666672,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 512.0847916666672,
+          "endSeconds": 512.9640000000005,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "究竟。"
+        },
+        {
+          "startSeconds": 513.2640000000005,
+          "endSeconds": 517.2951666666671,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "actually; on earth, in an emphatic question."
+        },
+        {
+          "startSeconds": 517.5951666666671,
+          "endSeconds": 519.5098333333337,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a weapon; weapons."
+        },
+        {
+          "startSeconds": 519.5098333333337,
+          "endSeconds": 525.5098333333337,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 525.5098333333337,
+          "endSeconds": 526.6153333333338,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "武器。"
+        },
+        {
+          "startSeconds": 526.9153333333337,
+          "endSeconds": 528.8300000000004,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a weapon; weapons."
+        },
+        {
+          "startSeconds": 529.1300000000003,
+          "endSeconds": 531.296416666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "admit; acknowledge."
+        },
+        {
+          "startSeconds": 531.296416666667,
+          "endSeconds": 537.296416666667,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 537.296416666667,
+          "endSeconds": 538.2850000000003,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "承认。"
+        },
+        {
+          "startSeconds": 538.5850000000003,
+          "endSeconds": 540.751416666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "admit; acknowledge."
+        },
+        {
+          "startSeconds": 541.0514166666669,
+          "endSeconds": 543.7977916666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a rumor; something people have heard."
+        },
+        {
+          "startSeconds": 543.7977916666669,
+          "endSeconds": 549.7977916666669,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 549.7977916666669,
+          "endSeconds": 550.7124166666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "传闻。"
+        },
+        {
+          "startSeconds": 551.0124166666668,
+          "endSeconds": 553.7587916666668,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a rumor; something people have heard."
+        },
+        {
+          "startSeconds": 554.0587916666667,
+          "endSeconds": 555.9405833333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这究竟是不是真的？"
+        },
+        {
+          "startSeconds": 555.9405833333334,
+          "endSeconds": 559.9405833333334,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 559.9405833333334,
+          "endSeconds": 566.8227083333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Is this actually real? That question began in doubt. Now the people have their answer."
+        },
+        {
+          "startSeconds": 567.1227083333333,
+          "endSeconds": 578.559625,
+          "phase": "Next-story hook",
+          "kind": "speech",
+          "language": "en",
+          "text": "They recognize the character. Now they start offering money. Next time, the price begins to move. Lee Hyun still has no idea what is happening."
+        }
+      ]
     }
   ]
 }

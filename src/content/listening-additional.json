@@ -2641,5 +2641,163 @@
     "dialogueQuestion": "",
     "dialogueAnswer": "",
     "closing": []
+  },
+  {
+    "id": "moonlight-audio-005",
+    "theme": "lms-audio",
+    "title": "LMS Audio 5 · One Click Away",
+    "objective": "Five words through meaningful story choices and quiet recall. Short answers are enough. Includes a bilingual retelling and an uninterrupted Chinese replay.",
+    "prerequisites": [
+      "moonlight-audio-004"
+    ],
+    "focus": [
+      {
+        "zh": "永远",
+        "en": "forever",
+        "sourceConcept": null
+      },
+      {
+        "zh": "网站",
+        "en": "a website",
+        "sourceConcept": null
+      },
+      {
+        "zh": "图片",
+        "en": "a picture; an image",
+        "sourceConcept": null
+      },
+      {
+        "zh": "价格",
+        "en": "a price",
+        "sourceConcept": null
+      },
+      {
+        "zh": "只要",
+        "en": "as long as; provided that",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "这个角色要永远离开他了。",
+      "en": "The character was about to leave him forever."
+    },
+    "ladder": [
+      {
+        "zh": "可是，他想到可以把角色卖给别人。",
+        "en": "But he thought of selling the character to someone else."
+      },
+      {
+        "zh": "他找到一个网站。",
+        "en": "He found a website."
+      },
+      {
+        "zh": "他把角色的图片放在网站上。",
+        "en": "He put pictures of the character on the website."
+      },
+      {
+        "zh": "他的装备很好。",
+        "en": "His equipment was very good."
+      },
+      {
+        "zh": "可是，他怕价格太高。",
+        "en": "But he was afraid the price would be too high."
+      },
+      {
+        "zh": "只要有人买，他就能有一点钱。",
+        "en": "As long as someone bought it, he could have a little money."
+      },
+      {
+        "zh": "他把价格写好，就去睡觉了。",
+        "en": "He finished writing the price and went to sleep."
+      },
+      {
+        "zh": "明天，他还要找工作。",
+        "en": "Tomorrow he still needed to look for work."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
+  },
+  {
+    "id": "moonlight-audio-006",
+    "theme": "lms-audio",
+    "title": "LMS Audio 6 · They Finally See Him",
+    "objective": "Five words through meaningful story choices and quiet recall. Short answers are enough. Includes a bilingual retelling and an uninterrupted Chinese replay.",
+    "prerequisites": [
+      "moonlight-audio-005"
+    ],
+    "focus": [
+      {
+        "zh": "最高",
+        "en": "highest",
+        "sourceConcept": null
+      },
+      {
+        "zh": "究竟",
+        "en": "actually; on earth, in an emphatic question",
+        "sourceConcept": null
+      },
+      {
+        "zh": "武器",
+        "en": "a weapon; weapons",
+        "sourceConcept": null
+      },
+      {
+        "zh": "承认",
+        "en": "admit; acknowledge",
+        "sourceConcept": null
+      },
+      {
+        "zh": "传闻",
+        "en": "a rumor; something people have heard",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "这个角色到了最高的等级。",
+      "en": "This character had reached the highest level."
+    },
+    "ladder": [
+      {
+        "zh": "大家不相信。",
+        "en": "People did not believe it."
+      },
+      {
+        "zh": "这究竟是不是真的？",
+        "en": "Was this actually real?"
+      },
+      {
+        "zh": "他们看了又看。",
+        "en": "They looked again and again."
+      },
+      {
+        "zh": "图片里有很好的武器。",
+        "en": "There were very good weapons in the pictures."
+      },
+      {
+        "zh": "他们承认，图片是真的。",
+        "en": "They admitted that the pictures were real."
+      },
+      {
+        "zh": "有人听过关于他的传闻。",
+        "en": "Some people had heard rumors about him."
+      },
+      {
+        "zh": "也有人认识他的角色和装备。",
+        "en": "Some also recognized his character and equipment."
+      },
+      {
+        "zh": "可是，他自己还不知道。",
+        "en": "But he himself still did not know."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
   }
 ]
