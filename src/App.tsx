@@ -1,3 +1,4 @@
+import { ActivityTrackerButton, ActivityTrackerDashboard } from './ActivityTracker'
 import GardenConnection from './GardenConnection'
 import SettingsWorkspace from './SettingsWorkspace'
 import {getAllListeningEvents} from './db'
@@ -2417,6 +2418,7 @@ function App() {
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
+      if (document.querySelector('dialog[open]')) return
       const target = event.target
       const isTyping =
         target instanceof HTMLInputElement ||
@@ -3264,6 +3266,7 @@ function App() {
             </div>
           )}
 
+          <ActivityTrackerDashboard />
           <div className="dashboard-progress-grid" id="dashboard-progress">
             <InfoPanel title="Study heatmap">
               <p className="progress-caption">Includes active time in The Game, flashcards, listening and reading.</p>
@@ -3453,6 +3456,7 @@ function App() {
           <span className="dashboard-bottom-icon dashboard-bottom-settings" aria-hidden="true" />
           <span className="nav-label">Settings</span>
         </button>
+        <ActivityTrackerButton defaultActivity={screen === 'game' || screen === 'reader' ? 'Episode' : screen === 'lesson' || screen === 'listeningCourse' ? 'Audio' : 'Flashcards'} />
       </nav>
 
       {screen === 'flashcards' && (
