@@ -11771,3 +11771,6 @@ main.app-shell {
 .episode-time-history table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .episode-time-history th, .episode-time-history td { text-align: left; padding: 10px 6px; border-bottom: 1px solid #cbd5e144; }
 .episode-time-history small { display: block; opacity: .7; margin-top: 4px; }
+
+/* Keep the activity check-in within the floating navigation on phones. */
+.app-bottom-nav { grid-template-columns: repeat(7, minmax(0, 1fr)); }
