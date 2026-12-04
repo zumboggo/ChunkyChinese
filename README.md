@@ -188,3 +188,19 @@ hard billing cap because this model is billed by runtime. Completed predictions
 are reused after failures. Uncertain submissions stop for inspection rather than
 being submitted twice. Audio conversion uses macOS `afconvert`, or `ffmpeg` on
 other systems. Commit generated `.m4a` files and `english.json` with episode changes.
+
+## LMS audio vocabulary stories
+
+In Listening, choose **LMS · Audio stories & vocabulary**. This collection starts
+with *A Promise to Bring Home* and *Someone to Rely On*. Each recording teaches
+five words through silent recall and sentence building, followed by a bilingual
+retelling. English narration uses Aiden; Mandarin uses the authorized F003 voice
+at the listener’s selected 85% tempo. These longer lessons retain their authored
+pauses and are independent of the original LMS listening collection and visual
+episodes.
+
+The explicitly published lesson recordings and timestamped transcripts live in
+`public/listening/`, with small lesson definitions in
+`src/content/listening-additional.json`. Private source books, vocabulary exports,
+voice references, and synthesis caches remain local. IDs `moonlight-audio-001`
+and `moonlight-audio-002` are new; retired `listening-031`–`033` are not reused.

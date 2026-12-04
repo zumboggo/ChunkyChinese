@@ -8175,6 +8175,2847 @@
       "provider": "MiniMax Audio",
       "voice": "Standup Guy",
       "segments": []
+    },
+    {
+      "id": "moonlight-audio-001",
+      "title": "A Promise to Bring Home",
+      "file": "moonlight-audio-001-58823b97.mp3",
+      "seconds": 600.3115416666667,
+      "provider": "Offline Qwen3-TTS",
+      "voice": "Aiden / F003",
+      "format": "interactive-audio-story",
+      "segments": [
+        {
+          "startSeconds": 0.0,
+          "endSeconds": 11.528333333333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Today, build Chinese in your head. A single word is enough at first; later, try a short sentence. You never need to speak aloud. Our five words are:"
+        },
+        {
+          "startSeconds": 11.828333333333335,
+          "endSeconds": 13.099666666666668,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "实在。"
+        },
+        {
+          "startSeconds": 13.399666666666668,
+          "endSeconds": 15.566083333333335,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "really; truly."
+        },
+        {
+          "startSeconds": 15.566083333333335,
+          "endSeconds": 16.566083333333335,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 16.566083333333335,
+          "endSeconds": 17.763958333333335,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可怜。"
+        },
+        {
+          "startSeconds": 18.063958333333336,
+          "endSeconds": 19.798333333333336,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "pitiful; poor."
+        },
+        {
+          "startSeconds": 19.798333333333336,
+          "endSeconds": 20.798333333333336,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 20.798333333333336,
+          "endSeconds": 21.807375,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "伤。"
+        },
+        {
+          "startSeconds": 22.107375,
+          "endSeconds": 23.777083333333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "to hurt; to injure."
+        },
+        {
+          "startSeconds": 23.777083333333334,
+          "endSeconds": 24.777083333333334,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 24.777083333333334,
+          "endSeconds": 26.06775,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "法律。"
+        },
+        {
+          "startSeconds": 26.36775,
+          "endSeconds": 27.0195,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "law."
+        },
+        {
+          "startSeconds": 27.0195,
+          "endSeconds": 28.0195,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 28.0195,
+          "endSeconds": 28.997875,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "有钱。"
+        },
+        {
+          "startSeconds": 29.297875,
+          "endSeconds": 31.885625,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "to have money; to be wealthy."
+        },
+        {
+          "startSeconds": 31.885625,
+          "endSeconds": 32.885625000000005,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 32.885625000000005,
+          "endSeconds": 48.61041666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Before the fantasy adventures, Lee Hyun is a young man working for almost nothing. Television might make poverty look beautiful. His life gives him a very different view. In Chinese, his name is:"
+        },
+        {
+          "startSeconds": 48.91041666666667,
+          "endSeconds": 50.3455,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "李贤。"
+        },
+        {
+          "startSeconds": 50.3455,
+          "endSeconds": 52.3455,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 52.3455,
+          "endSeconds": 59.564708333333336,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "en",
+          "text": "At fourteen, he worked in a sewing factory. The job gave him food, but very little money. Listen:"
+        },
+        {
+          "startSeconds": 59.86470833333333,
+          "endSeconds": 62.08529166666666,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "zh",
+          "text": "生活实在太难了。"
+        },
+        {
+          "startSeconds": 62.38529166666666,
+          "endSeconds": 64.80654166666666,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "en",
+          "text": "Start small. “Too hard” is:"
+        },
+        {
+          "startSeconds": 65.10654166666666,
+          "endSeconds": 66.11733333333332,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "zh",
+          "text": "太难了。"
+        },
+        {
+          "startSeconds": 66.41733333333332,
+          "endSeconds": 71.19491666666666,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "en",
+          "text": "Add our word for really. Say: “Really too hard.”"
+        },
+        {
+          "startSeconds": 71.19491666666666,
+          "endSeconds": 77.19491666666666,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 77.19491666666666,
+          "endSeconds": 79.18316666666665,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "zh",
+          "text": "实在太难了。"
+        },
+        {
+          "startSeconds": 79.48316666666665,
+          "endSeconds": 85.18662499999998,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now change the idea: “There really is too little money.” Start with the word for money."
+        },
+        {
+          "startSeconds": 85.18662499999998,
+          "endSeconds": 93.18662499999998,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 93.18662499999998,
+          "endSeconds": 95.46987499999997,
+          "phase": "Story and practice — 1. Really too hard",
+          "kind": "speech",
+          "language": "zh",
+          "text": "钱实在太少了。"
+        },
+        {
+          "startSeconds": 95.76987499999997,
+          "endSeconds": 98.34737499999997,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "For his earnings, we can use another expression:"
+        },
+        {
+          "startSeconds": 98.64737499999997,
+          "endSeconds": 100.23104166666664,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "少得可怜。"
+        },
+        {
+          "startSeconds": 100.53104166666664,
+          "endSeconds": 103.2080833333333,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "Pitifully little. Listen to two versions."
+        },
+        {
+          "startSeconds": 103.5080833333333,
+          "endSeconds": 104.92612499999997,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "钱很少。"
+        },
+        {
+          "startSeconds": 104.92612499999997,
+          "endSeconds": 105.92612499999997,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 105.92612499999997,
+          "endSeconds": 108.00183333333331,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "钱少得可怜。"
+        },
+        {
+          "startSeconds": 108.3018333333333,
+          "endSeconds": 113.33224999999997,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "Which version adds the sense “pitifully”: the first or the second?"
+        },
+        {
+          "startSeconds": 113.33224999999997,
+          "endSeconds": 117.33224999999997,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 117.33224999999997,
+          "endSeconds": 117.99045833333331,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "The second."
+        },
+        {
+          "startSeconds": 118.2904583333333,
+          "endSeconds": 120.36616666666664,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "钱少得可怜。"
+        },
+        {
+          "startSeconds": 120.66616666666664,
+          "endSeconds": 124.08924999999998,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now retrieve just the phrase: “Pitifully little.”"
+        },
+        {
+          "startSeconds": 124.08924999999998,
+          "endSeconds": 130.08925,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 130.08925,
+          "endSeconds": 131.67291666666665,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "少得可怜。"
+        },
+        {
+          "startSeconds": 131.97291666666666,
+          "endSeconds": 135.30366666666666,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "Build the longer sentence from this beginning:"
+        },
+        {
+          "startSeconds": 135.60366666666667,
+          "endSeconds": 137.075125,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他赚的钱。"
+        },
+        {
+          "startSeconds": 137.37512500000003,
+          "endSeconds": 141.4882916666667,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "en",
+          "text": "Say: “The money he earns is pitifully little.”"
+        },
+        {
+          "startSeconds": 141.4882916666667,
+          "endSeconds": 149.4882916666667,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 149.4882916666667,
+          "endSeconds": 152.0771666666667,
+          "phase": "Story and practice — 2. Pitifully little",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他赚的钱，少得可怜。"
+        },
+        {
+          "startSeconds": 152.3771666666667,
+          "endSeconds": 162.37837500000003,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "en",
+          "text": "The underground factory damaged his lungs. Then he needed money for medical bills. Other jobs followed, but he still had almost nothing left."
+        },
+        {
+          "startSeconds": 162.67837500000005,
+          "endSeconds": 167.7860416666667,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "zh",
+          "text": "工作伤了他的身体。他生病了，还要花钱。"
+        },
+        {
+          "startSeconds": 168.08604166666672,
+          "endSeconds": 171.92337500000005,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "en",
+          "text": "Use our word for hurt. Say: “Hurt the body.”"
+        },
+        {
+          "startSeconds": 171.92337500000005,
+          "endSeconds": 177.92337500000005,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 177.92337500000005,
+          "endSeconds": 179.5682916666667,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "zh",
+          "text": "伤身体。"
+        },
+        {
+          "startSeconds": 179.86829166666672,
+          "endSeconds": 183.13016666666672,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "en",
+          "text": "Expand it: “Work injured his body.”"
+        },
+        {
+          "startSeconds": 183.13016666666672,
+          "endSeconds": 191.13016666666672,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 191.13016666666672,
+          "endSeconds": 193.26937500000005,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "zh",
+          "text": "工作伤了他的身体。"
+        },
+        {
+          "startSeconds": 193.56937500000006,
+          "endSeconds": 196.24137500000006,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now translate what you hear into English:"
+        },
+        {
+          "startSeconds": 196.54137500000007,
+          "endSeconds": 199.25929166666674,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这样工作，可能会伤身体。"
+        },
+        {
+          "startSeconds": 199.25929166666674,
+          "endSeconds": 203.25929166666674,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 203.25929166666674,
+          "endSeconds": 205.35941666666673,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "en",
+          "text": "Working like this might hurt the body."
+        },
+        {
+          "startSeconds": 205.65941666666674,
+          "endSeconds": 210.7043333333334,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "en",
+          "text": "Bring back an earlier word. Say: “Life really is too hard.”"
+        },
+        {
+          "startSeconds": 210.7043333333334,
+          "endSeconds": 218.7043333333334,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 218.7043333333334,
+          "endSeconds": 220.92491666666675,
+          "phase": "Story and practice — 3. The cost to his body",
+          "kind": "speech",
+          "language": "zh",
+          "text": "生活实在太难了。"
+        },
+        {
+          "startSeconds": 221.22491666666676,
+          "endSeconds": 232.06545833333342,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "en",
+          "text": "As a minor, he could not work legally. Employers used that against him. Now he is twenty. His new ID card means he can finally seek legal work."
+        },
+        {
+          "startSeconds": 232.36545833333344,
+          "endSeconds": 236.1318750000001,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "en",
+          "text": "Before the next sentence, retrieve the Chinese word for “law.”"
+        },
+        {
+          "startSeconds": 236.1318750000001,
+          "endSeconds": 242.1318750000001,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 242.1318750000001,
+          "endSeconds": 243.42254166666675,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "zh",
+          "text": "法律。"
+        },
+        {
+          "startSeconds": 243.72254166666676,
+          "endSeconds": 246.47879166666675,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "en",
+          "text": "Hear the difference one small word makes:"
+        },
+        {
+          "startSeconds": 246.77879166666676,
+          "endSeconds": 248.67133333333342,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "zh",
+          "text": "法律让他工作。"
+        },
+        {
+          "startSeconds": 248.67133333333342,
+          "endSeconds": 249.67133333333342,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 249.67133333333342,
+          "endSeconds": 251.91816666666676,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "zh",
+          "text": "法律不让他工作。"
+        },
+        {
+          "startSeconds": 252.21816666666678,
+          "endSeconds": 257.23158333333345,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "en",
+          "text": "Which sentence says he is not allowed to work? Repeat that sentence in your head."
+        },
+        {
+          "startSeconds": 257.23158333333345,
+          "endSeconds": 265.23158333333345,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 265.23158333333345,
+          "endSeconds": 267.47841666666676,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "zh",
+          "text": "法律不让他工作。"
+        },
+        {
+          "startSeconds": 267.77841666666677,
+          "endSeconds": 273.1327083333334,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now change it to his new situation: “Now the law lets him work.”"
+        },
+        {
+          "startSeconds": 273.1327083333334,
+          "endSeconds": 281.1327083333334,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 281.1327083333334,
+          "endSeconds": 284.2120416666668,
+          "phase": "Story and practice — 4. What the law allows",
+          "kind": "speech",
+          "language": "zh",
+          "text": "现在，法律让他工作了。"
+        },
+        {
+          "startSeconds": 284.5120416666668,
+          "endSeconds": 295.68962500000015,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "He puts away the card. His plan is to work as many as three jobs a day. His parents died when he was young; his family now is his grandmother and little sister. He makes a promise:"
+        },
+        {
+          "startSeconds": 295.98962500000016,
+          "endSeconds": 300.3477916666668,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "好。从今天开始，我们也要有钱。"
+        },
+        {
+          "startSeconds": 300.6477916666668,
+          "endSeconds": 303.8253750000002,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "Separate having money from wanting it. Listen:"
+        },
+        {
+          "startSeconds": 304.1253750000002,
+          "endSeconds": 305.43958333333353,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他有钱。"
+        },
+        {
+          "startSeconds": 305.43958333333353,
+          "endSeconds": 306.43958333333353,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 306.43958333333353,
+          "endSeconds": 308.0300000000002,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想有钱。"
+        },
+        {
+          "startSeconds": 308.3300000000002,
+          "endSeconds": 313.01270833333353,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "Which sentence expresses a wish? Rebuild that Chinese sentence."
+        },
+        {
+          "startSeconds": 313.01270833333353,
+          "endSeconds": 319.01270833333353,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 319.01270833333353,
+          "endSeconds": 320.6031250000002,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想有钱。"
+        },
+        {
+          "startSeconds": 320.9031250000002,
+          "endSeconds": 324.1650000000002,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "Change the person: “We want to have money.”"
+        },
+        {
+          "startSeconds": 324.1650000000002,
+          "endSeconds": 330.1650000000002,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 330.1650000000002,
+          "endSeconds": 331.6341666666669,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我们想有钱。"
+        },
+        {
+          "startSeconds": 331.9341666666669,
+          "endSeconds": 338.4802916666669,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now say: “He still does not have money.” Use the familiar word for “still.”"
+        },
+        {
+          "startSeconds": 338.4802916666669,
+          "endSeconds": 346.4802916666669,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 346.4802916666669,
+          "endSeconds": 348.2733333333336,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他还没有钱。"
+        },
+        {
+          "startSeconds": 348.5733333333336,
+          "endSeconds": 351.76525000000026,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "Two earlier ideas, without a new model first."
+        },
+        {
+          "startSeconds": 352.0652500000003,
+          "endSeconds": 356.43508333333364,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "His earnings are “pitifully little.” Bring back that Chinese phrase."
+        },
+        {
+          "startSeconds": 356.43508333333364,
+          "endSeconds": 362.43508333333364,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 362.43508333333364,
+          "endSeconds": 364.0187500000003,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "少得可怜。"
+        },
+        {
+          "startSeconds": 364.3187500000003,
+          "endSeconds": 368.3217500000003,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "Say: “Working like this might hurt the body.”"
+        },
+        {
+          "startSeconds": 368.3217500000003,
+          "endSeconds": 376.3217500000003,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 376.3217500000003,
+          "endSeconds": 379.03966666666696,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这样工作，可能会伤身体。"
+        },
+        {
+          "startSeconds": 379.339666666667,
+          "endSeconds": 387.749041666667,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "One final combination: “He really wants his family to have money.” Start with “he really wants.”"
+        },
+        {
+          "startSeconds": 387.749041666667,
+          "endSeconds": 397.749041666667,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 397.749041666667,
+          "endSeconds": 400.06145833333363,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他实在想让家人有钱。"
+        },
+        {
+          "startSeconds": 400.36145833333364,
+          "endSeconds": 406.3287500000003,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "en",
+          "text": "His family is not rich yet. But the door to legal employment has opened, and he has made his promise."
+        },
+        {
+          "startSeconds": 406.6287500000003,
+          "endSeconds": 407.8396250000003,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他回家了。"
+        },
+        {
+          "startSeconds": 407.8396250000003,
+          "endSeconds": 409.8396250000003,
+          "phase": "Story and practice — 5. A promise for the family",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 409.8396250000003,
+          "endSeconds": 418.8273750000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now hear the story in short Chinese phrases. After each phrase, a one-second pause, then its English meaning."
+        },
+        {
+          "startSeconds": 419.1273750000003,
+          "endSeconds": 421.2795833333336,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "李贤每天工作。"
+        },
+        {
+          "startSeconds": 421.2795833333336,
+          "endSeconds": 422.2795833333336,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 422.2795833333336,
+          "endSeconds": 424.2785000000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun worked every day."
+        },
+        {
+          "startSeconds": 424.2785000000003,
+          "endSeconds": 425.2785000000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 425.2785000000003,
+          "endSeconds": 427.6445000000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是赚的钱少得可怜。"
+        },
+        {
+          "startSeconds": 427.6445000000003,
+          "endSeconds": 428.6445000000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 428.6445000000003,
+          "endSeconds": 430.89516666666697,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But the money he earned was pitifully little."
+        },
+        {
+          "startSeconds": 430.89516666666697,
+          "endSeconds": 431.89516666666697,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 431.89516666666697,
+          "endSeconds": 434.1157500000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "生活实在太难了。"
+        },
+        {
+          "startSeconds": 434.1157500000003,
+          "endSeconds": 435.1157500000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 435.1157500000003,
+          "endSeconds": 436.79491666666695,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Life really was too hard."
+        },
+        {
+          "startSeconds": 436.79491666666695,
+          "endSeconds": 437.79491666666695,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 437.79491666666695,
+          "endSeconds": 439.9341250000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "工作伤了他的身体。"
+        },
+        {
+          "startSeconds": 439.9341250000003,
+          "endSeconds": 440.9341250000003,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 440.9341250000003,
+          "endSeconds": 442.4139583333336,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Work injured his body."
+        },
+        {
+          "startSeconds": 442.4139583333336,
+          "endSeconds": 443.4139583333336,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 443.4139583333336,
+          "endSeconds": 446.1644166666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他生病了，还要花钱。"
+        },
+        {
+          "startSeconds": 446.1644166666669,
+          "endSeconds": 447.1644166666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 447.1644166666669,
+          "endSeconds": 449.93825000000027,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He became ill and had to spend money too."
+        },
+        {
+          "startSeconds": 449.93825000000027,
+          "endSeconds": 450.93825000000027,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 450.93825000000027,
+          "endSeconds": 453.4909166666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "以前，法律不让他工作。"
+        },
+        {
+          "startSeconds": 453.4909166666669,
+          "endSeconds": 454.4909166666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 454.4909166666669,
+          "endSeconds": 457.0915416666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Before, the law did not let him work."
+        },
+        {
+          "startSeconds": 457.0915416666669,
+          "endSeconds": 458.0915416666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 458.0915416666669,
+          "endSeconds": 461.13200000000023,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "现在，他可以工作了。"
+        },
+        {
+          "startSeconds": 461.13200000000023,
+          "endSeconds": 462.13200000000023,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 462.13200000000023,
+          "endSeconds": 463.79387500000024,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now he could work."
+        },
+        {
+          "startSeconds": 463.79387500000024,
+          "endSeconds": 464.79387500000024,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 464.79387500000024,
+          "endSeconds": 466.1805416666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想多工作。"
+        },
+        {
+          "startSeconds": 466.1805416666669,
+          "endSeconds": 467.1805416666669,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 467.1805416666669,
+          "endSeconds": 468.43183333333354,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted to work more."
+        },
+        {
+          "startSeconds": 468.43183333333354,
+          "endSeconds": 469.43183333333354,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 469.43183333333354,
+          "endSeconds": 471.9733333333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是这样可能会伤身体。"
+        },
+        {
+          "startSeconds": 471.9733333333335,
+          "endSeconds": 472.9733333333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 472.9733333333335,
+          "endSeconds": 475.5737083333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But working like this might hurt his body."
+        },
+        {
+          "startSeconds": 475.5737083333335,
+          "endSeconds": 476.5737083333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 476.5737083333335,
+          "endSeconds": 478.77591666666683,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他不想再这样生活了。"
+        },
+        {
+          "startSeconds": 478.77591666666683,
+          "endSeconds": 479.77591666666683,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 479.77591666666683,
+          "endSeconds": 481.93279166666684,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He did not want to keep living this way."
+        },
+        {
+          "startSeconds": 481.93279166666684,
+          "endSeconds": 482.93279166666684,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 482.93279166666684,
+          "endSeconds": 484.5232083333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想有钱。"
+        },
+        {
+          "startSeconds": 484.5232083333335,
+          "endSeconds": 485.5232083333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 485.5232083333335,
+          "endSeconds": 486.93229166666686,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted to have money."
+        },
+        {
+          "startSeconds": 486.93229166666686,
+          "endSeconds": 487.93229166666686,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 487.93229166666686,
+          "endSeconds": 490.4649583333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想让奶奶和妹妹过得好。"
+        },
+        {
+          "startSeconds": 490.4649583333335,
+          "endSeconds": 491.4649583333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 491.4649583333335,
+          "endSeconds": 494.5426250000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted his grandmother and little sister to live well."
+        },
+        {
+          "startSeconds": 494.5426250000002,
+          "endSeconds": 495.5426250000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 495.5426250000002,
+          "endSeconds": 500.6228750000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他说：“从今天开始，我们也要有钱。”"
+        },
+        {
+          "startSeconds": 500.6228750000002,
+          "endSeconds": 501.6228750000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 501.6228750000002,
+          "endSeconds": 505.8106250000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He said, “Starting today, we are going to have money too.”"
+        },
+        {
+          "startSeconds": 505.8106250000002,
+          "endSeconds": 506.8106250000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 506.8106250000002,
+          "endSeconds": 508.0215000000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他回家了。"
+        },
+        {
+          "startSeconds": 508.0215000000002,
+          "endSeconds": 509.0215000000002,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 509.0215000000002,
+          "endSeconds": 509.9249583333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He went home."
+        },
+        {
+          "startSeconds": 509.9249583333335,
+          "endSeconds": 512.9249583333335,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 512.9249583333335,
+          "endSeconds": 517.7934166666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Last recall. Just the five words this time. Six seconds each."
+        },
+        {
+          "startSeconds": 518.0934166666668,
+          "endSeconds": 520.2598333333335,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "really; truly."
+        },
+        {
+          "startSeconds": 520.2598333333335,
+          "endSeconds": 526.2598333333335,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 526.2598333333335,
+          "endSeconds": 527.5311666666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "实在。"
+        },
+        {
+          "startSeconds": 527.8311666666668,
+          "endSeconds": 529.9975833333335,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "really; truly."
+        },
+        {
+          "startSeconds": 530.2975833333335,
+          "endSeconds": 532.0319583333335,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "pitiful; poor."
+        },
+        {
+          "startSeconds": 532.0319583333335,
+          "endSeconds": 538.0319583333335,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 538.0319583333335,
+          "endSeconds": 539.2298333333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可怜。"
+        },
+        {
+          "startSeconds": 539.5298333333334,
+          "endSeconds": 541.2642083333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "pitiful; poor."
+        },
+        {
+          "startSeconds": 541.5642083333333,
+          "endSeconds": 543.2339166666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "to hurt; to injure."
+        },
+        {
+          "startSeconds": 543.2339166666667,
+          "endSeconds": 549.2339166666667,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 549.2339166666667,
+          "endSeconds": 550.2429583333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "伤。"
+        },
+        {
+          "startSeconds": 550.5429583333333,
+          "endSeconds": 552.2126666666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "to hurt; to injure."
+        },
+        {
+          "startSeconds": 552.5126666666666,
+          "endSeconds": 553.1644166666666,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "law."
+        },
+        {
+          "startSeconds": 553.1644166666666,
+          "endSeconds": 559.1644166666666,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 559.1644166666666,
+          "endSeconds": 560.4550833333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "法律。"
+        },
+        {
+          "startSeconds": 560.7550833333332,
+          "endSeconds": 561.4068333333332,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "law."
+        },
+        {
+          "startSeconds": 561.7068333333332,
+          "endSeconds": 564.2945833333332,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "to have money; to be wealthy."
+        },
+        {
+          "startSeconds": 564.2945833333332,
+          "endSeconds": 570.2945833333332,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 570.2945833333332,
+          "endSeconds": 571.2729583333332,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "有钱。"
+        },
+        {
+          "startSeconds": 571.5729583333332,
+          "endSeconds": 574.1607083333332,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "to have money; to be wealthy."
+        },
+        {
+          "startSeconds": 574.4607083333332,
+          "endSeconds": 577.3148333333331,
+          "phase": "Listening checks",
+          "kind": "speech",
+          "language": "en",
+          "text": "Finish in the other direction. Think of the meaning."
+        },
+        {
+          "startSeconds": 577.6148333333331,
+          "endSeconds": 579.1984999999997,
+          "phase": "Listening checks",
+          "kind": "speech",
+          "language": "zh",
+          "text": "少得可怜。"
+        },
+        {
+          "startSeconds": 579.1984999999997,
+          "endSeconds": 583.1984999999997,
+          "phase": "Listening checks",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 583.1984999999997,
+          "endSeconds": 584.3717499999998,
+          "phase": "Listening checks",
+          "kind": "speech",
+          "language": "en",
+          "text": "Pitifully little."
+        },
+        {
+          "startSeconds": 584.6717499999997,
+          "endSeconds": 586.3166666666664,
+          "phase": "Listening checks",
+          "kind": "speech",
+          "language": "zh",
+          "text": "伤身体。"
+        },
+        {
+          "startSeconds": 586.3166666666664,
+          "endSeconds": 590.3166666666664,
+          "phase": "Listening checks",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 590.3166666666664,
+          "endSeconds": 592.1311249999997,
+          "phase": "Listening checks",
+          "kind": "speech",
+          "language": "en",
+          "text": "To hurt or harm the body."
+        },
+        {
+          "startSeconds": 592.4311249999996,
+          "endSeconds": 600.3115416666662,
+          "phase": "Next-story hook",
+          "kind": "speech",
+          "language": "en",
+          "text": "He comes home with a plan. Next time, his grandmother is hurt and cannot work. He will have to face what his family needs now."
+        }
+      ]
+    },
+    {
+      "id": "moonlight-audio-002",
+      "title": "Someone to Rely On",
+      "file": "moonlight-audio-002-1a10c341.mp3",
+      "seconds": 613.1660833333333,
+      "provider": "Offline Qwen3-TTS",
+      "voice": "Aiden / F003",
+      "format": "interactive-audio-story",
+      "segments": [
+        {
+          "startSeconds": 0.0,
+          "endSeconds": 9.923125,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lesson two. Someone to rely on. Build the Chinese quietly in your head. We will start with small phrases and put them together. Here are your five words."
+        },
+        {
+          "startSeconds": 10.223125000000001,
+          "endSeconds": 11.2185,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今。"
+        },
+        {
+          "startSeconds": 11.518500000000001,
+          "endSeconds": 13.190416666666668,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "now; nowadays."
+        },
+        {
+          "startSeconds": 13.190416666666668,
+          "endSeconds": 14.190416666666668,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 14.190416666666668,
+          "endSeconds": 15.103166666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "开口。"
+        },
+        {
+          "startSeconds": 15.403166666666667,
+          "endSeconds": 16.390916666666666,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "begin to speak."
+        },
+        {
+          "startSeconds": 16.390916666666666,
+          "endSeconds": 17.390916666666666,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 17.390916666666666,
+          "endSeconds": 18.281916666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "无法。"
+        },
+        {
+          "startSeconds": 18.581916666666668,
+          "endSeconds": 19.662833333333335,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "be unable to."
+        },
+        {
+          "startSeconds": 19.662833333333335,
+          "endSeconds": 20.662833333333335,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 20.662833333333335,
+          "endSeconds": 21.35729166666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "靠。"
+        },
+        {
+          "startSeconds": 21.65729166666667,
+          "endSeconds": 24.161833333333337,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "rely on; depend on."
+        },
+        {
+          "startSeconds": 24.161833333333337,
+          "endSeconds": 25.161833333333337,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 25.161833333333337,
+          "endSeconds": 25.962458333333338,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "唯一。"
+        },
+        {
+          "startSeconds": 26.26245833333334,
+          "endSeconds": 28.008583333333338,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "the only; sole."
+        },
+        {
+          "startSeconds": 28.008583333333338,
+          "endSeconds": 29.008583333333338,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 29.008583333333338,
+          "endSeconds": 53.67120833333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun comes home with his new identity card and a plan to earn money. But his grandmother is lying under her blankets. A fall on the stairs has injured her hip. She cannot work, and the family cannot afford proper hospital treatment. His little sister has gone out. In this quiet room, wanting a better life becomes something more personal: being someone his family can depend on."
+        },
+        {
+          "startSeconds": 53.97120833333334,
+          "endSeconds": 58.30670833333333,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶以前可以工作。如今，她无法工作了。"
+        },
+        {
+          "startSeconds": 58.60670833333333,
+          "endSeconds": 62.021166666666666,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "en",
+          "text": "Nowadays, or now in contrast with before:"
+        },
+        {
+          "startSeconds": 62.32116666666666,
+          "endSeconds": 63.316541666666666,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今。"
+        },
+        {
+          "startSeconds": 63.61654166666666,
+          "endSeconds": 72.271125,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "en",
+          "text": "Use the new word for now. Say: “Now, she cannot work.” You can use the familiar word for cannot first."
+        },
+        {
+          "startSeconds": 72.271125,
+          "endSeconds": 80.271125,
+          "phase": "Story and practice — Now things are different",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 80.271125,
+          "endSeconds": 82.235625,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，她不能工作了。"
+        },
+        {
+          "startSeconds": 82.535625,
+          "endSeconds": 86.98854166666666,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now replace cannot with our new expression, be unable to."
+        },
+        {
+          "startSeconds": 87.28854166666666,
+          "endSeconds": 88.43595833333333,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "无法工作。"
+        },
+        {
+          "startSeconds": 88.73595833333333,
+          "endSeconds": 94.20104166666667,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "en",
+          "text": "Build the whole sentence again with that expression. “Now, she is unable to work.”"
+        },
+        {
+          "startSeconds": 94.20104166666667,
+          "endSeconds": 102.20104166666667,
+          "phase": "Story and practice — Now things are different",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 102.20104166666667,
+          "endSeconds": 104.927375,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，她无法工作了。"
+        },
+        {
+          "startSeconds": 105.227375,
+          "endSeconds": 115.14645833333333,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "en",
+          "text": "Keep the sentence shape, but change work to go home: “Now, she is unable to go home.” This is language practice, not a new event."
+        },
+        {
+          "startSeconds": 115.14645833333333,
+          "endSeconds": 123.14645833333333,
+          "phase": "Story and practice — Now things are different",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 123.14645833333333,
+          "endSeconds": 125.13570833333333,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，她无法回家。"
+        },
+        {
+          "startSeconds": 125.43570833333332,
+          "endSeconds": 130.373875,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "en",
+          "text": "Bring back a word from last time. Say: “Life really is too hard.”"
+        },
+        {
+          "startSeconds": 130.373875,
+          "endSeconds": 138.373875,
+          "phase": "Story and practice — Now things are different",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 138.373875,
+          "endSeconds": 140.55929166666667,
+          "phase": "Story and practice — Now things are different",
+          "kind": "speech",
+          "language": "zh",
+          "text": "生活实在太难了。"
+        },
+        {
+          "startSeconds": 140.85929166666668,
+          "endSeconds": 146.30995833333336,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Under the blankets, Grandmother speaks first. She asks whether he has just come home."
+        },
+        {
+          "startSeconds": 146.60995833333337,
+          "endSeconds": 149.19200000000004,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶开口了：“你回来了？”"
+        },
+        {
+          "startSeconds": 149.49200000000005,
+          "endSeconds": 154.26958333333337,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Beginning to speak is different from simply opening something. Hear the whole word:"
+        },
+        {
+          "startSeconds": 154.56958333333338,
+          "endSeconds": 155.48233333333337,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "开口。"
+        },
+        {
+          "startSeconds": 155.78233333333338,
+          "endSeconds": 158.95991666666671,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Say just: “Grandmother began to speak.”"
+        },
+        {
+          "startSeconds": 158.95991666666671,
+          "endSeconds": 164.95991666666671,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 164.95991666666671,
+          "endSeconds": 166.14875000000004,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶开口了。"
+        },
+        {
+          "startSeconds": 166.44875000000005,
+          "endSeconds": 169.1274166666667,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Change the person: “He began to speak.”"
+        },
+        {
+          "startSeconds": 169.1274166666667,
+          "endSeconds": 175.1274166666667,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 175.1274166666667,
+          "endSeconds": 176.50895833333337,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他开口了。"
+        },
+        {
+          "startSeconds": 176.80895833333338,
+          "endSeconds": 184.61804166666673,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now make it negative: “He did not speak.” Use did not, followed by our new word."
+        },
+        {
+          "startSeconds": 184.61804166666673,
+          "endSeconds": 192.61804166666673,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 192.61804166666673,
+          "endSeconds": 193.89087500000005,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他没有开口。"
+        },
+        {
+          "startSeconds": 194.19087500000006,
+          "endSeconds": 195.68008333333339,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Listen to a different meaning."
+        },
+        {
+          "startSeconds": 195.9800833333334,
+          "endSeconds": 197.52350000000007,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他无法开口。"
+        },
+        {
+          "startSeconds": 197.52350000000007,
+          "endSeconds": 201.52350000000007,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 201.52350000000007,
+          "endSeconds": 212.54654166666674,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "He was unable to speak. That tells us he could not, rather than merely that he did not. This is a practice contrast; Lee Hyun does speak in the story."
+        },
+        {
+          "startSeconds": 212.84654166666675,
+          "endSeconds": 217.77766666666676,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "en",
+          "text": "Combine two of today’s words: “Unable to begin speaking.”"
+        },
+        {
+          "startSeconds": 217.77766666666676,
+          "endSeconds": 223.77766666666676,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 223.77766666666676,
+          "endSeconds": 225.1897083333334,
+          "phase": "Story and practice — Beginning to speak",
+          "kind": "speech",
+          "language": "zh",
+          "text": "无法开口。"
+        },
+        {
+          "startSeconds": 225.48970833333343,
+          "endSeconds": 234.39425000000008,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun asks about his little sister. We will call her simply little sister in our Chinese today."
+        },
+        {
+          "startSeconds": 234.6942500000001,
+          "endSeconds": 239.85858333333343,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他问：“妹妹呢？”奶奶说：“她出去了，还没回来。”"
+        },
+        {
+          "startSeconds": 240.15858333333344,
+          "endSeconds": 247.88337500000011,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "Grandmother worries about the company she may be keeping. Lee Hyun tries to reassure her. But Grandmother reminds him:"
+        },
+        {
+          "startSeconds": 248.18337500000013,
+          "endSeconds": 249.84641666666678,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "你是她唯一的哥哥。"
+        },
+        {
+          "startSeconds": 250.1464166666668,
+          "endSeconds": 251.55550000000014,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "The only older brother:"
+        },
+        {
+          "startSeconds": 251.85550000000015,
+          "endSeconds": 253.0667916666668,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "唯一的哥哥。"
+        },
+        {
+          "startSeconds": 253.3667916666668,
+          "endSeconds": 257.90725000000015,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "Change older brother to little sister: “The only little sister.”"
+        },
+        {
+          "startSeconds": 257.90725000000015,
+          "endSeconds": 263.90725000000015,
+          "phase": "Story and practice — The only brother",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 263.90725000000015,
+          "endSeconds": 265.04487500000016,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "唯一的妹妹。"
+        },
+        {
+          "startSeconds": 265.3448750000002,
+          "endSeconds": 270.5391250000002,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "Put the original phrase in a sentence: “I am her only older brother.”"
+        },
+        {
+          "startSeconds": 270.5391250000002,
+          "endSeconds": 278.5391250000002,
+          "phase": "Story and practice — The only brother",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 278.5391250000002,
+          "endSeconds": 280.5562500000002,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我是她唯一的哥哥。"
+        },
+        {
+          "startSeconds": 280.8562500000002,
+          "endSeconds": 285.65208333333356,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now say Grandmother’s version: “You are her only older brother.”"
+        },
+        {
+          "startSeconds": 285.65208333333356,
+          "endSeconds": 293.65208333333356,
+          "phase": "Story and practice — The only brother",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 293.65208333333356,
+          "endSeconds": 295.31512500000025,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "你是她唯一的哥哥。"
+        },
+        {
+          "startSeconds": 295.61512500000026,
+          "endSeconds": 297.20483333333357,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "One useful distinction."
+        },
+        {
+          "startSeconds": 297.5048333333336,
+          "endSeconds": 299.14000000000027,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "她只有一个哥哥。"
+        },
+        {
+          "startSeconds": 299.14000000000027,
+          "endSeconds": 300.14000000000027,
+          "phase": "Story and practice — The only brother",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 300.14000000000027,
+          "endSeconds": 301.9478333333336,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他是她唯一的哥哥。"
+        },
+        {
+          "startSeconds": 302.24783333333363,
+          "endSeconds": 308.97720833333364,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "en",
+          "text": "Both describe the same family relationship. With our new word, the only comes directly before the person:"
+        },
+        {
+          "startSeconds": 309.27720833333365,
+          "endSeconds": 310.48850000000033,
+          "phase": "Story and practice — The only brother",
+          "kind": "speech",
+          "language": "zh",
+          "text": "唯一的哥哥。"
+        },
+        {
+          "startSeconds": 310.78850000000034,
+          "endSeconds": 323.998041666667,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "Grandmother tells him that a brother should protect his little sister. Lee Hyun says yes. The responsibility is his. We can describe what he wants for his family with our fourth expression:"
+        },
+        {
+          "startSeconds": 324.298041666667,
+          "endSeconds": 325.83325000000036,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "妹妹可以靠他。"
+        },
+        {
+          "startSeconds": 326.1332500000004,
+          "endSeconds": 327.1210000000004,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "Rely on him:"
+        },
+        {
+          "startSeconds": 327.4210000000004,
+          "endSeconds": 328.3503333333337,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "靠他。"
+        },
+        {
+          "startSeconds": 328.6503333333337,
+          "endSeconds": 330.90208333333374,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "Change him to me. “Rely on me.”"
+        },
+        {
+          "startSeconds": 330.90208333333374,
+          "endSeconds": 336.90208333333374,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 336.90208333333374,
+          "endSeconds": 337.63983333333374,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "靠我。"
+        },
+        {
+          "startSeconds": 337.93983333333375,
+          "endSeconds": 341.79158333333373,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "Build a reassuring sentence: “You can rely on me.”"
+        },
+        {
+          "startSeconds": 341.79158333333373,
+          "endSeconds": 349.79158333333373,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 349.79158333333373,
+          "endSeconds": 351.08479166666706,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "你可以靠我。"
+        },
+        {
+          "startSeconds": 351.38479166666707,
+          "endSeconds": 356.3181666666671,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now make it about his sister: “My little sister can rely on me.”"
+        },
+        {
+          "startSeconds": 356.3181666666671,
+          "endSeconds": 364.3181666666671,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 364.3181666666671,
+          "endSeconds": 365.9616666666671,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "妹妹可以靠我。"
+        },
+        {
+          "startSeconds": 366.2616666666671,
+          "endSeconds": 375.9235416666671,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "He does not suddenly have money. He goes to his room thinking of work, his sister’s education, and everything his grandmother has done for them."
+        },
+        {
+          "startSeconds": 376.22354166666713,
+          "endSeconds": 379.9639583333338,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想让妹妹上大学，也想让奶奶过得好。"
+        },
+        {
+          "startSeconds": 380.2639583333338,
+          "endSeconds": 386.0363333333338,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "Combine two new words. Say: “Now, Grandmother can rely on me.”"
+        },
+        {
+          "startSeconds": 386.0363333333338,
+          "endSeconds": 394.0363333333338,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 394.0363333333338,
+          "endSeconds": 396.26404166666714,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，奶奶可以靠我。"
+        },
+        {
+          "startSeconds": 396.56404166666715,
+          "endSeconds": 402.2675000000005,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "en",
+          "text": "One longer sentence. “I am her only older brother. She can rely on me.”"
+        },
+        {
+          "startSeconds": 402.2675000000005,
+          "endSeconds": 412.2675000000005,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 412.2675000000005,
+          "endSeconds": 415.5420000000005,
+          "phase": "Story and practice — Someone to rely on",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我是她唯一的哥哥。她可以靠我。"
+        },
+        {
+          "startSeconds": 415.8420000000005,
+          "endSeconds": 423.05766666666716,
+          "phase": "Story — A decision for tomorrow",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他还没有钱。奶奶无法工作，妹妹还没有回家。可是，他想让她们过得好。"
+        },
+        {
+          "startSeconds": 423.35766666666717,
+          "endSeconds": 439.92408333333384,
+          "phase": "Story — A decision for tomorrow",
+          "kind": "speech",
+          "language": "en",
+          "text": "The problems have not vanished. What changes is his decision: he will look for work tomorrow. He is willing to do hard physical work or drive a taxi to help his sister reach college. For now, he has chosen what to do next."
+        },
+        {
+          "startSeconds": 440.22408333333385,
+          "endSeconds": 442.6099166666672,
+          "phase": "Story — A decision for tomorrow",
+          "kind": "speech",
+          "language": "zh",
+          "text": "明天，我要去找工作。"
+        },
+        {
+          "startSeconds": 442.9099166666672,
+          "endSeconds": 451.8976666666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now the story in Chinese. After each phrase, one second to think, then the English meaning."
+        },
+        {
+          "startSeconds": 452.1976666666672,
+          "endSeconds": 453.44395833333385,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "李贤回家了。"
+        },
+        {
+          "startSeconds": 453.44395833333385,
+          "endSeconds": 454.44395833333385,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 454.44395833333385,
+          "endSeconds": 455.9372916666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Lee Hyun came home."
+        },
+        {
+          "startSeconds": 455.9372916666672,
+          "endSeconds": 456.9372916666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 456.9372916666672,
+          "endSeconds": 458.1261250000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶开口了。"
+        },
+        {
+          "startSeconds": 458.1261250000005,
+          "endSeconds": 459.1261250000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 459.1261250000005,
+          "endSeconds": 460.70370833333385,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Grandmother began to speak."
+        },
+        {
+          "startSeconds": 460.70370833333385,
+          "endSeconds": 461.70370833333385,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 461.70370833333385,
+          "endSeconds": 463.5802500000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "她以前可以工作。"
+        },
+        {
+          "startSeconds": 463.5802500000005,
+          "endSeconds": 464.5802500000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 464.5802500000005,
+          "endSeconds": 465.90504166666716,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "She could work before."
+        },
+        {
+          "startSeconds": 465.90504166666716,
+          "endSeconds": 466.90504166666716,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 466.90504166666716,
+          "endSeconds": 469.6313750000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，她无法工作了。"
+        },
+        {
+          "startSeconds": 469.6313750000005,
+          "endSeconds": 470.6313750000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 470.6313750000005,
+          "endSeconds": 472.5349166666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now she was unable to work."
+        },
+        {
+          "startSeconds": 472.5349166666672,
+          "endSeconds": 473.5349166666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 473.5349166666672,
+          "endSeconds": 475.7203333333338,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "生活实在太难了。"
+        },
+        {
+          "startSeconds": 475.7203333333338,
+          "endSeconds": 476.7203333333338,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 476.7203333333338,
+          "endSeconds": 478.5507500000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Life really was too hard."
+        },
+        {
+          "startSeconds": 478.5507500000005,
+          "endSeconds": 479.5507500000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 479.5507500000005,
+          "endSeconds": 482.21120833333384,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "妹妹出去了，还没回来。"
+        },
+        {
+          "startSeconds": 482.21120833333384,
+          "endSeconds": 483.21120833333384,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 483.21120833333384,
+          "endSeconds": 486.56820833333387,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His little sister had gone out and had not come back."
+        },
+        {
+          "startSeconds": 486.56820833333387,
+          "endSeconds": 487.56820833333387,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 487.56820833333387,
+          "endSeconds": 489.3760416666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他是她唯一的哥哥。"
+        },
+        {
+          "startSeconds": 489.3760416666672,
+          "endSeconds": 490.3760416666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 490.3760416666672,
+          "endSeconds": 492.3012083333339,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He was her only older brother."
+        },
+        {
+          "startSeconds": 492.3012083333339,
+          "endSeconds": 493.3012083333339,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 493.3012083333339,
+          "endSeconds": 495.4272916666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想让妹妹上大学。"
+        },
+        {
+          "startSeconds": 495.4272916666672,
+          "endSeconds": 496.4272916666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 496.4272916666672,
+          "endSeconds": 499.1071250000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted his little sister to go to university."
+        },
+        {
+          "startSeconds": 499.1071250000005,
+          "endSeconds": 500.1071250000005,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 500.1071250000005,
+          "endSeconds": 501.9454166666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "也想让奶奶过得好。"
+        },
+        {
+          "startSeconds": 501.9454166666672,
+          "endSeconds": 502.9454166666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 502.9454166666672,
+          "endSeconds": 505.44887500000056,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "And he wanted his grandmother to live well too."
+        },
+        {
+          "startSeconds": 505.44887500000056,
+          "endSeconds": 506.44887500000056,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 506.44887500000056,
+          "endSeconds": 507.9840833333339,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "妹妹可以靠他。"
+        },
+        {
+          "startSeconds": 507.9840833333339,
+          "endSeconds": 508.9840833333339,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 508.9840833333339,
+          "endSeconds": 511.2494583333339,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His little sister could rely on him."
+        },
+        {
+          "startSeconds": 511.2494583333339,
+          "endSeconds": 512.2494583333339,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 512.2494583333339,
+          "endSeconds": 514.0988750000006,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶也可以靠他。"
+        },
+        {
+          "startSeconds": 514.0988750000006,
+          "endSeconds": 515.0988750000006,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 515.0988750000006,
+          "endSeconds": 517.5346666666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His grandmother could rely on him too."
+        },
+        {
+          "startSeconds": 517.5346666666672,
+          "endSeconds": 518.5346666666672,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 518.5346666666672,
+          "endSeconds": 520.713958333334,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "明天，他要去找工作。"
+        },
+        {
+          "startSeconds": 520.713958333334,
+          "endSeconds": 521.713958333334,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 521.713958333334,
+          "endSeconds": 523.7206666666673,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Tomorrow he would go and look for work."
+        },
+        {
+          "startSeconds": 523.7206666666673,
+          "endSeconds": 524.7206666666673,
+          "phase": "Phrase-by-phrase retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 524.7206666666673,
+          "endSeconds": 530.344208333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Retrieve the five words. Six seconds each. An answer in your head is enough."
+        },
+        {
+          "startSeconds": 530.644208333334,
+          "endSeconds": 532.3161250000006,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "now; nowadays."
+        },
+        {
+          "startSeconds": 532.3161250000006,
+          "endSeconds": 538.3161250000006,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 538.3161250000006,
+          "endSeconds": 539.3115000000006,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今。"
+        },
+        {
+          "startSeconds": 539.6115000000005,
+          "endSeconds": 541.2834166666672,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "now; nowadays."
+        },
+        {
+          "startSeconds": 541.5834166666672,
+          "endSeconds": 542.5711666666672,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "begin to speak."
+        },
+        {
+          "startSeconds": 542.5711666666672,
+          "endSeconds": 548.5711666666672,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 548.5711666666672,
+          "endSeconds": 549.4839166666671,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "开口。"
+        },
+        {
+          "startSeconds": 549.7839166666671,
+          "endSeconds": 550.7716666666671,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "begin to speak."
+        },
+        {
+          "startSeconds": 551.071666666667,
+          "endSeconds": 552.1525833333337,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "be unable to."
+        },
+        {
+          "startSeconds": 552.1525833333337,
+          "endSeconds": 558.1525833333337,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 558.1525833333337,
+          "endSeconds": 559.0435833333337,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "无法。"
+        },
+        {
+          "startSeconds": 559.3435833333336,
+          "endSeconds": 560.4245000000003,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "be unable to."
+        },
+        {
+          "startSeconds": 560.7245000000003,
+          "endSeconds": 563.229041666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "rely on; depend on."
+        },
+        {
+          "startSeconds": 563.229041666667,
+          "endSeconds": 569.229041666667,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 569.229041666667,
+          "endSeconds": 569.9235000000003,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "靠。"
+        },
+        {
+          "startSeconds": 570.2235000000003,
+          "endSeconds": 572.728041666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "rely on; depend on."
+        },
+        {
+          "startSeconds": 573.0280416666669,
+          "endSeconds": 574.7741666666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "the only; sole."
+        },
+        {
+          "startSeconds": 574.7741666666669,
+          "endSeconds": 580.7741666666669,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 580.7741666666669,
+          "endSeconds": 581.5747916666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "唯一。"
+        },
+        {
+          "startSeconds": 581.8747916666669,
+          "endSeconds": 583.6209166666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "the only; sole."
+        },
+        {
+          "startSeconds": 583.9209166666668,
+          "endSeconds": 585.5740833333335,
+          "phase": "Final listening checks",
+          "kind": "speech",
+          "language": "en",
+          "text": "Two last meaning checks."
+        },
+        {
+          "startSeconds": 585.8740833333335,
+          "endSeconds": 587.3330833333334,
+          "phase": "Final listening checks",
+          "kind": "speech",
+          "language": "zh",
+          "text": "她无法工作。"
+        },
+        {
+          "startSeconds": 587.3330833333334,
+          "endSeconds": 591.3330833333334,
+          "phase": "Final listening checks",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 591.3330833333334,
+          "endSeconds": 592.5826250000001,
+          "phase": "Final listening checks",
+          "kind": "speech",
+          "language": "en",
+          "text": "She is unable to work."
+        },
+        {
+          "startSeconds": 592.8826250000001,
+          "endSeconds": 594.1758333333335,
+          "phase": "Final listening checks",
+          "kind": "speech",
+          "language": "zh",
+          "text": "你可以靠我。"
+        },
+        {
+          "startSeconds": 594.1758333333335,
+          "endSeconds": 598.1758333333335,
+          "phase": "Final listening checks",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 598.1758333333335,
+          "endSeconds": 599.4087083333335,
+          "phase": "Final listening checks",
+          "kind": "speech",
+          "language": "en",
+          "text": "You can rely on me."
+        },
+        {
+          "startSeconds": 599.7087083333334,
+          "endSeconds": 613.1660833333334,
+          "phase": "Next-story hook",
+          "kind": "speech",
+          "language": "en",
+          "text": "Tomorrow means looking for work. Tonight, before that search begins, Lee Hyun turns on an old computer. Next time, we will discover the one place where this young man is far from powerless."
+        }
+      ]
     }
   ]
 }

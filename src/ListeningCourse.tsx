@@ -96,7 +96,7 @@ export default function ListeningCourse({ scope, onComplete }: Props) {
 
   useEffect(() => {
     if (!('mediaSession' in navigator)) return
-    navigator.mediaSession.metadata = new MediaMetadata({ title: lesson.title, artist: 'Chunky Chinese', album: 'Short listening lessons' })
+    navigator.mediaSession.metadata = new MediaMetadata({ title: lesson.title, artist: 'Chunky Chinese', album: 'Listening lessons' })
     const handlers: Array<[MediaSessionAction, MediaSessionActionHandler]> = [
       ['play', () => { void audio.current?.play().catch(() => setError('Tap Play to start the lesson.')) }],
       ['pause', () => audio.current?.pause()],
@@ -224,7 +224,7 @@ export default function ListeningCourse({ scope, onComplete }: Props) {
     <p id="listening-theme-help" className="listening-theme-help">Choose a theme to open its least-played lesson. Auto-next stays in that theme.</p>
     {jumpError && <p id="listening-jump-error" role="alert">{jumpError}</p>}
     <div className="listening-course-player">
-      <div className="listening-course-meta"><span>LESSON {index + 1} OF {lessons.length}</span><span>{recording ? formatTime(duration) : 'About 4 minutes'}</span></div>
+      <div className="listening-course-meta"><span>LESSON {index + 1} OF {lessons.length}</span><span>{recording ? formatTime(duration) : 'Loading duration…'}</span></div>
       <p className="listening-course-count" title="Counts when you reach the end after hearing at least 90% of a lesson. Saved on this device.">Listened {progress.listens[lesson.id] ?? 0} {(progress.listens[lesson.id] ?? 0) === 1 ? 'time' : 'times'}</p>
       <h1>{lesson.title}</h1><p className="listening-course-objective">{lesson.objective}</p>
     <audio key={`${lesson.id}:${playbackRun}`} ref={audio} data-lesson-id={lesson.id} data-playback-run={playbackRun} preload="metadata" src={src} aria-label="Lesson audio"
@@ -261,7 +261,7 @@ export default function ListeningCourse({ scope, onComplete }: Props) {
       </div>
     </div>
     {!nextLesson && <p className="listening-course-last">{theme === 'all' ? 'You have reached the latest lesson. More are on the way.' : 'This is the last lesson in this theme. Choose another theme or replay a lesson.'}</p>}
-    <div className="listening-course-vocabulary-heading"><h2>Words to listen for</h2><span>{lesson.focus.length} familiar pieces</span></div>
+    <div className="listening-course-vocabulary-heading"><h2>Words to listen for</h2><span>{lesson.focus.length} words & phrases</span></div>
     <div className="listening-course-focus" aria-label="Lesson vocabulary">{lesson.focus.map(word => <div key={word.zh}><span lang="zh-CN">{word.zh}</span><span className="listening-course-pinyin">{wordPinyin(word.zh)}</span><small>{word.en}</small></div>)}</div>
     <div className="listening-course-extras">
     {recording && recording.segments.length > 0 ? <details><summary>Transcript</summary><div className="listening-course-transcript">{recording?.segments.filter(s => s.kind === 'speech').map((segment, n) => <p key={n} lang={segment.language === 'zh' ? 'zh-CN' : 'en'}><button type="button" aria-label={`Jump to ${formatTime(segment.startSeconds)}`} onClick={() => { if (audio.current) audio.current.currentTime = segment.startSeconds }}>{formatTime(segment.startSeconds)}</button>{segment.text}{segment.language === 'zh' && segment.text && <span className="listening-phrase-pinyin">{pinyin(segment.text)}</span>}</p>)}</div></details> : <details><summary>Lesson phrases</summary><div className="listening-course-transcript">{[lesson.opening, ...lesson.ladder, ...lesson.transfers, ...lesson.dialogue].map((phrase, n) => <p key={n}><span lang="zh-CN">{phrase.zh}</span><span className="listening-phrase-pinyin">{pinyin(phrase.zh)}</span><small>{phrase.en}</small></p>)}</div></details>}

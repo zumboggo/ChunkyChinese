@@ -2287,5 +2287,193 @@
     "dialogueQuestion": "",
     "dialogueAnswer": "",
     "closing": []
+  },
+  {
+    "id": "moonlight-audio-001",
+    "theme": "lms-audio",
+    "title": "LMS Audio 1 · A Promise to Bring Home",
+    "objective": "Five new words through silent recall, sentence building, and a story. Aiden narrates; F003 speaks Mandarin at 85% speed.",
+    "prerequisites": [],
+    "focus": [
+      {
+        "zh": "实在",
+        "en": "really; truly",
+        "sourceConcept": null
+      },
+      {
+        "zh": "可怜",
+        "en": "pitiful; poor",
+        "sourceConcept": null
+      },
+      {
+        "zh": "伤",
+        "en": "to hurt; to injure",
+        "sourceConcept": null
+      },
+      {
+        "zh": "法律",
+        "en": "law",
+        "sourceConcept": null
+      },
+      {
+        "zh": "有钱",
+        "en": "to have money; to be wealthy",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "李贤每天工作。",
+      "en": "Lee Hyun worked every day."
+    },
+    "ladder": [
+      {
+        "zh": "可是赚的钱少得可怜。",
+        "en": "But the money he earned was pitifully little."
+      },
+      {
+        "zh": "生活实在太难了。",
+        "en": "Life really was too hard."
+      },
+      {
+        "zh": "工作伤了他的身体。",
+        "en": "Work injured his body."
+      },
+      {
+        "zh": "他生病了，还要花钱。",
+        "en": "He became ill and had to spend money too."
+      },
+      {
+        "zh": "以前，法律不让他工作。",
+        "en": "Before, the law did not let him work."
+      },
+      {
+        "zh": "现在，他可以工作了。",
+        "en": "Now he could work."
+      },
+      {
+        "zh": "他想多工作。",
+        "en": "He wanted to work more."
+      },
+      {
+        "zh": "可是这样可能会伤身体。",
+        "en": "But working like this might hurt his body."
+      },
+      {
+        "zh": "他不想再这样生活了。",
+        "en": "He did not want to keep living this way."
+      },
+      {
+        "zh": "他想有钱。",
+        "en": "He wanted to have money."
+      },
+      {
+        "zh": "他想让奶奶和妹妹过得好。",
+        "en": "He wanted his grandmother and little sister to live well."
+      },
+      {
+        "zh": "他说：“从今天开始，我们也要有钱。”",
+        "en": "He said, “Starting today, we are going to have money too.”"
+      },
+      {
+        "zh": "他回家了。",
+        "en": "He went home."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
+  },
+  {
+    "id": "moonlight-audio-002",
+    "theme": "lms-audio",
+    "title": "LMS Audio 2 · Someone to Rely On",
+    "objective": "Five new words through silent recall, sentence building, and a story. Aiden narrates; F003 speaks Mandarin at 85% speed.",
+    "prerequisites": [
+      "moonlight-audio-001"
+    ],
+    "focus": [
+      {
+        "zh": "如今",
+        "en": "now; nowadays",
+        "sourceConcept": null
+      },
+      {
+        "zh": "开口",
+        "en": "begin to speak",
+        "sourceConcept": null
+      },
+      {
+        "zh": "无法",
+        "en": "be unable to",
+        "sourceConcept": null
+      },
+      {
+        "zh": "靠",
+        "en": "rely on; depend on",
+        "sourceConcept": null
+      },
+      {
+        "zh": "唯一",
+        "en": "the only; sole",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "李贤回家了。",
+      "en": "Lee Hyun came home."
+    },
+    "ladder": [
+      {
+        "zh": "奶奶开口了。",
+        "en": "Grandmother began to speak."
+      },
+      {
+        "zh": "她以前可以工作。",
+        "en": "She could work before."
+      },
+      {
+        "zh": "如今，她无法工作了。",
+        "en": "Now she was unable to work."
+      },
+      {
+        "zh": "生活实在太难了。",
+        "en": "Life really was too hard."
+      },
+      {
+        "zh": "妹妹出去了，还没回来。",
+        "en": "His little sister had gone out and had not come back."
+      },
+      {
+        "zh": "他是她唯一的哥哥。",
+        "en": "He was her only older brother."
+      },
+      {
+        "zh": "他想让妹妹上大学。",
+        "en": "He wanted his little sister to go to university."
+      },
+      {
+        "zh": "也想让奶奶过得好。",
+        "en": "And he wanted his grandmother to live well too."
+      },
+      {
+        "zh": "妹妹可以靠他。",
+        "en": "His little sister could rely on him."
+      },
+      {
+        "zh": "奶奶也可以靠他。",
+        "en": "His grandmother could rely on him too."
+      },
+      {
+        "zh": "明天，他要去找工作。",
+        "en": "Tomorrow he would go and look for work."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
   }
 ]
