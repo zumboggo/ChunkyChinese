@@ -204,3 +204,9 @@ The explicitly published lesson recordings and timestamped transcripts live in
 `src/content/listening-additional.json`. Private source books, vocabulary exports,
 voice references, and synthesis caches remain local. IDs `moonlight-audio-001`
 and `moonlight-audio-002` are new; retired `listening-031`–`033` are not reused.
+
+Lessons 3 (*The One Place He Could Grow*) and 4 (*What the Money Is For*)
+continue the same audio collection. They group meaningful recall between story
+scenes, accept short answers with optional expansions, and follow the bilingual
+retelling with the same passage entirely in Chinese. Their IDs are
+`moonlight-audio-003` and `moonlight-audio-004`.

@@ -2475,5 +2475,171 @@
     "dialogueQuestion": "",
     "dialogueAnswer": "",
     "closing": []
+  },
+  {
+    "id": "moonlight-audio-003",
+    "theme": "lms-audio",
+    "title": "LMS Audio 3 · The One Place He Could Grow",
+    "objective": "Five words through meaningful story choices and quiet recall. Short answers are enough. Includes a bilingual retelling and an uninterrupted Chinese replay.",
+    "prerequisites": [
+      "moonlight-audio-002"
+    ],
+    "focus": [
+      {
+        "zh": "角色",
+        "en": "a character in a game or story",
+        "sourceConcept": null
+      },
+      {
+        "zh": "装备",
+        "en": "equipment; gear",
+        "sourceConcept": null
+      },
+      {
+        "zh": "提升",
+        "en": "improve; raise",
+        "sourceConcept": null
+      },
+      {
+        "zh": "升级",
+        "en": "level up",
+        "sourceConcept": null
+      },
+      {
+        "zh": "根本",
+        "en": "at all; simply, in a negative statement",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "他的电脑很旧。",
+      "en": "His computer was very old."
+    },
+    "ladder": [
+      {
+        "zh": "他喜欢这个游戏。",
+        "en": "He liked this game."
+      },
+      {
+        "zh": "他想提升角色的能力。",
+        "en": "He wanted to improve his character’s abilities."
+      },
+      {
+        "zh": "也想有更好的装备。",
+        "en": "He wanted better equipment too."
+      },
+      {
+        "zh": "以前，他打不过那些怪物。",
+        "en": "Before, he could not defeat those monsters."
+      },
+      {
+        "zh": "角色升级了，也变强了。",
+        "en": "His character leveled up and grew stronger."
+      },
+      {
+        "zh": "如今，他打得过那些怪物了。",
+        "en": "Now he could defeat those monsters."
+      },
+      {
+        "zh": "别人根本打不过他。",
+        "en": "Other people could not beat him at all."
+      },
+      {
+        "zh": "可是，他的角色无法再升级了。",
+        "en": "But his character could not level up anymore."
+      },
+      {
+        "zh": "他根本不想玩这个游戏了。",
+        "en": "He simply did not want to play this game anymore."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
+  },
+  {
+    "id": "moonlight-audio-004",
+    "theme": "lms-audio",
+    "title": "LMS Audio 4 · What the Money Is For",
+    "objective": "Five words through meaningful story choices and quiet recall. Short answers are enough. Includes a bilingual retelling and an uninterrupted Chinese replay.",
+    "prerequisites": [
+      "moonlight-audio-003"
+    ],
+    "focus": [
+      {
+        "zh": "虚拟现实",
+        "en": "virtual reality",
+        "sourceConcept": null
+      },
+      {
+        "zh": "冒险",
+        "en": "go on an adventure; adventure",
+        "sourceConcept": null
+      },
+      {
+        "zh": "目标",
+        "en": "a goal",
+        "sourceConcept": null
+      },
+      {
+        "zh": "挣",
+        "en": "earn money",
+        "sourceConcept": null
+      },
+      {
+        "zh": "放下",
+        "en": "put down; let go of",
+        "sourceConcept": null
+      }
+    ],
+    "opening": {
+      "zh": "他想玩一个虚拟现实游戏。",
+      "en": "He wanted to play a virtual reality game."
+    },
+    "ladder": [
+      {
+        "zh": "在这个游戏里，他可以去冒险。",
+        "en": "In this game, he could go on adventures."
+      },
+      {
+        "zh": "也可以去钓鱼。",
+        "en": "He could also go fishing."
+      },
+      {
+        "zh": "可是，他没有那么多钱。",
+        "en": "But he did not have that much money."
+      },
+      {
+        "zh": "奶奶需要看病。",
+        "en": "Grandmother needed medical care."
+      },
+      {
+        "zh": "妹妹需要上大学。",
+        "en": "His little sister needed to go to university."
+      },
+      {
+        "zh": "他想挣更多的钱。",
+        "en": "He wanted to earn more money."
+      },
+      {
+        "zh": "他的目标是让家人过得好。",
+        "en": "His goal was to help his family live well."
+      },
+      {
+        "zh": "如今，他要先挣钱。",
+        "en": "Now he had to earn money first."
+      },
+      {
+        "zh": "他要放下这个老游戏。",
+        "en": "He was going to let go of the old game."
+      }
+    ],
+    "transfers": [],
+    "dialogue": [],
+    "dialogueQuestion": "",
+    "dialogueAnswer": "",
+    "closing": []
   }
 ]

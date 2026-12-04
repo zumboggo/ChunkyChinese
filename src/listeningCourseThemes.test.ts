@@ -16,7 +16,7 @@ it('keeps themed navigation in the theme even across gaps in lesson numbers', ()
   const ids = lessonsInTheme(lessons, 'deliveries').map(item => item.id)
   expect(nextCourseLesson(ids, 'listening-013', true)).toBe('listening-015')
   expect(nextCourseLesson(ids, 'listening-015', true)).toBeNull()
-  expect(lessonsInTheme(lessons, 'all')).toHaveLength(32)
+  expect(lessonsInTheme(lessons, 'all')).toHaveLength(34)
   expect(lessons.every(lesson => courseThemes.some(theme => theme.id === lesson.theme))).toBe(true)
 })
 
@@ -29,6 +29,6 @@ it('makes the ten LMS lessons available in course order', () => {
 })
 
 it('keeps new audio stories separate from the original LMS lessons', () => {
-  expect(lessonsInTheme(lessons, 'lms-audio').map(x => x.id)).toEqual(['moonlight-audio-001', 'moonlight-audio-002'])
+  expect(lessonsInTheme(lessons, 'lms-audio').map(x => x.id)).toEqual(['moonlight-audio-001', 'moonlight-audio-002', 'moonlight-audio-003', 'moonlight-audio-004'])
   expect(lessons.some(x => ['listening-031', 'listening-032', 'listening-033'].includes(x.id))).toBe(false)
 })

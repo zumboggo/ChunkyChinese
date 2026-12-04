@@ -11016,6 +11016,2400 @@
           "text": "Tomorrow means looking for work. Tonight, before that search begins, Lee Hyun turns on an old computer. Next time, we will discover the one place where this young man is far from powerless."
         }
       ]
+    },
+    {
+      "id": "moonlight-audio-003",
+      "title": "The One Place He Could Grow",
+      "file": "moonlight-audio-003-349d08c3.mp3",
+      "seconds": 587.7844583333333,
+      "provider": "Offline Qwen3-TTS",
+      "voice": "Aiden / F003",
+      "format": "interactive-audio-story",
+      "segments": [
+        {
+          "startSeconds": 0.0,
+          "endSeconds": 13.78775,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Today, we enter the one place where Lee Hyun can see himself getting stronger. Answer quietly in your head. A word or short phrase is enough. Longer answers are optional. Here are our five words."
+        },
+        {
+          "startSeconds": 14.087750000000002,
+          "endSeconds": 14.969250000000002,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色。"
+        },
+        {
+          "startSeconds": 15.269250000000003,
+          "endSeconds": 17.857000000000003,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a character in a game or story."
+        },
+        {
+          "startSeconds": 17.857000000000003,
+          "endSeconds": 18.857000000000003,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 18.857000000000003,
+          "endSeconds": 19.634833333333336,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "装备。"
+        },
+        {
+          "startSeconds": 19.934833333333337,
+          "endSeconds": 21.673375000000004,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "equipment; gear."
+        },
+        {
+          "startSeconds": 21.673375000000004,
+          "endSeconds": 22.673375000000004,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 22.673375000000004,
+          "endSeconds": 23.668375000000005,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升。"
+        },
+        {
+          "startSeconds": 23.968375000000005,
+          "endSeconds": 25.870625000000004,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "improve; raise."
+        },
+        {
+          "startSeconds": 25.870625000000004,
+          "endSeconds": 26.870625000000004,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 26.870625000000004,
+          "endSeconds": 27.881500000000003,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "升级。"
+        },
+        {
+          "startSeconds": 28.181500000000003,
+          "endSeconds": 28.935708333333338,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "level up."
+        },
+        {
+          "startSeconds": 28.935708333333338,
+          "endSeconds": 29.935708333333338,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 29.935708333333338,
+          "endSeconds": 30.60179166666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "根本。"
+        },
+        {
+          "startSeconds": 30.90179166666667,
+          "endSeconds": 34.34612500000001,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "at all; simply, in a negative statement."
+        },
+        {
+          "startSeconds": 34.34612500000001,
+          "endSeconds": 35.34612500000001,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 35.34612500000001,
+          "endSeconds": 56.46079166666668,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "The old computer hums. It cannot run most modern games, but it can still run Continent of Magic. We will call it the old game in Chinese. Outside this game, Lee Hyun works hard and stays poor. Inside it, effort produces something he can see. Before we follow him, bring back one thought from home."
+        },
+        {
+          "startSeconds": 56.76079166666668,
+          "endSeconds": 62.21145833333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "His family needs someone to depend on. Recall just “rely on me.”"
+        },
+        {
+          "startSeconds": 62.21145833333334,
+          "endSeconds": 68.21145833333334,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 68.21145833333334,
+          "endSeconds": 68.84920833333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "靠我。"
+        },
+        {
+          "startSeconds": 69.14920833333333,
+          "endSeconds": 86.40233333333333,
+          "phase": "Scene 1 — Effort that changes something",
+          "kind": "speech",
+          "language": "en",
+          "text": "This was his first game. He does not spend his time making friends or joining battles between groups. He keeps fighting monsters, then moves on to harder ones. To someone watching, it might look like work. To him, something important is changing."
+        },
+        {
+          "startSeconds": 86.70233333333333,
+          "endSeconds": 92.876875,
+          "phase": "Scene 1 — Effort that changes something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他喜欢这个游戏。在游戏里，他有一个角色。他想让这个角色更强。"
+        },
+        {
+          "startSeconds": 93.176875,
+          "endSeconds": 97.08541666666666,
+          "phase": "Scene 1 — Effort that changes something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想提升角色的能力，也想有更好的装备。"
+        },
+        {
+          "startSeconds": 97.38541666666666,
+          "endSeconds": 106.204625,
+          "phase": "Scene 1 — Effort that changes something",
+          "kind": "speech",
+          "language": "en",
+          "text": "The character is the person he plays. Equipment is what that character uses. The pleasure comes from seeing both improve."
+        },
+        {
+          "startSeconds": 106.50462499999999,
+          "endSeconds": 111.60674999999999,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "en",
+          "text": "For these answers, speak for his wish rather than describing a stranger’s game."
+        },
+        {
+          "startSeconds": 111.90674999999999,
+          "endSeconds": 115.52358333333332,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "en",
+          "text": "What does he want to make stronger? Recall “my character.”"
+        },
+        {
+          "startSeconds": 115.52358333333332,
+          "endSeconds": 121.52358333333332,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 121.52358333333332,
+          "endSeconds": 122.54499999999999,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的角色。"
+        },
+        {
+          "startSeconds": 122.84499999999998,
+          "endSeconds": 129.46474999999998,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "en",
+          "text": "What would help him face harder fights? Say “better equipment.” If it comes easily, add “I want.”"
+        },
+        {
+          "startSeconds": 129.46474999999998,
+          "endSeconds": 137.46474999999998,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 137.46474999999998,
+          "endSeconds": 138.69674999999998,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "zh",
+          "text": "更好的装备。"
+        },
+        {
+          "startSeconds": 138.69674999999998,
+          "endSeconds": 139.69674999999998,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 139.69674999999998,
+          "endSeconds": 141.55941666666664,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想有更好的装备。"
+        },
+        {
+          "startSeconds": 141.85941666666665,
+          "endSeconds": 144.95812499999997,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "en",
+          "text": "One useful phrase for what all that practice does:"
+        },
+        {
+          "startSeconds": 145.25812499999998,
+          "endSeconds": 146.46512499999997,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升能力。"
+        },
+        {
+          "startSeconds": 146.76512499999998,
+          "endSeconds": 153.21591666666666,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "en",
+          "text": "Give his effort a purpose: “Improve my character’s abilities.” “Improve abilities” is already enough."
+        },
+        {
+          "startSeconds": 153.21591666666666,
+          "endSeconds": 161.21591666666666,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 161.21591666666666,
+          "endSeconds": 162.42291666666665,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升能力。"
+        },
+        {
+          "startSeconds": 162.42291666666665,
+          "endSeconds": 163.42291666666665,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 163.42291666666665,
+          "endSeconds": 165.39908333333332,
+          "phase": "Practice 1 — Give his effort a purpose",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升我的角色的能力。"
+        },
+        {
+          "startSeconds": 165.69908333333333,
+          "endSeconds": 177.05604166666666,
+          "phase": "Scene 2 — A victory he can feel",
+          "kind": "speech",
+          "language": "en",
+          "text": "Sometimes a single level takes a month. He keeps going. The reward is not only a number. An enemy that once stopped him no longer can. Listen to that change."
+        },
+        {
+          "startSeconds": 177.35604166666667,
+          "endSeconds": 186.02212500000002,
+          "phase": "Scene 2 — A victory he can feel",
+          "kind": "speech",
+          "language": "zh",
+          "text": "以前，他打不过那些怪物。如今，他的角色更强了，装备也更好了。他打得过那些怪物了。"
+        },
+        {
+          "startSeconds": 186.32212500000003,
+          "endSeconds": 191.79575000000003,
+          "phase": "Scene 2 — A victory he can feel",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色升级了，他很高兴。他喜欢看着自己的角色变强。"
+        },
+        {
+          "startSeconds": 192.09575000000004,
+          "endSeconds": 197.56483333333338,
+          "phase": "Scene 2 — A victory he can feel",
+          "kind": "speech",
+          "language": "en",
+          "text": "That is why another level matters. He can do something he could not do before."
+        },
+        {
+          "startSeconds": 197.8648333333334,
+          "endSeconds": 202.54808333333338,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "The number has finally gone up. Say “leveled up.”"
+        },
+        {
+          "startSeconds": 202.54808333333338,
+          "endSeconds": 208.54808333333338,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 208.54808333333338,
+          "endSeconds": 209.55712500000004,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "升级了。"
+        },
+        {
+          "startSeconds": 209.85712500000005,
+          "endSeconds": 214.30429166666673,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Who leveled up? Add the game character. “The character leveled up.”"
+        },
+        {
+          "startSeconds": 214.30429166666673,
+          "endSeconds": 222.30429166666673,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 222.30429166666673,
+          "endSeconds": 223.67416666666674,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色升级了。"
+        },
+        {
+          "startSeconds": 223.97416666666675,
+          "endSeconds": 229.77175000000008,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Hear two related ideas. One is broader improvement; the other is gaining a level."
+        },
+        {
+          "startSeconds": 230.0717500000001,
+          "endSeconds": 231.2787500000001,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升能力。"
+        },
+        {
+          "startSeconds": 231.2787500000001,
+          "endSeconds": 232.2787500000001,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 232.2787500000001,
+          "endSeconds": 233.6486250000001,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色升级了。"
+        },
+        {
+          "startSeconds": 233.9486250000001,
+          "endSeconds": 244.71104166666677,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "He has become more capable, but we are not claiming a new level. Which phrase means “improve abilities”?"
+        },
+        {
+          "startSeconds": 244.71104166666677,
+          "endSeconds": 250.71104166666677,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 250.71104166666677,
+          "endSeconds": 251.91804166666677,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升能力。"
+        },
+        {
+          "startSeconds": 252.21804166666678,
+          "endSeconds": 261.6367916666668,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "en",
+          "text": "Outside the game, Grandmother still needs help. Bring back “unable to work.” If you want, say “Grandmother is unable to work.”"
+        },
+        {
+          "startSeconds": 261.6367916666668,
+          "endSeconds": 269.6367916666668,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 269.6367916666668,
+          "endSeconds": 271.0037916666668,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "无法工作。"
+        },
+        {
+          "startSeconds": 271.0037916666668,
+          "endSeconds": 272.0037916666668,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 272.0037916666668,
+          "endSeconds": 273.5415833333335,
+          "phase": "Practice 2 — Put the change into words",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶无法工作。"
+        },
+        {
+          "startSeconds": 273.8415833333335,
+          "endSeconds": 291.7716666666669,
+          "phase": "Scene 3 — Nothing left to climb",
+          "kind": "speech",
+          "language": "en",
+          "text": "Eventually he reaches the highest level. No one else has done it in the game’s history. Places that require a whole group of other players are places he can clear alone. He even defeats dragons. The character who always had another level to chase has reached the end."
+        },
+        {
+          "startSeconds": 292.0716666666669,
+          "endSeconds": 298.89495833333353,
+          "phase": "Scene 3 — Nothing left to climb",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他的角色已经很强了。别人根本打不过他。可是，他的角色无法再升级了。"
+        },
+        {
+          "startSeconds": 299.19495833333355,
+          "endSeconds": 305.80475000000024,
+          "phase": "Scene 3 — Nothing left to climb",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他以前想提升能力，想有更好的装备。如今，他根本不想玩这个游戏了。"
+        },
+        {
+          "startSeconds": 306.10475000000025,
+          "endSeconds": 318.4744166666669,
+          "phase": "Scene 3 — Nothing left to climb",
+          "kind": "speech",
+          "language": "en",
+          "text": "He has achieved something extraordinary. Yet the activity that gave him joy no longer holds him. His success is real; so is the loss of interest."
+        },
+        {
+          "startSeconds": 318.7744166666669,
+          "endSeconds": 326.59437500000024,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "en",
+          "text": "In these negative sentences, our final word makes the statement stronger: not at all, or simply not."
+        },
+        {
+          "startSeconds": 326.89437500000025,
+          "endSeconds": 335.11487500000027,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "en",
+          "text": "He is beyond the other players. Say “They cannot beat me at all.” “Cannot beat me at all” is enough."
+        },
+        {
+          "startSeconds": 335.11487500000027,
+          "endSeconds": 343.11487500000027,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 343.11487500000027,
+          "endSeconds": 344.5547083333336,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "zh",
+          "text": "根本打不过我。"
+        },
+        {
+          "startSeconds": 344.5547083333336,
+          "endSeconds": 345.5547083333336,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 345.5547083333336,
+          "endSeconds": 347.2937500000003,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他们根本打不过我。"
+        },
+        {
+          "startSeconds": 347.5937500000003,
+          "endSeconds": 355.8103750000003,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now express the surprising feeling: “I simply do not want to play anymore.” Start with the short version if you prefer."
+        },
+        {
+          "startSeconds": 355.8103750000003,
+          "endSeconds": 363.8103750000003,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 363.8103750000003,
+          "endSeconds": 365.2546250000003,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "zh",
+          "text": "根本不想玩了。"
+        },
+        {
+          "startSeconds": 365.2546250000003,
+          "endSeconds": 366.2546250000003,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 366.2546250000003,
+          "endSeconds": 367.79595833333366,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我根本不想玩了。"
+        },
+        {
+          "startSeconds": 368.09595833333367,
+          "endSeconds": 373.81475000000034,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "en",
+          "text": "One last small recall. What word names the gear he worked so hard to improve?"
+        },
+        {
+          "startSeconds": 373.81475000000034,
+          "endSeconds": 379.81475000000034,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 379.81475000000034,
+          "endSeconds": 380.59258333333366,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "zh",
+          "text": "装备。"
+        },
+        {
+          "startSeconds": 380.8925833333337,
+          "endSeconds": 390.98587500000036,
+          "phase": "Practice 3 — Say what success did not solve",
+          "kind": "speech",
+          "language": "en",
+          "text": "No need to invent a happier ending. This part of his story ends with an achievement, and with the discovery that achievement alone is no longer enough."
+        },
+        {
+          "startSeconds": 391.2858750000004,
+          "endSeconds": 399.600541666667,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now hear the same story in short phrases. After each Chinese phrase, one second, then its English meaning."
+        },
+        {
+          "startSeconds": 399.90054166666704,
+          "endSeconds": 401.3394583333337,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他的电脑很旧。"
+        },
+        {
+          "startSeconds": 401.3394583333337,
+          "endSeconds": 402.3394583333337,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 402.3394583333337,
+          "endSeconds": 404.52187500000036,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His computer was very old."
+        },
+        {
+          "startSeconds": 404.52187500000036,
+          "endSeconds": 405.52187500000036,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 405.52187500000036,
+          "endSeconds": 407.2593750000004,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他喜欢这个游戏。"
+        },
+        {
+          "startSeconds": 407.2593750000004,
+          "endSeconds": 408.2593750000004,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 408.2593750000004,
+          "endSeconds": 409.513166666667,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He liked this game."
+        },
+        {
+          "startSeconds": 409.513166666667,
+          "endSeconds": 410.513166666667,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 410.513166666667,
+          "endSeconds": 412.79800000000034,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想提升角色的能力。"
+        },
+        {
+          "startSeconds": 412.79800000000034,
+          "endSeconds": 413.79800000000034,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 413.79800000000034,
+          "endSeconds": 416.38575000000037,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted to improve his character’s abilities."
+        },
+        {
+          "startSeconds": 416.38575000000037,
+          "endSeconds": 417.38575000000037,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 417.38575000000037,
+          "endSeconds": 419.1578750000004,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "也想有更好的装备。"
+        },
+        {
+          "startSeconds": 419.1578750000004,
+          "endSeconds": 420.1578750000004,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 420.1578750000004,
+          "endSeconds": 421.8197500000004,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted better equipment too."
+        },
+        {
+          "startSeconds": 421.8197500000004,
+          "endSeconds": 422.8197500000004,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 422.8197500000004,
+          "endSeconds": 425.4808750000004,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "以前，他打不过那些怪物。"
+        },
+        {
+          "startSeconds": 425.4808750000004,
+          "endSeconds": 426.4808750000004,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 426.4808750000004,
+          "endSeconds": 429.3214166666671,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Before, he could not defeat those monsters."
+        },
+        {
+          "startSeconds": 429.3214166666671,
+          "endSeconds": 430.3214166666671,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 430.3214166666671,
+          "endSeconds": 432.8165000000005,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色升级了，也变强了。"
+        },
+        {
+          "startSeconds": 432.8165000000005,
+          "endSeconds": 433.8165000000005,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 433.8165000000005,
+          "endSeconds": 436.23570833333383,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His character leveled up and grew stronger."
+        },
+        {
+          "startSeconds": 436.23570833333383,
+          "endSeconds": 437.23570833333383,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 437.23570833333383,
+          "endSeconds": 440.0823750000005,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，他打得过那些怪物了。"
+        },
+        {
+          "startSeconds": 440.0823750000005,
+          "endSeconds": 441.0823750000005,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 441.0823750000005,
+          "endSeconds": 443.3474166666672,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now he could defeat those monsters."
+        },
+        {
+          "startSeconds": 443.3474166666672,
+          "endSeconds": 444.3474166666672,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 444.3474166666672,
+          "endSeconds": 446.3204583333339,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "别人根本打不过他。"
+        },
+        {
+          "startSeconds": 446.3204583333339,
+          "endSeconds": 447.3204583333339,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 447.3204583333339,
+          "endSeconds": 449.57112500000056,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Other people could not beat him at all."
+        },
+        {
+          "startSeconds": 449.57112500000056,
+          "endSeconds": 450.57112500000056,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 450.57112500000056,
+          "endSeconds": 453.67350000000056,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是，他的角色无法再升级了。"
+        },
+        {
+          "startSeconds": 453.67350000000056,
+          "endSeconds": 454.67350000000056,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 454.67350000000056,
+          "endSeconds": 457.51404166666725,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But his character could not level up anymore."
+        },
+        {
+          "startSeconds": 457.51404166666725,
+          "endSeconds": 458.51404166666725,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 458.51404166666725,
+          "endSeconds": 460.8058750000006,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他根本不想玩这个游戏了。"
+        },
+        {
+          "startSeconds": 460.8058750000006,
+          "endSeconds": 461.8058750000006,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 461.8058750000006,
+          "endSeconds": 464.49304166666724,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He simply did not want to play this game anymore."
+        },
+        {
+          "startSeconds": 464.49304166666724,
+          "endSeconds": 465.49304166666724,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 465.49304166666724,
+          "endSeconds": 473.8752083333339,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now settle back and hear it together. No answer to prepare. Follow whatever you can; you already know this story."
+        },
+        {
+          "startSeconds": 474.1752083333339,
+          "endSeconds": 496.20837500000056,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他的电脑很旧。他喜欢这个游戏。他想提升角色的能力。也想有更好的装备。以前，他打不过那些怪物。角色升级了，也变强了。如今，他打得过那些怪物了。别人根本打不过他。可是，他的角色无法再升级了。他根本不想玩这个游戏了。"
+        },
+        {
+          "startSeconds": 496.20837500000056,
+          "endSeconds": 499.20837500000056,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 499.20837500000056,
+          "endSeconds": 504.4245416666672,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Five small recalls. Think of the word, then hear it again with its meaning."
+        },
+        {
+          "startSeconds": 504.7245416666672,
+          "endSeconds": 507.31229166666725,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a character in a game or story."
+        },
+        {
+          "startSeconds": 507.31229166666725,
+          "endSeconds": 513.3122916666673,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 513.3122916666673,
+          "endSeconds": 514.1937916666673,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色。"
+        },
+        {
+          "startSeconds": 514.4937916666672,
+          "endSeconds": 517.0815416666672,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a character in a game or story."
+        },
+        {
+          "startSeconds": 517.3815416666672,
+          "endSeconds": 519.1200833333339,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "equipment; gear."
+        },
+        {
+          "startSeconds": 519.1200833333339,
+          "endSeconds": 525.1200833333339,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 525.1200833333339,
+          "endSeconds": 525.8979166666672,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "装备。"
+        },
+        {
+          "startSeconds": 526.1979166666672,
+          "endSeconds": 527.9364583333339,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "equipment; gear."
+        },
+        {
+          "startSeconds": 528.2364583333339,
+          "endSeconds": 530.1387083333339,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "improve; raise."
+        },
+        {
+          "startSeconds": 530.1387083333339,
+          "endSeconds": 536.1387083333339,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 536.1387083333339,
+          "endSeconds": 537.1337083333339,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "提升。"
+        },
+        {
+          "startSeconds": 537.4337083333338,
+          "endSeconds": 539.3359583333338,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "improve; raise."
+        },
+        {
+          "startSeconds": 539.6359583333337,
+          "endSeconds": 540.390166666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "level up."
+        },
+        {
+          "startSeconds": 540.390166666667,
+          "endSeconds": 546.390166666667,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 546.390166666667,
+          "endSeconds": 547.4010416666671,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "升级。"
+        },
+        {
+          "startSeconds": 547.701041666667,
+          "endSeconds": 548.4552500000003,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "level up."
+        },
+        {
+          "startSeconds": 548.7552500000003,
+          "endSeconds": 552.1995833333336,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "at all; simply, in a negative statement."
+        },
+        {
+          "startSeconds": 552.1995833333336,
+          "endSeconds": 558.1995833333336,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 558.1995833333336,
+          "endSeconds": 558.8656666666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "根本。"
+        },
+        {
+          "startSeconds": 559.1656666666669,
+          "endSeconds": 562.6100000000002,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "at all; simply, in a negative statement."
+        },
+        {
+          "startSeconds": 562.9100000000002,
+          "endSeconds": 564.1505416666669,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "A final meaning check."
+        },
+        {
+          "startSeconds": 564.4505416666668,
+          "endSeconds": 566.3373333333335,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他根本不想玩了。"
+        },
+        {
+          "startSeconds": 566.3373333333335,
+          "endSeconds": 570.3373333333335,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 570.3373333333335,
+          "endSeconds": 575.7129166666668,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "He simply does not want to play anymore. It is his desire that has changed."
+        },
+        {
+          "startSeconds": 576.0129166666668,
+          "endSeconds": 587.7844583333334,
+          "phase": "Next-story hook",
+          "kind": "speech",
+          "language": "en",
+          "text": "The old game has nothing left for him to climb. A newer world promises adventures that feel real. Next time, he must weigh that possibility against what his family needs."
+        }
+      ]
+    },
+    {
+      "id": "moonlight-audio-004",
+      "title": "What the Money Is For",
+      "file": "moonlight-audio-004-fe1b1c2c.mp3",
+      "seconds": 604.5110416666666,
+      "provider": "Offline Qwen3-TTS",
+      "voice": "Aiden / F003",
+      "format": "interactive-audio-story",
+      "segments": [
+        {
+          "startSeconds": 0.0,
+          "endSeconds": 10.75625,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Today, Lee Hyun has to choose what his money is for. A short answer is enough; longer answers are optional. First, our five words."
+        },
+        {
+          "startSeconds": 11.05625,
+          "endSeconds": 12.328083333333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "虚拟现实。"
+        },
+        {
+          "startSeconds": 12.628083333333334,
+          "endSeconds": 13.8855,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "virtual reality."
+        },
+        {
+          "startSeconds": 13.8855,
+          "endSeconds": 14.8855,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 14.8855,
+          "endSeconds": 15.682,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "冒险。"
+        },
+        {
+          "startSeconds": 15.982000000000001,
+          "endSeconds": 18.232666666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "go on an adventure; adventure."
+        },
+        {
+          "startSeconds": 18.232666666666667,
+          "endSeconds": 19.232666666666667,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 19.232666666666667,
+          "endSeconds": 19.958,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "目标。"
+        },
+        {
+          "startSeconds": 20.258,
+          "endSeconds": 20.842875,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "a goal."
+        },
+        {
+          "startSeconds": 20.842875,
+          "endSeconds": 21.842875,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 21.842875,
+          "endSeconds": 22.430333333333333,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "挣。"
+        },
+        {
+          "startSeconds": 22.730333333333334,
+          "endSeconds": 23.564458333333334,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "earn money."
+        },
+        {
+          "startSeconds": 23.564458333333334,
+          "endSeconds": 24.564458333333334,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 24.564458333333334,
+          "endSeconds": 25.57275,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "放下。"
+        },
+        {
+          "startSeconds": 25.87275,
+          "endSeconds": 27.703166666666668,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "put down; let go of."
+        },
+        {
+          "startSeconds": 27.703166666666668,
+          "endSeconds": 28.703166666666668,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 28.703166666666668,
+          "endSeconds": 54.12341666666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Imagine a game that feels like entering another world. Royal Road offers an enormous range of lives and adventures. You could explore, or spend days fishing with friends. Lee Hyun knows it exists. But knowing about a door is different from being able to open it. His old computer is struggling, and entering this new world costs money his family does not have."
+        },
+        {
+          "startSeconds": 54.42341666666667,
+          "endSeconds": 60.88529166666667,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "Before today’s story, recall the old game: what is the Chinese word for the character he plays?"
+        },
+        {
+          "startSeconds": 60.88529166666667,
+          "endSeconds": 66.88529166666666,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 66.88529166666666,
+          "endSeconds": 67.77779166666666,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "角色。"
+        },
+        {
+          "startSeconds": 68.07779166666666,
+          "endSeconds": 71.00258333333332,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "en",
+          "text": "And what does that character do when it gains a level?"
+        },
+        {
+          "startSeconds": 71.00258333333332,
+          "endSeconds": 77.00258333333332,
+          "phase": "Opening",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 77.00258333333332,
+          "endSeconds": 78.06087499999998,
+          "phase": "Opening",
+          "kind": "speech",
+          "language": "zh",
+          "text": "升级。"
+        },
+        {
+          "startSeconds": 78.36087499999998,
+          "endSeconds": 92.56995833333332,
+          "phase": "Scene 1 — A world he wants to enter",
+          "kind": "speech",
+          "language": "en",
+          "text": "The new game is called Royal Road. We will say the new game in our Chinese. The technology is virtual reality: a game world experienced as though you were inside it. Learn that longer expression as one whole phrase."
+        },
+        {
+          "startSeconds": 92.86995833333332,
+          "endSeconds": 94.14179166666665,
+          "phase": "Scene 1 — A world he wants to enter",
+          "kind": "speech",
+          "language": "zh",
+          "text": "虚拟现实。"
+        },
+        {
+          "startSeconds": 94.14179166666665,
+          "endSeconds": 96.14179166666665,
+          "phase": "Scene 1 — A world he wants to enter",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 96.14179166666665,
+          "endSeconds": 102.74424999999998,
+          "phase": "Scene 1 — A world he wants to enter",
+          "kind": "speech",
+          "language": "zh",
+          "text": "这是一个虚拟现实游戏。在这个游戏里，你可以去冒险，也可以去钓鱼。"
+        },
+        {
+          "startSeconds": 103.04424999999998,
+          "endSeconds": 108.18829166666664,
+          "phase": "Scene 1 — A world he wants to enter",
+          "kind": "speech",
+          "language": "zh",
+          "text": "你想去冒险，就去冒险。你想钓鱼，就去钓鱼。"
+        },
+        {
+          "startSeconds": 108.48829166666664,
+          "endSeconds": 117.82266666666663,
+          "phase": "Scene 1 — A world he wants to enter",
+          "kind": "speech",
+          "language": "en",
+          "text": "That freedom is part of the attraction. He would not simply watch a character on his old screen. There is a whole new world of possibilities."
+        },
+        {
+          "startSeconds": 118.12266666666663,
+          "endSeconds": 123.06879166666663,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "en",
+          "text": "Recall the technology that makes this invitation possible: “virtual reality.”"
+        },
+        {
+          "startSeconds": 123.06879166666663,
+          "endSeconds": 129.06879166666664,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 129.06879166666664,
+          "endSeconds": 130.340625,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "虚拟现实。"
+        },
+        {
+          "startSeconds": 130.640625,
+          "endSeconds": 138.62820833333333,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "en",
+          "text": "Give that world a short invitation: “Go on an adventure.” If you like, say “I want to go on an adventure.”"
+        },
+        {
+          "startSeconds": 138.62820833333333,
+          "endSeconds": 146.62820833333333,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 146.62820833333333,
+          "endSeconds": 147.791375,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "去冒险。"
+        },
+        {
+          "startSeconds": 147.791375,
+          "endSeconds": 148.791375,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 148.791375,
+          "endSeconds": 150.23891666666665,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想去冒险。"
+        },
+        {
+          "startSeconds": 150.53891666666667,
+          "endSeconds": 159.53620833333332,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "en",
+          "text": "For one moment, make the choice yours. Adventure, or fishing with friends? Choose quietly. There is no correct preference."
+        },
+        {
+          "startSeconds": 159.53620833333332,
+          "endSeconds": 163.53620833333332,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 163.53620833333332,
+          "endSeconds": 166.55391666666665,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "en",
+          "text": "If adventure is your choice, you can use:"
+        },
+        {
+          "startSeconds": 166.85391666666666,
+          "endSeconds": 168.30145833333333,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想去冒险。"
+        },
+        {
+          "startSeconds": 168.60145833333334,
+          "endSeconds": 170.26333333333335,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "en",
+          "text": "If you would rather fish:"
+        },
+        {
+          "startSeconds": 170.56333333333336,
+          "endSeconds": 172.00700000000003,
+          "phase": "Practice 1 — Let the invitation mean something",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想去钓鱼。"
+        },
+        {
+          "startSeconds": 172.30700000000004,
+          "endSeconds": 195.02475000000004,
+          "phase": "Scene 2 — The price has another meaning",
+          "kind": "speech",
+          "language": "en",
+          "text": "Then comes the cost. The equipment needed to enter virtual reality costs more than ten million won in this story. For Lee Hyun, that money already has a purpose: his grandmother’s medical treatment, or his little sister’s university education. The attraction is real. It does not come first."
+        },
+        {
+          "startSeconds": 195.32475000000005,
+          "endSeconds": 203.2589583333334,
+          "phase": "Scene 2 — The price has another meaning",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想玩这个虚拟现实游戏，可是他没有那么多钱。奶奶需要看病，妹妹需要上大学。"
+        },
+        {
+          "startSeconds": 203.5589583333334,
+          "endSeconds": 208.49850000000006,
+          "phase": "Scene 2 — The price has another meaning",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想挣更多的钱，让奶奶和妹妹过得好。这是他的目标。"
+        },
+        {
+          "startSeconds": 208.79850000000008,
+          "endSeconds": 217.21404166666673,
+          "phase": "Scene 2 — The price has another meaning",
+          "kind": "speech",
+          "language": "en",
+          "text": "The question has changed. It is no longer only what he would enjoy buying. It is what that money could do for the people at home."
+        },
+        {
+          "startSeconds": 217.51404166666674,
+          "endSeconds": 223.1332500000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "We use today’s single-character word for earning money, pronounced with a falling tone."
+        },
+        {
+          "startSeconds": 223.4332500000001,
+          "endSeconds": 224.41995833333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "挣钱。"
+        },
+        {
+          "startSeconds": 224.71995833333344,
+          "endSeconds": 230.10383333333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Put his immediate need into words: “Earn more money.” “Earn money” is enough."
+        },
+        {
+          "startSeconds": 230.10383333333343,
+          "endSeconds": 236.10383333333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 236.10383333333343,
+          "endSeconds": 237.09054166666675,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "挣钱。"
+        },
+        {
+          "startSeconds": 237.09054166666675,
+          "endSeconds": 238.09054166666675,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 238.09054166666675,
+          "endSeconds": 239.5943750000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "挣更多的钱。"
+        },
+        {
+          "startSeconds": 239.8943750000001,
+          "endSeconds": 242.90345833333345,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Say what he wants: “I want to earn more money.”"
+        },
+        {
+          "startSeconds": 242.90345833333345,
+          "endSeconds": 250.90345833333345,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 250.90345833333345,
+          "endSeconds": 252.77216666666678,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想挣更多的钱。"
+        },
+        {
+          "startSeconds": 253.0721666666668,
+          "endSeconds": 256.5989583333334,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now the useful phrase for a purpose you are working toward:"
+        },
+        {
+          "startSeconds": 256.89895833333344,
+          "endSeconds": 258.22258333333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的目标。"
+        },
+        {
+          "startSeconds": 258.52258333333344,
+          "endSeconds": 266.8546250000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Give him a simple statement of that purpose: “My goal is to earn money.” You can answer with just “my goal.”"
+        },
+        {
+          "startSeconds": 266.8546250000001,
+          "endSeconds": 274.8546250000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 274.8546250000001,
+          "endSeconds": 276.1782500000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的目标。"
+        },
+        {
+          "startSeconds": 276.1782500000001,
+          "endSeconds": 277.1782500000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 277.1782500000001,
+          "endSeconds": 278.9248333333334,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我的目标是挣钱。"
+        },
+        {
+          "startSeconds": 279.22483333333344,
+          "endSeconds": 286.8653750000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "en",
+          "text": "Bring back his promise from home: “Grandmother can rely on me.” “Rely on me” is enough."
+        },
+        {
+          "startSeconds": 286.8653750000001,
+          "endSeconds": 294.8653750000001,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 294.8653750000001,
+          "endSeconds": 295.68883333333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "靠我。"
+        },
+        {
+          "startSeconds": 295.68883333333343,
+          "endSeconds": 296.68883333333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 296.68883333333343,
+          "endSeconds": 298.13358333333343,
+          "phase": "Practice 2 — Name what matters",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶可以靠我。"
+        },
+        {
+          "startSeconds": 298.43358333333344,
+          "endSeconds": 318.3685000000001,
+          "phase": "Scene 3 — Letting go of something that mattered",
+          "kind": "speech",
+          "language": "en",
+          "text": "He has decided to concentrate on earning money. That means dealing with the old game too, the one in which his character became so powerful. He decides to delete the account so it will no longer distract him. This is not an account he has already erased; it is a decision he is about to act on."
+        },
+        {
+          "startSeconds": 318.6685000000001,
+          "endSeconds": 324.1716666666668,
+          "phase": "Scene 3 — Letting go of something that mattered",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想挣钱，也想玩游戏。可是，如今，他要先挣钱。"
+        },
+        {
+          "startSeconds": 324.4716666666668,
+          "endSeconds": 329.03633333333346,
+          "phase": "Scene 3 — Letting go of something that mattered",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他要放下这个老游戏。他的目标是让家人过得好。"
+        },
+        {
+          "startSeconds": 329.33633333333347,
+          "endSeconds": 338.92308333333347,
+          "phase": "Scene 3 — Letting go of something that mattered",
+          "kind": "speech",
+          "language": "en",
+          "text": "Our last word can mean physically putting something down. Here, it means letting go. The game mattered to him. His family matters more."
+        },
+        {
+          "startSeconds": 339.2230833333335,
+          "endSeconds": 344.4372083333335,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Give this decision its short phrase: “Let go of this game.”"
+        },
+        {
+          "startSeconds": 344.4372083333335,
+          "endSeconds": 350.4372083333335,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 350.4372083333335,
+          "endSeconds": 352.27837500000015,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "放下这个游戏。"
+        },
+        {
+          "startSeconds": 352.57837500000016,
+          "endSeconds": 359.3860833333335,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Make the decision his own: “I am going to let go of this game.” A short phrase still counts."
+        },
+        {
+          "startSeconds": 359.3860833333335,
+          "endSeconds": 367.3860833333335,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 367.3860833333335,
+          "endSeconds": 369.2462916666668,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我要放下这个游戏。"
+        },
+        {
+          "startSeconds": 369.54629166666683,
+          "endSeconds": 378.7950000000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now name the priority: “Earn money first.” If that is easy, say “Now, I must earn money first.”"
+        },
+        {
+          "startSeconds": 378.7950000000002,
+          "endSeconds": 386.7950000000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 386.7950000000002,
+          "endSeconds": 387.9666250000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "先挣钱。"
+        },
+        {
+          "startSeconds": 387.9666250000002,
+          "endSeconds": 388.9666250000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 388.9666250000002,
+          "endSeconds": 391.3167500000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，我要先挣钱。"
+        },
+        {
+          "startSeconds": 391.6167500000002,
+          "endSeconds": 397.0548750000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "Recall the possibility he is setting aside: “I want to go on an adventure.”"
+        },
+        {
+          "startSeconds": 397.0548750000002,
+          "endSeconds": 405.0548750000002,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 405.0548750000002,
+          "endSeconds": 406.5024166666669,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "zh",
+          "text": "我想去冒险。"
+        },
+        {
+          "startSeconds": 406.8024166666669,
+          "endSeconds": 417.8821666666669,
+          "phase": "Practice 3 — Give the decision a voice",
+          "kind": "speech",
+          "language": "en",
+          "text": "He can want that adventure and still choose his family. That is what makes the decision matter. He has chosen his priority, even though carrying it out may be difficult."
+        },
+        {
+          "startSeconds": 418.1821666666669,
+          "endSeconds": 425.4013750000002,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Hear the story again, one Chinese phrase at a time. One second to think, then the English meaning."
+        },
+        {
+          "startSeconds": 425.7013750000002,
+          "endSeconds": 428.26512500000024,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想玩一个虚拟现实游戏。"
+        },
+        {
+          "startSeconds": 428.26512500000024,
+          "endSeconds": 429.26512500000024,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 429.26512500000024,
+          "endSeconds": 431.69550000000027,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted to play a virtual reality game."
+        },
+        {
+          "startSeconds": 431.69550000000027,
+          "endSeconds": 432.69550000000027,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 432.69550000000027,
+          "endSeconds": 435.61400000000026,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "在这个游戏里，他可以去冒险。"
+        },
+        {
+          "startSeconds": 435.61400000000026,
+          "endSeconds": 436.61400000000026,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 436.61400000000026,
+          "endSeconds": 439.21025000000026,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "In this game, he could go on adventures."
+        },
+        {
+          "startSeconds": 439.21025000000026,
+          "endSeconds": 440.21025000000026,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 440.21025000000026,
+          "endSeconds": 441.75800000000027,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "也可以去钓鱼。"
+        },
+        {
+          "startSeconds": 441.75800000000027,
+          "endSeconds": 442.75800000000027,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 442.75800000000027,
+          "endSeconds": 444.1834583333336,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He could also go fishing."
+        },
+        {
+          "startSeconds": 444.1834583333336,
+          "endSeconds": 445.1834583333336,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 445.1834583333336,
+          "endSeconds": 447.7115000000002,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "可是，他没有那么多钱。"
+        },
+        {
+          "startSeconds": 447.7115000000002,
+          "endSeconds": 448.7115000000002,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 448.7115000000002,
+          "endSeconds": 450.8868750000002,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "But he did not have that much money."
+        },
+        {
+          "startSeconds": 450.8868750000002,
+          "endSeconds": 451.8868750000002,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 451.8868750000002,
+          "endSeconds": 453.4370000000002,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "奶奶需要看病。"
+        },
+        {
+          "startSeconds": 453.4370000000002,
+          "endSeconds": 454.4370000000002,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 454.4370000000002,
+          "endSeconds": 456.5191250000002,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Grandmother needed medical care."
+        },
+        {
+          "startSeconds": 456.5191250000002,
+          "endSeconds": 457.5191250000002,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 457.5191250000002,
+          "endSeconds": 459.5742500000002,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "妹妹需要上大学。"
+        },
+        {
+          "startSeconds": 459.5742500000002,
+          "endSeconds": 460.5742500000002,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 460.5742500000002,
+          "endSeconds": 463.07770833333353,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His little sister needed to go to university."
+        },
+        {
+          "startSeconds": 463.07770833333353,
+          "endSeconds": 464.07770833333353,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 464.07770833333353,
+          "endSeconds": 465.79845833333354,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想挣更多的钱。"
+        },
+        {
+          "startSeconds": 465.79845833333354,
+          "endSeconds": 466.79845833333354,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 466.79845833333354,
+          "endSeconds": 468.81366666666685,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He wanted to earn more money."
+        },
+        {
+          "startSeconds": 468.81366666666685,
+          "endSeconds": 469.81366666666685,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 469.81366666666685,
+          "endSeconds": 472.0588333333335,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他的目标是让家人过得好。"
+        },
+        {
+          "startSeconds": 472.0588333333335,
+          "endSeconds": 473.0588333333335,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 473.0588333333335,
+          "endSeconds": 475.66241666666684,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "His goal was to help his family live well."
+        },
+        {
+          "startSeconds": 475.66241666666684,
+          "endSeconds": 476.66241666666684,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 476.66241666666684,
+          "endSeconds": 479.03087500000015,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "如今，他要先挣钱。"
+        },
+        {
+          "startSeconds": 479.03087500000015,
+          "endSeconds": 480.03087500000015,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 480.03087500000015,
+          "endSeconds": 482.26375000000013,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now he had to earn money first."
+        },
+        {
+          "startSeconds": 482.26375000000013,
+          "endSeconds": 483.26375000000013,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 483.26375000000013,
+          "endSeconds": 485.36495833333345,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他要放下这个老游戏。"
+        },
+        {
+          "startSeconds": 485.36495833333345,
+          "endSeconds": 486.36495833333345,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 486.36495833333345,
+          "endSeconds": 489.5611250000001,
+          "phase": "Bilingual retelling",
+          "kind": "speech",
+          "language": "en",
+          "text": "He was going to let go of the old game."
+        },
+        {
+          "startSeconds": 489.5611250000001,
+          "endSeconds": 490.5611250000001,
+          "phase": "Bilingual retelling",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 490.5611250000001,
+          "endSeconds": 498.80383333333344,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "en",
+          "text": "Now hear that same passage without the translations. Nothing new, and no questions. Let the story carry you."
+        },
+        {
+          "startSeconds": 499.10383333333345,
+          "endSeconds": 519.8297916666668,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他想玩一个虚拟现实游戏。在这个游戏里，他可以去冒险。也可以去钓鱼。可是，他没有那么多钱。奶奶需要看病。妹妹需要上大学。他想挣更多的钱。他的目标是让家人过得好。如今，他要先挣钱。他要放下这个老游戏。"
+        },
+        {
+          "startSeconds": 519.8297916666668,
+          "endSeconds": 522.8297916666668,
+          "phase": "Uninterrupted Chinese replay",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 522.8297916666668,
+          "endSeconds": 528.1160416666668,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "Last recall: the five words and their meanings. Six seconds for each."
+        },
+        {
+          "startSeconds": 528.4160416666667,
+          "endSeconds": 529.6734583333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "virtual reality."
+        },
+        {
+          "startSeconds": 529.6734583333334,
+          "endSeconds": 535.6734583333334,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 535.6734583333334,
+          "endSeconds": 536.9452916666668,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "虚拟现实。"
+        },
+        {
+          "startSeconds": 537.2452916666667,
+          "endSeconds": 538.5027083333334,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "virtual reality."
+        },
+        {
+          "startSeconds": 538.8027083333334,
+          "endSeconds": 541.0533750000001,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "go on an adventure; adventure."
+        },
+        {
+          "startSeconds": 541.0533750000001,
+          "endSeconds": 547.0533750000001,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 547.0533750000001,
+          "endSeconds": 547.8498750000001,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "冒险。"
+        },
+        {
+          "startSeconds": 548.1498750000001,
+          "endSeconds": 550.4005416666668,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "go on an adventure; adventure."
+        },
+        {
+          "startSeconds": 550.7005416666667,
+          "endSeconds": 551.2854166666667,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a goal."
+        },
+        {
+          "startSeconds": 551.2854166666667,
+          "endSeconds": 557.2854166666667,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 557.2854166666667,
+          "endSeconds": 558.01075,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "目标。"
+        },
+        {
+          "startSeconds": 558.31075,
+          "endSeconds": 558.895625,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "a goal."
+        },
+        {
+          "startSeconds": 559.195625,
+          "endSeconds": 560.0297499999999,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "earn money."
+        },
+        {
+          "startSeconds": 560.0297499999999,
+          "endSeconds": 566.0297499999999,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 566.0297499999999,
+          "endSeconds": 566.6172083333332,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "挣。"
+        },
+        {
+          "startSeconds": 566.9172083333332,
+          "endSeconds": 567.7513333333332,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "earn money."
+        },
+        {
+          "startSeconds": 568.0513333333331,
+          "endSeconds": 569.8817499999998,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "put down; let go of."
+        },
+        {
+          "startSeconds": 569.8817499999998,
+          "endSeconds": 575.8817499999998,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 575.8817499999998,
+          "endSeconds": 576.8900416666664,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "放下。"
+        },
+        {
+          "startSeconds": 577.1900416666664,
+          "endSeconds": 579.0204583333331,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "put down; let go of."
+        },
+        {
+          "startSeconds": 579.320458333333,
+          "endSeconds": 580.7295416666664,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "One final meaning check."
+        },
+        {
+          "startSeconds": 581.0295416666663,
+          "endSeconds": 583.161458333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "zh",
+          "text": "他要放下这个游戏。"
+        },
+        {
+          "startSeconds": 583.161458333333,
+          "endSeconds": 587.161458333333,
+          "phase": "Closing recall",
+          "kind": "silence",
+          "language": "silence"
+        },
+        {
+          "startSeconds": 587.161458333333,
+          "endSeconds": 593.033458333333,
+          "phase": "Closing recall",
+          "kind": "speech",
+          "language": "en",
+          "text": "He is going to let go of this game. Here, letting go is a choice about how to spend his life."
+        },
+        {
+          "startSeconds": 593.3334583333329,
+          "endSeconds": 604.5110416666663,
+          "phase": "Next-story hook",
+          "kind": "speech",
+          "language": "en",
+          "text": "He has chosen to put earning money first. Now the old game asks him to confirm the deletion. Next time, before he answers, another possibility occurs to him."
+        }
+      ]
     }
   ]
 }
