@@ -1,0 +1,8 @@
+.listening-downloads { margin-top: 24px; padding: 20px; border: 1px solid var(--listen-line); border-radius: 16px; background: var(--listen-paper); }
+.listening-downloads p { color: var(--listen-muted); font-size: .9rem; line-height: 1.6; }
+.listening-downloads fieldset { border: 0; padding: 0; margin: 16px 0; display: grid; gap: 4px; }
+.listening-downloads legend { font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+.listening-downloads label { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.listening-downloads input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--listen-accent); }
+.listening-downloads small { color: var(--listen-muted); }
+.listening-downloads .listening-downloads-help { font-size: .8rem; margin-bottom: 0; }
