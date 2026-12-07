@@ -1,3 +1,4 @@
+import ListeningDownloads from './ListeningDownloads'
 import { pinyin } from 'pinyin-pro'
 import { useEffect, useRef, useState } from 'react'
 import pilotLessons from './content/listening-pilot.json'
@@ -267,5 +268,6 @@ export default function ListeningCourse({ scope, onComplete }: Props) {
     {recording && recording.segments.length > 0 ? <details><summary>Transcript</summary><div className="listening-course-transcript">{recording?.segments.filter(s => s.kind === 'speech').map((segment, n) => <p key={n} lang={segment.language === 'zh' ? 'zh-CN' : 'en'}><button type="button" aria-label={`Jump to ${formatTime(segment.startSeconds)}`} onClick={() => { if (audio.current) audio.current.currentTime = segment.startSeconds }}>{formatTime(segment.startSeconds)}</button>{segment.text}{segment.language === 'zh' && segment.text && <span className="listening-phrase-pinyin">{pinyin(segment.text)}</span>}</p>)}</div></details> : <details><summary>Lesson phrases</summary><div className="listening-course-transcript">{[lesson.opening, ...lesson.ladder, ...lesson.transfers, ...lesson.dialogue].map((phrase, n) => <p key={n}><span lang="zh-CN">{phrase.zh}</span><span className="listening-phrase-pinyin">{pinyin(phrase.zh)}</span><small>{phrase.en}</small></p>)}</div></details>}
     <details><summary>Downloads</summary><div className="listening-course-actions"><button type="button" disabled={!src || saving} onClick={() => void saveOffline()}>{saving ? 'Saving…' : 'Save lesson offline'}</button>{src && <a href={src} download={`${lesson.id}.mp3`}>Download MP3</a>}</div><p role="status">{offlineMessage}</p></details>
     </div>
+    <ListeningDownloads lessons={lessons} recordings={recordings} base={base} />
   </section>
 }
