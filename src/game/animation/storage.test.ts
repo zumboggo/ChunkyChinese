@@ -3,6 +3,7 @@ import {describe,it,expect} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {publish,releases,read,scope,saveProgress,write,progressForRelease} from './storage'
 import type {ChinesePackage} from './package'
+import {compileStory} from './shared/engine/story-engine.js'
 const pack=JSON.parse(readFileSync('stories/animated/gate-in-the-mist.json','utf8')) as ChinesePackage
 describe('personal native story library',()=>{
  it('keeps fixed releases immutable and scopes releases and resume by identity',async()=>{
@@ -32,11 +33,25 @@ it('carries presentation-only resume forward without changing the old attempt or
 
 it('resumes visual-only staging revisions but refuses changes to dialogue or branches',async()=>{
  const id=crypto.randomUUID(),oldId='visual-old-'+id,attempt={steps:[null],quizzes:[],seed:9}
- await write('bundled:'+oldId,pack);await saveProgress(id,oldId,attempt)
- const updated={...pack,script:pack.script.replace('story 2','story 2\ncamera wide')}
+ const room=JSON.parse(readFileSync('public/stories/animated/sets/quiet-classroom/set.json','utf8'))
+ const dialogue='Guide: 别怕。我和你一起走。'
+ const original={...pack,assets:{...pack.assets,backgrounds:{room}},script:[
+  'story 2','scene room','show Guide neutral at student_desk_left','show Guardian curious at doorway',dialogue,'end',
+ ].join('\n')}
+ await write('bundled:'+oldId,original);await saveProgress(id,oldId,attempt)
+ const directions = [
+  'camera wide','lighting bright-afternoon','environment dust','look Guide Guardian',
+  'orient Guide rear-three-quarter','walk Guide to note_reader','object note pickup Guide',
+  'object note examine','object note return','# acting Guide polite-disbelief',
+ ]
+ const updated={...original,script:original.script.replace(dialogue,[...directions,dialogue].join('\n'))}
+ expect(compileStory(updated.script,updated.assets).errors).toEqual([])
  const release={id:'visual-new-'+id,created:'',pack:updated,resumeFrom:oldId}
  expect(await progressForRelease(id,release)).toEqual(attempt)
  expect(await progressForRelease(id,{...release,pack:{...updated,script:updated.script+'\nI: A new line.'}})).toBeUndefined()
+ for(const change of ['choice revised','goto elsewhere','act Guide nod "A new beat."','walk [neutral]: A character called walk.']){
+  expect(await progressForRelease(id,{...release,pack:{...updated,script:updated.script+'\n'+change}})).toBeUndefined()
+ }
  expect(await read(scope(id)+'progress:'+oldId)).toEqual(attempt)
 })
 

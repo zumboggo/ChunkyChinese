@@ -7,9 +7,10 @@ export async function write(key:string,value:unknown){return (await database()).
 export const scope=(identity:string)=>`story2:${encodeURIComponent(identity)}:`
 export interface EpisodeIntroMedia {src:string;poster:string;title:string;durationSeconds?:number;context?:import('./EpisodeContextCrawl').EpisodeContext}
 export interface Release {previewOnly?:boolean;id:string;pack:ChinesePackage;created:string;resumeFrom?:string;category?:'daily-life'|'lms'|'name-of-the-wind'|'jedi'|'super-supportive'|'practice';episode?:number;intro?:EpisodeIntroMedia}
-/** These commands settle without consuming a saved step. Keep every dialogue,
- * choice, label, variable and branching instruction identical for safe replay. */
-export const playbackScript=(script:string)=>script.split('\n').filter(line=>!/^(scene|show|move|camera|rest|react|prop|effect) /.test(line.trim())).join('\n')
+/** Only directions that settle between readable steps may change on a compatible reissue.
+ * A beat or act has readable text, so its line participates in the comparison. */
+const visualDirection = /^(?:scene|show|move|camera|rest|react|prop|effect|walk|place|look|orient|express|object|perform|activity|scroll|lighting|ambience|environment|sound)\s+(?!\s*\[)|^# (?:acting|gesture)\s/
+export const playbackScript=(script:string)=>script.split('\n').filter(line=>!visualDirection.test(line.trim())).join('\n')
 /** Visual-only revisions replay the same steps without rewriting old attempts. */
 export async function progressForRelease(identity:string,release:Release):Promise<StoryProgress|undefined>{
  const current=await read<StoryProgress>(scope(identity)+'progress:'+release.id)

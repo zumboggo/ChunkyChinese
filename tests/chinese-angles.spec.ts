@@ -1,5 +1,9 @@
-import {test,expect} from '@playwright/test'
-async function open(page:any){await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click();await page.getByRole('button',{name:'Chinese cast · angles and acting',exact:true}).click();await expect(page.locator('.angle-comparisons .story-stage')).toHaveCount(2)}
+import {test,expect,type Page} from '@playwright/test'
+async function openLibraryTools(page:Page){
+ const tools=page.locator('.library-toolbox');
+ if(!await tools.evaluate(el=>(el as HTMLDetailsElement).open))await tools.locator(':scope > summary').click();
+}
+async function open(page:any){await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click();await openLibraryTools(page);await page.getByRole('button',{name:'Chinese cast · angles and acting',exact:true}).click();await expect(page.locator('.angle-comparisons .story-stage')).toHaveCount(2)}
 test('Chinese custom views, casts, directions, props and phone framing',async({page},info)=>{
  test.setTimeout(120000);await page.emulateMedia({reducedMotion:'reduce'});await open(page)
  const scope=page.locator('.chinese-angles');
@@ -32,18 +36,22 @@ test('interruptions, pause, hidden tab, reduced motion and restored comparison s
  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:false});document.dispatchEvent(new Event('visibilitychange'))})
  await scope.getByLabel('Reduced motion',{exact:true}).check();const still=await arm.innerHTML();await page.waitForTimeout(200);expect(await arm.innerHTML()).toBe(still)
  for(const cue of ['explain','reassure','question','insist','hesitant','nod','shake-head','shrug','laugh','sigh','disappointed','cross-arms']){await scope.getByLabel('Performance',{exact:true}).selectOption(cue);expect(await arm.innerHTML()).not.toMatch(/NaN|Infinity/)}
- await scope.getByLabel('Speaker',{exact:true}).selectOption('Kvothe');await scope.getByLabel('Angle',{exact:true}).selectOption('profile');await page.reload();await page.getByRole('button',{name:'Chinese cast · angles and acting',exact:true}).click();await expect(scope.getByLabel('Speaker',{exact:true})).toHaveValue('Kvothe');await expect(scope.getByLabel('Angle',{exact:true})).toHaveValue('profile')
+ await scope.getByLabel('Speaker',{exact:true}).selectOption('Kvothe');await scope.getByLabel('Angle',{exact:true}).selectOption('profile');await page.reload();await openLibraryTools(page);await page.getByRole('button',{name:'Chinese cast · angles and acting',exact:true}).click();await expect(scope.getByLabel('Speaker',{exact:true})).toHaveValue('Kvothe');await expect(scope.getByLabel('Angle',{exact:true})).toHaveValue('profile')
 })
 test('Mandarin playback, Continue and saved rehearsal progress',async({page})=>{
- await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click();await page.getByText('Practice & demonstrations',{exact:true}).click()
+ await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click();await openLibraryTools(page);await page.getByText('Practice & demonstrations',{exact:true}).click()
  const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Chinese cast · Angles and acting v1',exact:true})});await card.getByRole('button',{name:'Restart episode',exact:true}).click()
  await page.getByRole('button',{name:'Accept',exact:true}).click()
  await expect(page.locator('.story-stage [data-actor="Hyun"] svg')).toHaveAttribute('data-angle','front')
  await page.getByRole('button',{name:'Play audio',exact:true}).click();await expect(page.locator('svg.puppet-speaking')).toHaveCount(1)
- for(let i=0;i<4;i++)await page.getByRole('button',{name:'Continue →',exact:true}).click()
+ const profile=page.locator('[data-actor="Hyun"] svg[data-angle="profile"]')
+ const next=page.getByRole('button',{name:'Continue →',exact:true});
+ // An encounter or interlinear page can consume Continue before the next pose.
+ for(let i=0;i<32&&!await profile.count();i++)await next.click()
  await expect(page.locator('.story-stage [data-actor="Hyun"] svg')).toHaveAttribute('data-angle','profile')
- await page.getByRole('button',{name:'← Story library',exact:true}).click();await page.getByText('Practice & demonstrations',{exact:true}).click();await card.getByRole('button',{name:'Play / resume episode',exact:true}).click();await expect(page.locator('.story-stage [data-actor="Hyun"] svg')).toHaveAttribute('data-angle','profile')
- for(let i=0;i<14;i++)await page.getByRole('button',{name:'Continue →',exact:true}).click()
+ await page.getByRole('button',{name:'← Story library',exact:true}).click();await openLibraryTools(page);await page.getByText('Practice & demonstrations',{exact:true}).click();await card.getByRole('button',{name:'Play / resume episode',exact:true}).click();await expect(page.locator('.story-stage [data-actor="Hyun"] svg')).toHaveAttribute('data-angle','profile')
+ const sword=page.locator('[data-actor="Hyun"] [data-prop="sword"]')
+ for(let i=0;i<100&&!await sword.count();i++)await next.click()
  await expect(page.locator('.story-stage [data-actor="Hyun"] svg')).toHaveAttribute('data-angle','front');await expect(page.locator('[data-actor="Hyun"] [data-prop="sword"]')).toHaveCount(1)
  await page.getByRole('button',{name:'Continue →',exact:true}).click();await expect(page.locator('.story-stage [data-actor="Hyun"] svg')).toHaveAttribute('data-angle','front');await page.getByRole('button',{name:'Continue →',exact:true}).click()
 })

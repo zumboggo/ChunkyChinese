@@ -33,7 +33,7 @@ Chinese line metadata can include `interlinear: [{chinese, pinyin, gloss}]`, usi
 
 `game:audio` and `game:build` fill missing pinyin, preserving reviewed pronunciations. Changed wording creates a new exact-text entry; replace stale chunk metadata rather than attaching it to new text. Validation rejects incomplete or mismatched chunks; ZIP exports preserve them.
 
-Moonlight 01's active catalog release is `moonlight-01-v2.json`. Its script, assets and audio are unchanged from v1. The catalog's optional `resumeFrom` can carry device/account-scoped progress forward only when the previous cached package's script matches exactly. A restart always starts fresh; new-version progress takes precedence. Original packages and old attempts remain intact.
+Moonlight 01's active catalog release is `moonlight-01-v2.json`. Its script, assets and audio are unchanged from v1. The catalog's optional `resumeFrom` can carry device/account-scoped progress forward when its previous cached package has the same readable steps, choices and branching instructions. Presentation-only directions may change. A restart always starts fresh; new-version progress takes precedence. Original packages and old attempts remain intact.
 
 ## Faster episode authoring
 
@@ -86,3 +86,13 @@ The SVG renderer shares planted walking strides, scale-matched scenery travel, c
 The shared director reads the live marks, cameras and object IDs from this checkout. Use the canonical [episode direction guide](https://github.com/zumboggo/learningisfun/blob/master/docs/episode-direction.md) and pass this app to the director with `--chunky`. The Backgrounds library embeds the selected set into a draft so its images travel with the episode. Story 2 SVG reveals use these cues in the existing player. Comic panels, interlinear text pages, Mandarin audio and watch recipes use their own host renderers.
 
 To upgrade the whole stage together, run `npm run game:sync -- --stage --source="/path/to/Learning is Fun/implementation"` from a committed Learning is Fun release. Selecting BackgroundLibrary.tsx also synchronizes the public location packs at that revision. The scenery revision and file list are recorded separately in the animation manifest. Run pinned parity and rehearse a new stage alongside an older Mandarin episode.
+
+## Layered locations, contact and directing plans
+
+In a layered set, use `walk Guide to MARK` to follow a marked route. Set uses of `lighting location` and environmental effects draw from the selected room. `orient Guide rear-three-quarter` and `orient Guide back` can show a character facing into the room. Inspect the chosen cast at its actual display size, especially when an imported bitmap supplies a limited set of views.
+
+A prop with a surface and a nearby standing or seated mark supports a visible pickup, inspection and return. For example, on the quiet classroom set, place Guide at `note_reader`, then use `object note pickup Guide`, `object note examine` and `object note tuck notebook` on successive readable beats with the notebook open. The tucked corner remains visible when a saved step is restored. The library entrance provides a hinged leaf and marked paths to the latch and through the opening. The canonical [surface-contact guide](https://github.com/zumboggo/learningisfun/blob/master/docs/episode-surface-contact.md) describes the supported commands.
+
+Run the Learning is Fun `scripts/direct-episode.mjs` command with `--chunky /path/to/app` to check the package against this destination’s renderer. An editable scene plan can propose staging from the packaged dialogue. Review its contact, gaze and camera choices in playback before shipping the generated script. Reader pacing, interlinear reveals and Mandarin audio continue to follow the original readable lines.
+
+A related catalog release can declare `resumeFrom` to inherit a device-local bookmark if its visual directions change. Edits to dialogue, cues containing readable narration, labels, choices or branching still require an independent attempt. Old episodes need no new assets to reopen.
