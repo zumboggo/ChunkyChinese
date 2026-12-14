@@ -11,10 +11,12 @@ test('an imported layered SVG episode keeps its notebook, Mandarin audio and boo
   }
   pack.title = 'Notebook rehearsal'
   pack.assets.backgrounds = {school:set}
+  // An imported character may have a new script identifier and its original series art.
+  pack.assets.characters.Guide = JSON.parse(readFileSync('stories/animated/moonlight-08-v2.json','utf8')).assets.characters.Hyun
   pack.script = [
     'story 2','scene school','show Guide neutral at student_desk_left','show Guardian curious at doorway',
     'object notebook hold Guide','object notebook open','camera shoulder Guardian Guide cut',
-    'Guide: 别怕。我和你一起走。','object notebook put student_desk_left','camera insert notebook cut',
+    '# acting Guide polite-disbelief','# acting Guardian deadpan','Guide: 别怕。我和你一起走。','object notebook put student_desk_left','camera insert notebook cut',
     'Guardian: 等一下！你们要去哪里？','end'
   ].join('\n')
   await page.goto('/')
@@ -31,6 +33,10 @@ test('an imported layered SVG episode keeps its notebook, Mandarin audio and boo
   const play = page.getByRole('button',{name:'Play / resume episode',exact:true})
   await play.click()
   await expect(page.locator('[data-set=school] [data-held-item="open-notebook"]')).toBeVisible()
+  const guide = page.locator('[data-actor="Guide"]');
+  await expect(guide.locator('[data-performance-profile="weed"] [data-weed-option="A"] [data-lip-curve]')).toBeVisible()
+  await expect(guide.locator('svg[data-intention="polite-disbelief"]')).toBeVisible()
+  await expect(page.locator('[data-actor="Guardian"] svg[data-intention="deadpan"]')).toBeAttached()
   await expect(page.locator('.episode-line')).toContainText('bié')
   await context.setOffline(true)
   await page.getByRole('button',{name:'Play audio',exact:true}).click()

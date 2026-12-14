@@ -12,7 +12,9 @@ const check=process.argv.includes('--check');
 const previousManifest=JSON.parse(readFileSync(resolve(root,'src/game/animation/shared/manifest.json'),'utf8'));
 const stageFiles=['story-engine.js','story-engine.d.ts','cinematic-stage.js','cinematic-stage.d.ts',
  'acting-library.js','acting-library.d.ts','cinematic-stage.tsx','CartoonActor.tsx','StoryStage.tsx',
- 'BackgroundLibrary.tsx','acting-motion.ts','scene-motion.ts','story-player.css'];
+ 'BackgroundLibrary.tsx','acting-motion.ts','activity-motion.ts','scene-motion.ts','story-player.css',
+ 'contact-motion.js','contact-motion.d.ts','facial-performance.js','facial-performance.d.ts','dramatic-direction.js','dramatic-direction.d.ts',
+ 'physical-contact.tsx','FacialPerformance.tsx','PuppetActor.tsx','AngleFace.tsx','KevinFace.tsx','RefinedFace.tsx'];
 const fileOption=process.argv.find(a=>a.startsWith('--files='));
 if(fileOption&&process.argv.includes('--stage'))throw Error('Select --stage or --files, one at a time.');
 const selected=process.argv.includes('--stage')?stageFiles:fileOption?.slice(8).split(',');
@@ -22,8 +24,8 @@ const selected=process.argv.includes('--stage')?stageFiles:fileOption?.slice(8).
 const pinnedCommit=check&&!process.argv.some(a=>a.startsWith('--source='))
  ?JSON.parse(readFileSync(resolve(root,'src/game/animation/shared/manifest.json'),'utf8')).commit:undefined;
 if(pinnedCommit&&!/^[a-f0-9]{40}$/.test(pinnedCommit))throw Error('Invalid pinned animation commit');
-const engine=['story-engine','cinematic-stage','acting-library','scene-beats','character-builder'].flatMap(n=>['js','d.ts'].map(ext=>`functions/learning-content/src/${n}.${ext}`));
-const components=['cinematic-stage.tsx','classroom-art.ts','kevin-art.ts','AngleFace.tsx','character-angles.ts','acting-motion.ts','ActivityRunner.tsx','activity-motion.ts','BackgroundLibrary.tsx','CartoonActor.tsx','RefinedFace.tsx','KevinFace.tsx','MountedActor.tsx','PuppetActor.tsx','StoryStage.tsx','action-motion.ts','scene-motion.ts','camera-framing.ts','scene-sound.ts','StoryAtmosphere.tsx','character-geometry.ts','story-player.css','ActingLibrary.tsx','ActionLibrary.tsx','CharacterBuilder.tsx','SceneBeatLibrary.tsx','ChoiceWorkshop.tsx','authoring-tools.ts'];
+const engine=['story-engine','cinematic-stage','contact-motion','facial-performance','dramatic-direction','acting-library','scene-beats','character-builder'].flatMap(n=>['js','d.ts'].map(ext=>`functions/learning-content/src/${n}.${ext}`));
+const components=['physical-contact.tsx','FacialPerformance.tsx','cinematic-stage.tsx','classroom-art.ts','kevin-art.ts','AngleFace.tsx','character-angles.ts','acting-motion.ts','ActivityRunner.tsx','activity-motion.ts','BackgroundLibrary.tsx','CartoonActor.tsx','RefinedFace.tsx','KevinFace.tsx','MountedActor.tsx','PuppetActor.tsx','StoryStage.tsx','action-motion.ts','scene-motion.ts','camera-framing.ts','scene-sound.ts','StoryAtmosphere.tsx','character-geometry.ts','story-player.css','ActingLibrary.tsx','ActionLibrary.tsx','CharacterBuilder.tsx','SceneBeatLibrary.tsx','ChoiceWorkshop.tsx','authoring-tools.ts'];
 const entries=[...engine.map(path=>[path,`engine/${path.split('/').at(-1)}`]),...components.map(name=>[`src/components/animated/${name}`,`components/${name}`])];
 if(selected&&selected.some(name=>!entries.some(([,dest])=>dest.split('/').at(-1)===name)))throw Error('Unknown shared animation file selection');
 const manifest={repository:'https://github.com/zumboggo/Learningisfun',commit:pinnedCommit||execFileSync('git',['rev-parse','HEAD'],{cwd:source,encoding:'utf8'}).trim(),files:[]};

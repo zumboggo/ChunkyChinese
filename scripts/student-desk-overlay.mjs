@@ -2,8 +2,8 @@
 const replacements={
   "components/CartoonActor.tsx": [
     [
-      "type Props={angleDesigns?",
-      "type Props={atDesk?:boolean;angleDesigns?"
+      "type Props={",
+      "type Props={atDesk?:boolean;"
     ],
     [
       "function CartoonActor({character,",
@@ -24,14 +24,14 @@ const replacements={
   ],
   "components/PuppetActor.tsx": [
     [
-      "function LegacyPuppetActor({character,emotion='neutral',talking=false,gesture,rest,response,reduced=false,idlePaused=false,actorId='actor'}:{character:any;emotion?:string;talking?:boolean;gesture?:string;rest?:string;prop?:string;response?:string;reduced?:boolean;actorId?:string;performanceKey?:number;gazeX?:number;gazeY?:number;activity?:StoryActivity;activityPaused?:boolean;orientation?:'auto'|'front'|'three-quarter'|'profile';actingStyle?:'classic'|'polished';turn?:number;listening?:boolean;idlePaused?:boolean}){\n",
-      "function LegacyPuppetActor({character,emotion='neutral',talking=false,gesture,rest,response,reduced=false,idlePaused=false,actorId='actor'}:{atDesk?:boolean;character:any;emotion?:string;talking?:boolean;gesture?:string;rest?:string;prop?:string;response?:string;reduced?:boolean;actorId?:string;performanceKey?:number;gazeX?:number;gazeY?:number;activity?:StoryActivity;activityPaused?:boolean;orientation?:'auto'|'front'|'three-quarter'|'profile';actingStyle?:'classic'|'polished';turn?:number;listening?:boolean;idlePaused?:boolean}){\n"
+      "'actor'}:{character:any;",
+      "'actor'}:{atDesk?:boolean;character:any;"
     ]
   ],
   "components/StoryStage.tsx": [
     [
-      "<PuppetActor actingStyle=",
-      "<PuppetActor atDesk={a.rest==='seated' && pack.assets.backgrounds[state.stage.background||'']?.foreground==='student-desks'} actingStyle="
+      "<PuppetActor ",
+      "<PuppetActor atDesk={a.rest==='seated' && pack.assets.backgrounds[state.stage.background||'']?.foreground==='student-desks'} "
     ]
   ]
 }

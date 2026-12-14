@@ -1,10 +1,13 @@
+import {browTransform,eyelidTransform,PerformanceMouth} from './shared/components/FacialPerformance';
+import type {FacePose} from './shared/engine/facial-performance.js';
 /** David's approved Option A: native SVG, driven by the shared acting rig. */
-type FaceProps={id:string;emotion:string;blink:boolean;mouth:number;startled:boolean;laughing:boolean;firm:boolean;worried:boolean;turn:number;gazeX:number;gazeY:number;reduced:boolean};
+type FaceProps={facePose?:FacePose;id:string;emotion:string;blink:boolean;mouth:number;startled:boolean;laughing:boolean;firm:boolean;worried:boolean;turn:number;gazeX:number;gazeY:number;reduced:boolean};
 const ink='#202c32',skin='#dcaf8e',shadow='#b97f68';
-export function WeedOptionAFace({id,emotion,blink,mouth,startled,laughing,firm,worried,turn,gazeX,gazeY,reduced}:FaceProps){
+export function WeedOptionAFace({facePose,id,emotion,blink,mouth,startled,laughing,firm,worried,turn,gazeX,gazeY,reduced}:FaceProps){
  const warm=['happy','relieved'].includes(emotion),eager=['excited','proud'].includes(emotion),grin=warm||eager||laughing;
  const outline='M108 91 Q148 62 187 91 L184 130 Q179 151 164 166 Q151 177 139 168 L119 151 L110 132 Z';
  const eye=(x:number)=>startled?`M${x-11} 123 Q${x} 105 ${x+10} 122 Q${x} 142 ${x-11} 123Z`:firm?`M${x-11} 123 Q${x} 120 ${x+10} 122 Q${x} 131 ${x-11} 123Z`:`M${x-11} 123 Q${x} ${warm?114:115} ${x+10} 122 Q${x} ${warm?127:131} ${x-11} 123Z`;
+ const brows=startled?'M118 110 Q130 100 140 107 M157 107 Q169 100 179 110':firm?'M118 110 L140 115 M157 115 L179 109':worried?'M118 114 Q130 114 140 106 M157 106 Q169 114 179 114':eager?'M118 108 Q130 100 140 107 M157 110 Q169 101 179 107':'M118 111 Q130 104 140 110 M157 112 Q169 106 178 109';
  const transition=reduced?'none':'transform 240ms ease-out';
  return <g data-weed-option="A" data-refined-face="scrappy" data-expression={warm?'family-warmth':eager?'reward':emotion} strokeLinejoin="round" strokeLinecap="round" transform="translate(-29 -2)">
   <defs><clipPath id={`${id}-weed-face`}><path d={outline}/></clipPath>{[130,167].map(x=><clipPath key={x} id={`${id}-weed-eye-${x}`}><path d={eye(x)}/></clipPath>)}</defs>
@@ -19,9 +22,9 @@ export function WeedOptionAFace({id,emotion,blink,mouth,startled,laughing,firm,w
    {(warm||emotion==='embarrassed')&&<g fill="#c57968" opacity={warm?.13:.3}><ellipse cx="126" cy="137" rx="10" ry="4"/><ellipse cx="173" cy="137" rx="10" ry="4"/></g>}
   </g>
   <g style={{transform:`translateX(${turn*6}px)`,transition}}>
-   <path d={startled?'M118 110 Q130 100 140 107 M157 107 Q169 100 179 110':firm?'M118 110 L140 115 M157 115 L179 109':worried?'M118 114 Q130 114 140 106 M157 106 Q169 114 179 114':eager?'M118 108 Q130 100 140 107 M157 110 Q169 101 179 107':'M118 111 Q130 104 140 110 M157 112 Q169 106 178 109'} fill="none" stroke={ink} strokeWidth="3"/>
-   {[130,167].map(x=><g key={x} data-feature="eye">
-    {blink||laughing?<path d={`M${x-10} 123 Q${x} ${grin?114:129} ${x+10} 122`} fill="none" stroke={ink} strokeWidth="2.5"/>:<>
+   {brows.split(' M').map((path,i)=><path key={i} transform={browTransform(i?167:130,110,i?'right':'left',facePose)} d={i?'M'+path:path} fill="none" stroke={ink} strokeWidth="3"/>)}
+   {[130,167].map(x=><g key={x} data-feature="eye" transform={eyelidTransform(x,123,facePose)}>
+    {blink||!facePose&&laughing?<path d={`M${x-10} 123 Q${x} ${grin?114:129} ${x+10} 122`} fill="none" stroke={ink} strokeWidth="2.5"/>:<>
      <path d={eye(x)} fill="#fff6e5" stroke={ink} strokeWidth="1.3"/>
      <g clipPath={`url(#${id}-weed-eye-${x})`}><g data-gaze-pupil="true" style={{transform:`translate(${gazeX}px,${gazeY}px)`,transition}}><ellipse cx={x+2} cy="123" rx="4.5" ry="6.4" fill="#946b37"/><ellipse cx={x+2} cy="123" rx="2.6" ry="5.5" fill={ink}/><circle cx={x+.5} cy="120" r="1.35" fill="#fff9e9"/></g></g>
      <path d={`M${x-11} 123 Q${x} ${firm?120:warm?114:115} ${x+10} 122`} fill="none" stroke={ink} strokeWidth="2.5"/>
@@ -30,7 +33,7 @@ export function WeedOptionAFace({id,emotion,blink,mouth,startled,laughing,firm,w
    </g>)}
    <path d="M147 139 L144 142 L151 143 L155 140" fill="none" stroke={shadow} strokeWidth="1.3"/>
    <g data-mouth={mouth} data-smile={grin?'broad':'none'} stroke={ink} strokeWidth="1.2">
-    {startled&&!mouth?<ellipse cx="150" cy="153" rx="6" ry="8" fill="#784a43"/>:laughing||grin||(!firm&&!worried)?<>
+    {facePose?<PerformanceMouth x={150} y={150} width={12} face={facePose} voice={mouth}/>:startled&&!mouth?<ellipse cx="150" cy="153" rx="6" ry="8" fill="#784a43"/>:laughing||grin||(!firm&&!worried)?<>
      <path d={laughing||mouth?'M133 147 Q150 157 168 145 Q166 169 151 168 Q137 166 133 147Z':warm?'M133 147 Q150 157 168 145 Q162 165 149 163 Q139 162 133 147Z':'M137 150 Q150 155 165 145 Q161 158 151 159 Q142 158 137 150Z'} fill="#784a43"/>
      <path d="M137 150 Q151 155 165 146 L162 152 Q149 159 139 153Z" fill="#fff6de" stroke="none"/>
     </>:mouth?<path d={mouth===1?'M140 149 Q150 145 160 149 Q158 160 149 159 Q142 158 140 149Z':'M145 147 Q155 145 156 153 Q154 160 146 156Z'} fill="#784a43"/>:<path d={firm?'M137 151 Q149 148 160 150':'M137 154 Q149 147 161 153'} fill="none" strokeWidth="1.8"/>}

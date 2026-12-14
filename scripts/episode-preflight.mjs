@@ -2,6 +2,8 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {CHARACTER_OPTIONS,EMOTIONS,RESTS,RESPONSES,TALKS} from '../src/game/animation/shared/engine/acting-library.js'
+import {INTENTIONS} from '../src/game/animation/shared/engine/facial-performance.js'
+import {DRAMATIC} from '../src/game/animation/shared/engine/dramatic-direction.js'
 import {animationSource} from './lib/episode-dependencies.mjs'
 const flags=Object.fromEntries(process.argv.slice(2).map(a=>{const i=a.indexOf('=');return [a.slice(2,i<0?undefined:i),i<0?true:a.slice(i+1)]}))
 if(!/^[a-z0-9-]+$/.test(flags.series??''))throw Error('Use --series=jedi --vocab=PRIVATE_JSON [--offline]')
@@ -26,7 +28,7 @@ run(ffmpeg,['-version'])
 run(python,['-c','import edge_tts; print(edge_tts.__version__)'])
 const speech=JSON.parse(run(python,['scripts/episode_speech.py','--model=base.en']))
 const assets=read(record.assetsFrom).assets
-const brief={series:record.id,boundary:record.source,latest:record.completed?.at(-1),assetsFrom:record.assetsFrom,cast:Object.keys(assets.characters),backgrounds:Object.keys(assets.backgrounds),workspace,vocabulary:{path:resolve(vocab),reviewedKnown:words.filter(w=>w.known).length,supplement:record.vocabularySupplement,target:record.coverage},runtime:{python,ffmpeg,voice:'zh-CN-YunxiNeural / zh-CN-XiaoxiaoNeural',provider:'edge',rate:'-10%',speech},supported:{character:CHARACTER_OPTIONS,emotions:EMOTIONS,rests:RESTS,responses:RESPONSES,talks:TALKS},remote,note:'Freeze a passing draft before language assembly. Reuse established assets. Read only needed fields from this brief. Verify exact video pricing before any paid request.'}
+const brief={series:record.id,boundary:record.source,latest:record.completed?.at(-1),assetsFrom:record.assetsFrom,cast:Object.keys(assets.characters),backgrounds:Object.keys(assets.backgrounds),workspace,vocabulary:{path:resolve(vocab),reviewedKnown:words.filter(w=>w.known).length,supplement:record.vocabularySupplement,target:record.coverage},runtime:{python,ffmpeg,voice:'zh-CN-YunxiNeural / zh-CN-XiaoxiaoNeural',provider:'edge',rate:'-10%',speech},supported:{character:CHARACTER_OPTIONS,emotions:EMOTIONS,rests:RESTS,responses:RESPONSES,talks:TALKS,facialIntentions:Object.keys(INTENTIONS),dramaticDirection:Object.keys(DRAMATIC),sceneObjects:Object.fromEntries(Object.entries(assets.backgrounds).filter(([,bg])=>bg.stage?.objects).map(([id,bg])=>[id,Object.keys(bg.stage.objects)]))},remote,note:'Freeze a passing draft before language assembly. Reuse established assets. Read only needed fields from this brief. Verify exact video pricing before any paid request.'}
 mkdirSync(dirname(configPath),{recursive:true});writeFileSync(configPath,JSON.stringify({vocab:resolve(vocab),python,ffmpeg,speech,checkedAt:new Date().toISOString(),remote},null,2)+'\n')
 writeFileSync(`.local/authoring/${flags.series}-brief.json`,JSON.stringify(brief,null,2)+'\n')
 console.log(JSON.stringify({series:record.id,brief:`.local/authoring/${flags.series}-brief.json`,workspace,remote,runtime:brief.runtime,coverage:record.coverage},null,2))

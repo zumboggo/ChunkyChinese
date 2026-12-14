@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {readFileSync} from 'node:fs'
+test.use({serviceWorkers:'block'})
 const pack=JSON.parse(readFileSync('stories/animated/moonlight-08-v2.json','utf8'))
 const fixture={...pack,script:`story 2
 scene hall
@@ -15,11 +16,25 @@ rest Hyun downcast
 I: 我没有休息。一下，又一下。
 I: 六个小时过去了。
 end`}
+async function resumeDemonstration(page:any){
+ const tools=page.locator('.library-toolbox');
+ if(!await tools.evaluate((el:HTMLDetailsElement)=>el.open))await tools.locator(':scope > summary').click();
+ await page.getByText('Practice & demonstrations',{exact:true}).click();
+ await page.getByRole('button',{name:'Play demonstration'}).click();
+}
 async function open(page:any){
+ await page.addInitScript(()=>{
+  const read=Storage.prototype.getItem;
+  Storage.prototype.getItem=function(key){
+   if(key.includes(':encounters:v1:')&&!read.call(this,key)){
+    return JSON.stringify({count:1,encounters:Array.from({length:3},()=>({chinese:true,english:false,showChinese:true,showPinyin:true,showGloss:true})),englishPause:3,readingSeconds:5,automaticChoices:false,choiceDelay:0});
+   }
+   return read.call(this,key);
+  };
+ })
  await page.route('**/stories/animated/gate-in-the-mist.json',route=>route.fulfill({json:fixture}))
  await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click()
- await page.getByText('Practice & demonstrations',{exact:true}).click()
- await page.getByRole('button',{name:'Play demonstration'}).click()
+ await resumeDemonstration(page)
 }
 test('training repeats under Mandarin speech, remains skippable, and cancels on navigation',async({page})=>{
  await open(page)
@@ -48,8 +63,7 @@ test('resume and reduced motion restore the pose without replaying strikes',asyn
  await open(page)
  await page.getByRole('button',{name:'Continue →',exact:true}).click()
  await page.getByRole('button',{name:'← Story library',exact:true}).click()
- await page.getByText('Practice & demonstrations',{exact:true}).click()
- await page.getByRole('button',{name:'Play demonstration'}).click()
+ await resumeDemonstration(page)
  await expect(page.locator('[data-actor="Hyun"]')).toHaveAttribute('data-gaze','down')
  await expect(page.locator('svg[data-response]')).toHaveCount(0)
  await page.emulateMedia({reducedMotion:'reduce'})
