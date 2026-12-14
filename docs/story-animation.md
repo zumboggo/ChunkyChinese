@@ -80,3 +80,9 @@ Limitations: props, contact, activities and held rests deliberately use stable f
 The SVG renderer shares planted walking strides, scale-matched scenery travel, connected leg geometry, displayed-pose blending and interruption recovery with Learning is Fun. Eating utensils track the blended wrists. Existing scripts, saved routes and audio are unchanged; comic and Pebble presentations retain their own renderers.
 
 `game:sync -- --source=... --files=CartoonActor.tsx,StoryStage.tsx,...` can update a bounded set of shared files plus their dependencies. Omitted files retain their recorded upstream revision in the manifest. Ordinary `game:parity` verifies every file against its recorded revision; an explicit `--source` compares the working checkout and should use the same `--files` selection when comparing a partial upgrade. Full sync remains available when parser and studio changes are intended too.
+
+## Layered SVG episodes
+
+The shared director reads the live marks, cameras and object IDs from this checkout. Use the canonical [episode direction guide](https://github.com/zumboggo/learningisfun/blob/master/docs/episode-direction.md) and pass this app to the director with `--chunky`. The Backgrounds library embeds the selected set into a draft so its images travel with the episode. Story 2 SVG reveals use these cues in the existing player. Comic panels, interlinear text pages, Mandarin audio and watch recipes use their own host renderers.
+
+To upgrade the whole stage together, run `npm run game:sync -- --stage --source="/path/to/Learning is Fun/implementation"` from a committed Learning is Fun release. Selecting BackgroundLibrary.tsx also synchronizes the public location packs at that revision. The scenery revision and file list are recorded separately in the animation manifest. Run pinned parity and rehearse a new stage alongside an older Mandarin episode.

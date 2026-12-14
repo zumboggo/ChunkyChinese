@@ -4,8 +4,13 @@ import {readFile} from 'node:fs/promises'
 test.beforeEach(async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.addInitScript(()=>{const original=Storage.prototype.getItem;Storage.prototype.getItem=function(key){const saved=original.call(this,key);if(!saved&&key.includes(':encounters:v1:'))return JSON.stringify({count:1,encounters:Array.from({length:3},()=>({chinese:true,english:false,showChinese:true,showPinyin:true,showGloss:true})),englishPause:3,readingSeconds:5,automaticChoices:false,choiceDelay:0});return saved}})})
 const chinese=(page:Page)=>page.locator('.episode-line strong').allTextContents().then(parts=>parts.join(''))
 const expectChinese=async(page:Page,text:string)=>expect.poll(()=>chinese(page)).toBe(text)
+async function openTools(page:Page){
+ const tools=page.locator('.library-toolbox')
+ if(!await tools.evaluate(el=>(el as HTMLDetailsElement).open))await tools.locator(':scope > summary').click()
+}
 test('native story, Mandarin audio, branch callback and resume',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click()
+ await openTools(page)
  await page.getByText('Practice & demonstrations',{exact:true}).click()
  await page.getByRole('button',{name:'Play demonstration'}).click()
  await expect(page.locator('.story-stage svg')).toHaveCount(2)
@@ -23,6 +28,7 @@ test('native story, Mandarin audio, branch callback and resume',async({page})=>{
  await page.getByRole('button',{name:'Choose option 2',exact:true}).click()
  await expect(page.getByText('The keeper lunges. Lan blocks, and both step back. Nobody is hurt.',{exact:true})).toBeVisible()
  await page.getByRole('button',{name:'← Story library',exact:true}).click()
+ await openTools(page)
  await page.getByText('Practice & demonstrations',{exact:true}).click()
  await page.getByRole('button',{name:'Play demonstration'}).click()
  await expect(page.getByText('The keeper lunges. Lan blocks, and both step back. Nobody is hurt.',{exact:true})).toBeVisible()
@@ -36,6 +42,7 @@ test('native story, Mandarin audio, branch callback and resume',async({page})=>{
  await expect(page.locator('.episode-time-history')).toContainText('Finished')
  await expect(page.locator('.episode-time-history tbody tr')).toHaveCount(1)
  await page.getByRole('button',{name:'Game',exact:true}).click()
+ await openTools(page)
  await page.getByText('Practice & demonstrations',{exact:true}).click()
  await page.getByRole('button',{name:'Play demonstration'}).click()
  await expect(page.getByRole('heading',{name:'Scene complete'})).toBeVisible()
@@ -69,10 +76,10 @@ test('shared studio previews branches and publishes immutable local package',asy
 })
 test('published package opens offline from its embedded assets',async({page,context})=>{
  await page.goto('/');await page.getByRole('button',{name:'Game',exact:true}).click()
+ await openTools(page)
  await page.getByRole('button',{name:'Create episode',exact:true}).click()
  await page.getByRole('button',{name:'Publish to my library',exact:true}).click()
- await page.getByRole('button',{name:'Choose story',exact:false}).click()
- await page.getByLabel('Book',{exact:true}).selectOption('daily-life')
+ await page.getByRole('button',{name:'Choose story: Daily Life',exact:true}).click()
  await expect(page.getByRole('button',{name:'Play / resume episode',exact:true})).toBeVisible()
  await context.setOffline(true)
  await page.getByRole('button',{name:'Play / resume episode',exact:true}).click()

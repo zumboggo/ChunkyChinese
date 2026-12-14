@@ -14,7 +14,7 @@ const audio=/^data:audio\/(mpeg|ogg|mp4|wav);base64,[A-Za-z0-9+/=]+$/
 export function validateChinese(pack:ChinesePackage){
  try{
   if(!pack||pack.format!==2||!pack.title?.trim()||!pack.assets?.characters||!pack.assets?.backgrounds)throw Error('Use a titled Story 2 package with cast and backgrounds.')
-  const result=validatePackage(pack)
+  const result=validatePackage(pack,{requireClassroomChinese:false})
   if(pack.presentation){
    if(pack.presentation.mode!=='reading'||!Array.isArray(pack.presentation.animationLabels)||pack.presentation.animationLabels.some(l=>typeof l!=='string'))throw Error('Invalid reading presentation')
    if(pack.presentation.layout!==undefined&&pack.presentation.layout!=='intertitles')throw Error('Invalid reading layout')

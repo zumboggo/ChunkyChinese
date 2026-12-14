@@ -1,28 +1,36 @@
 {
   "repository": "https://github.com/zumboggo/Learningisfun",
-  "commit": "2a2edca411b2367a852ad22c7f1722c6b48a5837",
+  "commit": "64497281916352740d30d5cd481f26932f35d6e9",
   "files": [
     {
       "source": "functions/learning-content/src/story-engine.js",
       "target": "engine/story-engine.js",
-      "sha256": "9ce7ddd07f64d29286c89be3692cf3a93608dce8526ef5deb85a7185632cbc52",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "6b73f5298e5449eb3f4954f3c814b008988ca687fd9d2808cc90f4a61eccd642"
     },
     {
       "source": "functions/learning-content/src/story-engine.d.ts",
       "target": "engine/story-engine.d.ts",
-      "sha256": "d33b4531138fb4c0029436a4b5c41555acfc78830608dc3ec539be0436efda32",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "23bb736c91915bae5758f24873a9ddc19d1d789b1d6c07ed5616945158e15891"
+    },
+    {
+      "source": "functions/learning-content/src/cinematic-stage.js",
+      "target": "engine/cinematic-stage.js",
+      "sha256": "4b9967d1225f9549a267693145e412071436d93a22269b0cf24d7fea3526e821"
+    },
+    {
+      "source": "functions/learning-content/src/cinematic-stage.d.ts",
+      "target": "engine/cinematic-stage.d.ts",
+      "sha256": "b915201c35d83e5d5c34f71861307650947ddfa4c0680dda07a2afc0930bf41c"
     },
     {
       "source": "functions/learning-content/src/acting-library.js",
       "target": "engine/acting-library.js",
-      "sha256": "1bff85adab85c899a15d5dbf140f04db4d6e4cb08773856f9efa8d8a07ad44d9"
+      "sha256": "b10ca5df2dd36520c82ff0456b08e4cdf79af89d00ae44dec015bcf60e7bfb29"
     },
     {
       "source": "functions/learning-content/src/acting-library.d.ts",
       "target": "engine/acting-library.d.ts",
-      "sha256": "f05013af0930d4be9fb868ac0cbcb12fbfa5e0de32d4c6bc58089bef69d62941"
+      "sha256": "5b89c7b3e72f457bb9ac33807b8c4476016962c4e7ea0bcac41e03a92e7227ea"
     },
     {
       "source": "functions/learning-content/src/scene-beats.js",
@@ -47,6 +55,11 @@
       "target": "engine/character-builder.d.ts",
       "sha256": "ab0ee3f1868573e401403999aa6bb5073273ef49b00ae2784f3742a025faa5cc",
       "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+    },
+    {
+      "source": "src/components/animated/cinematic-stage.tsx",
+      "target": "components/cinematic-stage.tsx",
+      "sha256": "0c88618434c86c9b1082f7027936e45c33e868e050e1dac9a132f1ec06c35d44"
     },
     {
       "source": "src/components/animated/classroom-art.ts",
@@ -75,7 +88,7 @@
     {
       "source": "src/components/animated/acting-motion.ts",
       "target": "components/acting-motion.ts",
-      "sha256": "09390b3076d620ffd8474af25c7da28c5d7c7df4be6bddbb0adc0eb6d455d8c7"
+      "sha256": "64058ff52dadd5b4cddbc705b48ef5111813f8e0905f6d9cfc3ec9659b497f74"
     },
     {
       "source": "src/components/animated/ActivityRunner.tsx",
@@ -92,13 +105,12 @@
     {
       "source": "src/components/animated/BackgroundLibrary.tsx",
       "target": "components/BackgroundLibrary.tsx",
-      "sha256": "e7fb537e3f2599bdf8ee87ac28a70b4c3e4edf28276c9b3421a923672587f514",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "8d4e2207c7c6267090ad19a3725778b69b6001fb504c04dbaa2a009b943b0e0e"
     },
     {
       "source": "src/components/animated/CartoonActor.tsx",
       "target": "components/CartoonActor.tsx",
-      "sha256": "dbca0454b63122142385dae8cbe9024dc796168f4a0810efc2fbc706419de9f7"
+      "sha256": "15e064242f4e011445bbf95b5415712137227564ff69e1d83782b22c50c5f026"
     },
     {
       "source": "src/components/animated/RefinedFace.tsx",
@@ -127,7 +139,7 @@
     {
       "source": "src/components/animated/StoryStage.tsx",
       "target": "components/StoryStage.tsx",
-      "sha256": "e7d5dd449693c8bd0dbfd91f37275aa0fbcf6ec94f2ef0cd0d0bef0972aed405"
+      "sha256": "51096c4e35efe1ecf9faa1a6248bfd70037bbdecdb26bdc28ff8b07261a2ae86"
     },
     {
       "source": "src/components/animated/action-motion.ts",
@@ -138,8 +150,7 @@
     {
       "source": "src/components/animated/scene-motion.ts",
       "target": "components/scene-motion.ts",
-      "sha256": "9f8c85342be2190ff0afbd5caf94737bcae47e7668570e61f6022eb210df5395",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "ce2eebe781bae589dd33ea724e80fc540024728fdf0e7951499f83129b825d7b"
     },
     {
       "source": "src/components/animated/camera-framing.ts",
@@ -168,8 +179,7 @@
     {
       "source": "src/components/animated/story-player.css",
       "target": "components/story-player.css",
-      "sha256": "1fda328f46794c9c7b4b4c86e06db0092e1cf05bed4aa0656eb7c78b8dd10d11",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "82e3880ee6baefc71b8ff4b47fa6a2c7d9ca4c9787d73158ec7571b48d27aced"
     },
     {
       "source": "src/components/animated/ActingLibrary.tsx",
@@ -207,5 +217,23 @@
       "sha256": "5fa5cf563357030cc0fb5ef458dc4e08a698aab9315955bc310dd857bee5e393",
       "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
     }
-  ]
+  ],
+  "scenery": {
+    "commit": "64497281916352740d30d5cd481f26932f35d6e9",
+    "files": [
+      "public/stories/animated/sets/classroom-morning/chair.webp",
+      "public/stories/animated/sets/classroom-morning/corridor.webp",
+      "public/stories/animated/sets/classroom-morning/desk.webp",
+      "public/stories/animated/sets/classroom-morning/door.webp",
+      "public/stories/animated/sets/classroom-morning/room.webp",
+      "public/stories/animated/sets/classroom-morning/set.json",
+      "public/stories/animated/sets/reading-room/lamp-books.webp",
+      "public/stories/animated/sets/reading-room/reading-table.webp",
+      "public/stories/animated/sets/reading-room/room.webp",
+      "public/stories/animated/sets/reading-room/set.json",
+      "public/stories/animated/sets/village-street/harvest.webp",
+      "public/stories/animated/sets/village-street/room.webp",
+      "public/stories/animated/sets/village-street/set.json"
+    ]
+  }
 }
