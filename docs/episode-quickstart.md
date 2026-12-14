@@ -4,6 +4,20 @@
 
 Start with `npm run game:preflight -- --series=jedi --vocab=.local/episodes/jedi-01/vocab.json` (use the correct series/export). This fetches remote main without merging, rejects divergence, checks assets, smoke-tests local Mandarin encoding, locates video tools and the existing offline speech model, and writes a compact private brief. Read `.local/authoring/<series>-brief.json` and this page first. Use `docs/episode-authoring.md` for unfamiliar flags; use the current shared acting docs for unfamiliar commands. Read private JSON through selected fields, not raw dumps.
 
+## Shared direction and rehearsal
+
+Use the [shared Story 2 directing workflow](https://github.com/zumboggo/Learningisfun/blob/6d938094b2638501dae327cbe1bc03a632f9e597/docs/episode-direction.md) alongside this guide. Plan the task, interruption, affected listener, framing and state at each rejoin in the existing outline. Use distinct writing, blocking, acting and framing passes. Resolve the Learning is Fun checkout with the animation dependency helper below. Run its director with the Chunky Chinese app path to use this project's own pinned engine and cast. Replace EPISODE with the draft ID.
+
+```sh
+LIF="$(node --input-type=module -e "import {animationSource} from './scripts/lib/episode-dependencies.mjs'; console.log(animationSource(process.cwd()))")"
+node "$LIF/scripts/direct-episode.mjs" --chunky "$PWD" --catalogue
+node "$LIF/scripts/direct-episode.mjs" --chunky "$PWD" stories/animated/EPISODE.json --board /tmp/mandarin-storyboard.html
+```
+
+Choose a fresh private output filename for each review. Inspect the storyboard, repair unintended differences, then verify the actual text-first reveals, audio, branches and resume in the existing phone and desktop checks. Keep the normal publication process. If the shared checkout predates the director, obtain the current authoring tools without changing the pinned player. Watch adaptations use the same story labels with their native rehearsal.
+
+## Create and release
+
 1. `npm run game:episode -- --init=moonlight-10 --series=moonlight`
 2. `npm run game:source -- --series=moonlight --output=.local/moonlight-next-source.txt`
 3. After reading the excerpt, write a small private candidate list such as `[{"word":"体力","alternatives":["身体","力气"]}]`. Alternatives are possibilities for human review, not automatic substitutions.
