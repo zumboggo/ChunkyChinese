@@ -6,7 +6,7 @@ Start with `npm run game:preflight -- --series=jedi --vocab=.local/episodes/jedi
 
 ## Shared direction and rehearsal
 
-Use the [shared Story 2 directing workflow](https://github.com/zumboggo/Learningisfun/blob/6d938094b2638501dae327cbe1bc03a632f9e597/docs/episode-direction.md) alongside this guide. Plan the task, interruption, affected listener, framing and state at each rejoin in the existing outline. Use distinct writing, blocking, acting and framing passes. Resolve the Learning is Fun checkout with the animation dependency helper below. Run its director with the Chunky Chinese app path to use this project's own pinned engine and cast. Replace EPISODE with the draft ID.
+Use the [shared Story 2 directing workflow](https://github.com/zumboggo/Learningisfun/blob/2a2edca411b2367a852ad22c7f1722c6b48a5837/docs/episode-direction.md) alongside this guide. Plan the task, interruption, affected listener, framing and state at each rejoin in the existing outline. Use distinct writing, blocking, acting and framing passes. Match the optional everyday gesture marker to its exact fallback reaction from the catalogue. Use study gestures for the duration of one reveal and keep both hands free. Review any sequence across all incoming choices. Resolve the Learning is Fun checkout with the animation dependency helper below. Run its director with the Chunky Chinese app path to use this project's own pinned engine and cast. Replace EPISODE with the draft ID.
 
 ```sh
 LIF="$(node --input-type=module -e "import {animationSource} from './scripts/lib/episode-dependencies.mjs'; console.log(animationSource(process.cwd()))")"

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/zumboggo/Learningisfun",
-  "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c",
+  "commit": "2a2edca411b2367a852ad22c7f1722c6b48a5837",
   "files": [
     {
       "source": "functions/learning-content/src/story-engine.js",
@@ -17,14 +17,12 @@
     {
       "source": "functions/learning-content/src/acting-library.js",
       "target": "engine/acting-library.js",
-      "sha256": "b680c5d05de434545349d49073e1938c8450ac71ef8c4d971afe7f9a66b73eae",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "1bff85adab85c899a15d5dbf140f04db4d6e4cb08773856f9efa8d8a07ad44d9"
     },
     {
       "source": "functions/learning-content/src/acting-library.d.ts",
       "target": "engine/acting-library.d.ts",
-      "sha256": "e36194f6cd89b3f6ecd3ae7c607e99187f4b1d34e368860467efc4c47bb0d92e",
-      "commit": "6349dd54361100bcfef7fe1f601bed42bef7bca7"
+      "sha256": "f05013af0930d4be9fb868ac0cbcb12fbfa5e0de32d4c6bc58089bef69d62941"
     },
     {
       "source": "functions/learning-content/src/scene-beats.js",
@@ -53,17 +51,20 @@
     {
       "source": "src/components/animated/classroom-art.ts",
       "target": "components/classroom-art.ts",
-      "sha256": "c9c90a32699adab03cde74883a9a38c1f0115d6eb508f1da884c6f7d83c2caf9"
+      "sha256": "c9c90a32699adab03cde74883a9a38c1f0115d6eb508f1da884c6f7d83c2caf9",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/kevin-art.ts",
       "target": "components/kevin-art.ts",
-      "sha256": "eaa10a2a14835aabded2597d5b88c9e0488faa4de86e2cfb7b030b110e772a35"
+      "sha256": "eaa10a2a14835aabded2597d5b88c9e0488faa4de86e2cfb7b030b110e772a35",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/AngleFace.tsx",
       "target": "components/AngleFace.tsx",
-      "sha256": "2cb4261427d858419b6ec3704bb0f7a8f65a096abe775adde3a47d5487c0142a"
+      "sha256": "2cb4261427d858419b6ec3704bb0f7a8f65a096abe775adde3a47d5487c0142a",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/character-angles.ts",
@@ -74,7 +75,7 @@
     {
       "source": "src/components/animated/acting-motion.ts",
       "target": "components/acting-motion.ts",
-      "sha256": "d6e1c19ca698c9ab08efee195cfab7ac696cf64cb060ab535d1068820594895d"
+      "sha256": "09390b3076d620ffd8474af25c7da28c5d7c7df4be6bddbb0adc0eb6d455d8c7"
     },
     {
       "source": "src/components/animated/ActivityRunner.tsx",
@@ -85,7 +86,8 @@
     {
       "source": "src/components/animated/activity-motion.ts",
       "target": "components/activity-motion.ts",
-      "sha256": "b1acd20a7364c292feaf94f3ccd5b14d183ff3e9484ce474efa46165d1b00d6b"
+      "sha256": "b1acd20a7364c292feaf94f3ccd5b14d183ff3e9484ce474efa46165d1b00d6b",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/BackgroundLibrary.tsx",
@@ -96,7 +98,7 @@
     {
       "source": "src/components/animated/CartoonActor.tsx",
       "target": "components/CartoonActor.tsx",
-      "sha256": "d1e31c92246d241d2cd09eddc4c5037f26cd35c238875c26f828d8992b7a9253"
+      "sha256": "dbca0454b63122142385dae8cbe9024dc796168f4a0810efc2fbc706419de9f7"
     },
     {
       "source": "src/components/animated/RefinedFace.tsx",
@@ -107,7 +109,8 @@
     {
       "source": "src/components/animated/KevinFace.tsx",
       "target": "components/KevinFace.tsx",
-      "sha256": "3475df6f6038278c0f7220fe44571d955400976f42682dce7577d1aa87bc4f61"
+      "sha256": "3475df6f6038278c0f7220fe44571d955400976f42682dce7577d1aa87bc4f61",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/MountedActor.tsx",
@@ -124,12 +127,13 @@
     {
       "source": "src/components/animated/StoryStage.tsx",
       "target": "components/StoryStage.tsx",
-      "sha256": "80a183d8b97a654bfa4b52414cbfc3c6f84f2abb00119e47a32b161d3baff8c5"
+      "sha256": "e7d5dd449693c8bd0dbfd91f37275aa0fbcf6ec94f2ef0cd0d0bef0972aed405"
     },
     {
       "source": "src/components/animated/action-motion.ts",
       "target": "components/action-motion.ts",
-      "sha256": "7a54afc60bdcb965e28d531344ee579f76f69d368c0c966fbf3f6fe450b15c1d"
+      "sha256": "7a54afc60bdcb965e28d531344ee579f76f69d368c0c966fbf3f6fe450b15c1d",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/scene-motion.ts",
@@ -158,7 +162,8 @@
     {
       "source": "src/components/animated/character-geometry.ts",
       "target": "components/character-geometry.ts",
-      "sha256": "be978ddcd60e5ab0a823f74256b6c10fcf40077ff8417eafa5708fee9f2940a9"
+      "sha256": "be978ddcd60e5ab0a823f74256b6c10fcf40077ff8417eafa5708fee9f2940a9",
+      "commit": "a5fcb6c1ba264a11eed26138ff321e6855688d7c"
     },
     {
       "source": "src/components/animated/story-player.css",
