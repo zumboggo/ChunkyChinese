@@ -18,8 +18,8 @@ const replacements={
       "...deskPose,...grip},action={...resting"
     ],
     [
-      "{view.amount>0?arm(nearSide):<>{arm('left')}{arm('right')}</>}{meal&&<g data-meal=\"rice\" stroke={ink} strokeWidth=\"2\" strokeLinejoin=\"round\">\n",
-      "{atDesk&&<g data-furniture=\"student-desk\" stroke=\"#423b40\" strokeWidth=\"2.5\" strokeLinejoin=\"round\">\n   <path d=\"M14 319h12l-3 164H13z M213 319h12l3 164h-10z\" fill=\"#656874\"/>\n   <path d=\"M3 309l13-19h207l15 19v11H3z\" fill=\"#af805e\"/>\n   <path d=\"M3 309h235v11H3z\" fill=\"#795540\"/>\n   <path d=\"M85 304l8-10h45l-6 10z\" fill=\"#f1e5c9\"/>\n </g>}{view.amount>0?arm(nearSide):<>{arm('left')}{arm('right')}</>}{meal&&<g data-meal=\"rice\" stroke={ink} strokeWidth=\"2\" strokeLinejoin=\"round\">\n"
+      "{seat&&view.amount>0&&seat.support>.08&&arm(farSide)}",
+      "{seat&&view.amount>0&&seat.support>.08&&arm(farSide)}{atDesk&&<g data-furniture=\"student-desk\" stroke=\"#423b40\" strokeWidth=\"2.5\" strokeLinejoin=\"round\">\n   <path d=\"M14 319h12l-3 164H13z M213 319h12l3 164h-10z\" fill=\"#656874\"/>\n   <path d=\"M3 309l13-19h207l15 19v11H3z\" fill=\"#af805e\"/>\n   <path d=\"M3 309h235v11H3z\" fill=\"#795540\"/>\n   <path d=\"M85 304l8-10h45l-6 10z\" fill=\"#f1e5c9\"/>\n </g>}"
     ]
   ],
   "components/PuppetActor.tsx": [

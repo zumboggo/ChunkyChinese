@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {continueEpisode,episodeText} from './helpers/episode-controls'
+import {continueEpisode,episodeText,readEpisodeBookmark} from './helpers/episode-controls'
 import {preview} from 'vite'
 
 const release='supportive-31-v1'
@@ -11,23 +11,6 @@ async function skipOpening(page:Page){
  const skip=page.getByRole('button',{name:/Skip intro/})
  await expect(skip.or(page.locator('.story-intertitles')).first()).toBeVisible({timeout:45000})
  if(await skip.isVisible())await skip.click()
-}
-
-async function bookmark(page:Page){
- return page.evaluate(id=>new Promise<string>((resolve,reject)=>{
-  const open=indexedDB.open('ChunkyChineseStory2',1)
-  open.onerror=()=>reject(open.error)
-  open.onsuccess=()=>{
-   const db=open.result,store=db.transaction('records').objectStore('records')
-   const keys=store.getAllKeys()
-   keys.onsuccess=()=>{
-    const key=keys.result.find(k=>String(k).endsWith('progress:'+id))
-    if(!key){db.close();resolve('');return}
-    const record=store.get(key)
-    record.onsuccess=()=>{db.close();resolve(JSON.stringify({steps:record.result.steps,reading:record.result.reading}))}
-   }
-  }
- }),release)
 }
 
 test('the public series link shares the exact learner bookmark with the library and rehearsal leaves it intact',async({page},info)=>{
@@ -47,8 +30,8 @@ test('the public series link shares the exact learner bookmark with the library 
  await expect.poll(()=>episodeText(page)).toBe('我把包着绷带的右手放在桌子上。')
  await continueEpisode(page)
  await expect(stage(page)).toHaveAttribute('data-camera-anchor','desk')
- await expect.poll(async()=>{const p=JSON.parse(await bookmark(page)||'{}');return p.steps?.length===3&&p.reading?.image}).toBe(true)
- const saved=await bookmark(page)
+ await expect.poll(async()=>{const p=JSON.parse(await readEpisodeBookmark(page,release)||'{}');return p.steps?.length===3&&p.reading?.image}).toBe(true)
+ const saved=await readEpisodeBookmark(page,release)
  await page.reload()
  await expect(stage(page)).toHaveAttribute('data-camera-anchor','desk')
  await page.screenshot({path:info.outputPath('taped-hand.png')})
@@ -79,12 +62,15 @@ test('the public series link shares the exact learner bookmark with the library 
  await expect(currentRig).toHaveCount(0)
  await page.getByLabel('Direction version').selectOption('current')
  await expect(currentRig).toBeVisible()
- await expect.poll(()=>bookmark(page)).toBe(saved)
+ await expect.poll(()=>readEpisodeBookmark(page,release)).toBe(saved)
  await page.getByRole('link',{name:'Back to the episode'}).click()
  await expect(stage(page)).toHaveAttribute('data-camera-anchor','desk')
 })
 
-test('an explicit download cold-opens the Mandarin reader and its native comparison offline',async({context,page,browserName})=>{
+for(const offline of [
+ {id:release,first:trust,shot:'Sip',actor:'[data-seated-illustration=Gorgon]',cue:'data-container-action',action:'sip'},
+ {id:'supportive-32-v1',first:'那，现在呢？接下来我们要做什么？',shot:'Resist',actor:'[data-animal-operator=Alden]',cue:'data-animal-action',action:'brace'},
+])test(offline.id+' cold-opens the downloaded Mandarin reader and its native comparison offline',async({context,page,browserName})=>{
  test.skip(!process.env.EPISODE_OFFLINE_PRODUCTION,'Requires built files and the production service worker')
  test.setTimeout(180000)
  // WebKit's protocol-level offline switch rejects new-page navigation before its worker runs.
@@ -93,6 +79,7 @@ test('an explicit download cold-opens the Mandarin reader and its native compari
  const stopOrigin=async()=>{
   if(server?.listening)await new Promise<void>(done=>{server.close(()=>done());server.closeAllConnections()})
  }
+ const route='?episode='+offline.id
  const address=server?.address()
  const origin=address&&typeof address==='object'?'http://127.0.0.1:'+address.port:undefined
  try{
@@ -110,7 +97,7 @@ test('an explicit download cold-opens the Mandarin reader and its native compari
  const cold=await context.newPage()
  await cold.goto(page.url())
  await skipOpening(cold)
- await expect.poll(()=>episodeText(cold)).toBe(trust)
+ await expect.poll(()=>episodeText(cold)).toBe(offline.first)
  await cold.getByRole('button',{name:'Play slide audio'}).click()
  await expect(cold.getByRole('button',{name:'Pause audio'})).toBeVisible()
  await continueEpisode(cold)
@@ -119,8 +106,8 @@ test('an explicit download cold-opens the Mandarin reader and its native compari
  await cold.getByLabel('Direction version').selectOption('prior')
  await expect(cold.locator('.reel-picture .story-stage')).toBeVisible()
  await cold.getByLabel('Direction version').selectOption('current')
- await cold.getByLabel('Select shot').selectOption({label:'Sip'})
- await expect(cold.locator('[data-seated-illustration=Gorgon]')).toHaveAttribute('data-container-action','sip')
+ await cold.getByLabel('Select shot').selectOption({label:offline.shot})
+ await expect(cold.locator(offline.actor)).toHaveAttribute(offline.cue,offline.action)
  }finally{await stopOrigin()}
 })
 
@@ -142,7 +129,7 @@ test('a fresh jar opening reaches and twists, while a saved reveal restores the 
  await expect.poll(async()=>Number(await gorgon.getAttribute('data-container-ms'))).toBeGreaterThan(40)
  await expect(page.locator('[data-container-body=jar]')).toHaveCount(1)
  const expected=await reader.getAttribute('data-story-step')
- await expect.poll(async()=>{const p=JSON.parse(await bookmark(page)||'{}');return p.reading?.image&&Number(expected?.split(':')[0])===p.reading.cursor}).toBe(true)
+ await expect.poll(async()=>{const p=JSON.parse(await readEpisodeBookmark(page,release)||'{}');return p.reading?.image&&Number(expected?.split(':')[0])===p.reading.cursor}).toBe(true)
  await page.reload()
  await expect(reader).toHaveAttribute('data-reading-screen','image')
  await expect(gorgon).toHaveAttribute('data-container-done','true')

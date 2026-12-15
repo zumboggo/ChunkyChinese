@@ -24,9 +24,10 @@ def extract(record, epub=None, limit=16000):
         parser=ChapterText(); parser.feed(book.read(source['chapter']).decode('utf-8'))
     text=re.sub(r'\s+',' ',''.join(parser.parts)).strip()
     start,end=source['nextStart'],source['nextEndBefore']
-    if text.count(start)!=1 or text.count(end)!=1:
+    if not start or not end or text.count(start)!=1 or (end!='@chapter-end' and text.count(end)!=1):
         raise ValueError('Source anchors must each occur exactly once. Check the series stopping point.')
-    a,b=text.index(start),text.index(end)
+    a=text.index(start)
+    b=len(text) if end=='@chapter-end' else text.index(end)
     if b<=a: raise ValueError('End anchor must follow start anchor.')
     passage=text[a:b].strip()
     if len(passage)>limit: raise ValueError(f'Passage has {len(passage)} characters. Narrow the anchors or explicitly raise --limit.')

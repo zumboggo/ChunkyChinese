@@ -1,0 +1,197 @@
+{
+  "id": "supportive-32",
+  "series": "super-supportive",
+  "title": "Super Supportive · Episode 32 · 就这样？",
+  "description": "Alden is ready for something extraordinary. Gorgon has a much more ordinary suggestion, and Victor has plans of his own.",
+  "presentation": {
+    "mode": "reading",
+    "layout": "intertitles",
+    "animationLabels": [
+      "opening",
+      "home",
+      "just_that",
+      "consider",
+      "evening",
+      "jar_glance",
+      "future",
+      "unexpected",
+      "head_scratch",
+      "tease",
+      "still_face",
+      "snort",
+      "pack",
+      "notice",
+      "resist",
+      "near_miss",
+      "settle",
+      "tin",
+      "farewell",
+      "handle",
+      "interrupted"
+    ]
+  },
+  "audioLanguage": "mandarin-only",
+  "sources": [
+    {
+      "title": "Super Supportive — Sleyca, Chapter 9",
+      "url": "https://www.royalroad.com/fiction/63759/super-supportive",
+      "note": "Adapted from the registered EPUB, Chapter 9, from the question about next steps to the interruption at the door."
+    }
+  ],
+  "planning": {
+    "sourceBoundary": "Verified registered Chapter 9. From the next-steps question through the hand already on the handle, before the first word of the interruption.",
+    "dramaticChange": "An enormous expectation collapses into bedtime and class. A personal invitation releases a joke. The cat occupies both hands and the quiet farewell is suddenly interrupted.",
+    "essentialNewWords": [
+      "翻白眼",
+      "猫箱",
+      "后脑勺"
+    ],
+    "englishNarrationPurpose": "",
+    "choicesAndCallbacks": [
+      "Attend to the jar or the thinking face, then hear the same invitation.",
+      "Attend to Victor or the crate, then make the same near miss."
+    ],
+    "sceneActivities": [
+      "Quiet study and head scratch.",
+      "Victor resists and enters the carrier.",
+      "Packing, bin and a stopped hand on the handle."
+    ]
+  },
+  "continuation": {
+    "end": "Gorgon sends Alden to sleep and return for class, then invites him back to discuss his hopes. They joke about slumber parties and eye-rolling. Victor is back in his carrier. The empty tuna can is in the bin. Alden is holding the door handle when Gorgon begins to speak. His statement has not been heard.",
+    "nextStart": "“Seventy percent.”",
+    "nextEndBefore": "@chapter-end",
+    "note": "The next installment begins with the interrupted statement. Read to the end of Chapter 9.",
+    "castBundle": "public/stories/animated/cast/supportive-32.json",
+    "continuity": [
+      "Hannah is missing; her fate remains unconfirmed.",
+      "Alden’s anatomical right hand remains taped. Victor is in his carrier.",
+      "Gorgon remains restrained; the open salsa jar and separate lid are at his desk. No revised estimate or new powers revealed."
+    ]
+  },
+  "routes": [
+    {
+      "choices": [
+        "face",
+        "cat"
+      ],
+      "contains": [
+        "就这样？",
+        "他的头又往一边动了一下。",
+        "它的耳朵先动了一下。"
+      ],
+      "endsWith": "就在这时，我听到他又说——"
+    },
+    {
+      "choices": [
+        "face",
+        "crate"
+      ],
+      "contains": [
+        "就这样？",
+        "他的头又往一边动了一下。",
+        "箱子的门还开着。"
+      ],
+      "endsWith": "就在这时，我听到他又说——"
+    },
+    {
+      "choices": [
+        "jar",
+        "cat"
+      ],
+      "contains": [
+        "就这样？",
+        "瓶子还开着。",
+        "它的耳朵先动了一下。"
+      ],
+      "endsWith": "就在这时，我听到他又说——"
+    },
+    {
+      "choices": [
+        "jar",
+        "crate"
+      ],
+      "contains": [
+        "就这样？",
+        "瓶子还开着。",
+        "箱子的门还开着。"
+      ],
+      "endsWith": "就在这时，我听到他又说——"
+    }
+  ],
+  "catalog": {
+    "id": "supportive-32-v1",
+    "category": "super-supportive",
+    "episode": 32,
+    "pebble": false,
+    "cinematic": {
+      "baseline": "stories/animated/rehearsals/supportive-32-baseline.json",
+      "comparisonLabel": "Phase 6 direction",
+      "screening": true,
+      "benchmark": [
+        {
+          "id": "supportive-31-v1",
+          "labels": [
+            "opening",
+            "lid_open",
+            "sip",
+            "reflection"
+          ]
+        },
+        {
+          "id": "supportive-32-v1",
+          "labels": [
+            "head_scratch",
+            "resist",
+            "near_miss",
+            "interrupted"
+          ]
+        }
+      ]
+    },
+    "intro": {
+      "src": "stories/animated/cutscenes/supportive-32.mp4",
+      "poster": "stories/animated/cutscenes/supportive-32.poster.jpg",
+      "title": "I think he is about to say something important.",
+      "durationSeconds": 9
+    }
+  },
+  "teaser": {
+    "scene": "Alden waits for an answer across the predawn consulate desk.",
+    "style": "Native SVG artwork over the approved room, broad two-shot to expectant close framing.",
+    "identityReference": "Approved Super Supportive cast, Gorgon seated under restraint and Alden with his anatomical right hand taped.",
+    "model": "Native Story 2 and local Daniel speech",
+    "paidAttempts": 0,
+    "verifiedMaximumUsd": 0,
+    "image": "stories/characters/super-supportive/supportive-32-opening.jpg",
+    "checks": {
+      "sha256": "4ed66fac9c8e8e03a09e39f26d7585c0d6b17c4d770eb5996cef6de960dfae70",
+      "dimensions": [
+        854,
+        480
+      ],
+      "total_seconds": 9,
+      "hold_seconds": 3,
+      "motion_seconds": 5.958333333333333,
+      "audio_non_silent": true,
+      "speech_check": "pass",
+      "transcription": "I think he is about to say something important.\""
+    }
+  },
+  "verification": {
+    "packageBytes": 2977816,
+    "reachableRoutes": 4,
+    "browserRoutes": 4,
+    "familiarityPercent": {
+      "min": 95.30386740331491,
+      "max": 95.3804347826087
+    },
+    "pinyinReviewed": true,
+    "browser": "Full selected route suite on phone and desktop; exhaustive engine/replay checks.",
+    "reviewTargets": [
+      "就这样？",
+      "我真希望，我也能像你们人类那样翻白眼。",
+      "就在这时，我听到他又说——"
+    ]
+  }
+}

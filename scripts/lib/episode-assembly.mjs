@@ -14,6 +14,12 @@ export function loadAssets(plan){
  if(!plan.authoring)return assets
  const author=read(plan.authoring)
  if(author.castRecipes)for(const recipe of read(author.castRecipes))assets.characters[recipe.id]=createCharacter(recipe)
+ for(const [id,file] of Object.entries(author.castFiles??{})){
+  if(!/^[A-Za-z][\w-]*$/.test(id)||!/^public\/stories\/animated\/rigs\/[\w-]+\.json$/.test(file))throw Error('Unregistered actor file for '+id)
+  const character=read(file)
+  if(!character.name||!character.rig?.preset||!character.expressions)throw Error('Invalid registered actor '+id)
+  assets.characters[id]=character
+ }
  // Preserve the approved portrait when an existing character gains a newer rig.
  for(const [id,direction] of Object.entries(author.rigs??{})){
   const actor=assets.characters[id]
@@ -87,7 +93,7 @@ export function stageMedia(plan){
 export function stageCast(plan,assets){
  if(!plan.authoring)return
  const author=read(plan.authoring)
- if(!author.castRecipes&&!Object.keys(author.rigs??{}).length)return
+ if(!author.castRecipes&&!Object.keys(author.rigs??{}).length&&!Object.keys(author.castFiles??{}).length)return
  const path=`public/stories/animated/cast/${plan.id}.json`,data=JSON.stringify(assets.characters,null,2)+'\n'
  if(existsSync(path)&&readFileSync(path,'utf8')!==data)throw Error('Refusing to replace cast bundle: '+path)
  if(!existsSync(path)){mkdirSync(dirname(path),{recursive:true});writeFileSync(path,data,{flag:'wx'})}

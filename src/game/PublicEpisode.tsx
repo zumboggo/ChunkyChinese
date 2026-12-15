@@ -7,6 +7,7 @@ import {compileStory,replayStory} from './animation/shared/engine/story-engine.j
 import EpisodeOfflineButton from './EpisodeOfflineButton'
 import App from '../App'
 const Rehearsal=lazy(()=>import('./EpisodeRehearsal'))
+const Benchmark=lazy(()=>import('./EpisodeBenchmark'))
 import {useGameNavigation} from './useGameNavigation'
 import './game.css'
 import './night-cinema.css'
@@ -17,8 +18,11 @@ import './night-cinema.css'
 export default function PublicEpisode({id}:{id:string}){
  const entry=bundledCatalog.find(item=>item.id===id)
  if(entry?.cinematic){
-  if(new URLSearchParams(location.search).get('rehearsal')==='1'){
-   return <Suspense fallback={<p>Opening rehearsal…</p>}><Rehearsal entry={entry}/></Suspense>
+  const params=new URLSearchParams(location.search)
+  if(params.get('benchmark')==='1'&&entry.cinematic.benchmark?.length)return <Suspense fallback={<p>Opening motion test…</p>}><Benchmark entry={entry}/></Suspense>
+  const silent=!!entry.cinematic.screening&&params.get('screening')==='1'
+  if(silent||params.get('rehearsal')==='1'){
+   return <Suspense fallback={<p>Opening rehearsal…</p>}><Rehearsal entry={entry} silent={silent}/></Suspense>
   }
   return <App/>
  }

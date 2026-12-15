@@ -10,7 +10,7 @@ const root=resolve(import.meta.dirname,'..');
 const source=animationSource(root,process.argv.find(a=>a.startsWith('--source='))?.slice(9));
 const check=process.argv.includes('--check');
 const previousManifest=JSON.parse(readFileSync(resolve(root,'src/game/animation/shared/manifest.json'),'utf8'));
-const stageFiles=['conversation-director.js','conversation-director.d.ts','seated-illustration.js','seated-illustration.d.ts','ConversationRehearsal.tsx','conversation-rehearsal.css','conversation-contact.ts','ContainerIllustration.tsx','SeatedIllustration.tsx','stage-cue-clock.ts','camera-framing.ts',
+const stageFiles=['CompanionStation.tsx','CompanionCat.tsx','illustration-plates.ts','EpisodeMotionBenchmark.tsx','animal-motion.js','animal-motion.d.ts','conversation-director.js','conversation-director.d.ts','seated-illustration.js','seated-illustration.d.ts','ConversationRehearsal.tsx','conversation-rehearsal.css','conversation-contact.ts','ContainerIllustration.tsx','SeatedIllustration.tsx','stage-cue-clock.ts','camera-framing.ts',
  'story-engine.js','story-engine.d.ts','cinematic-stage.js','cinematic-stage.d.ts',
  'chair-motion.js','chair-motion.d.ts','chair-rig.tsx','ChairStation.tsx','stage-world.js','stage-world.d.ts','scene-plan.js','scene-plan.d.ts','character-geometry.ts','character-angles.ts','RearFigure.tsx','LocationAtmosphere.tsx','location-atmosphere.css',
  'acting-library.js','acting-library.d.ts','cinematic-stage.tsx','CartoonActor.tsx','StoryStage.tsx',
@@ -26,8 +26,8 @@ const selected=process.argv.includes('--stage')?stageFiles:fileOption?.slice(8).
 const pinnedCommit=check&&!process.argv.some(a=>a.startsWith('--source='))
  ?JSON.parse(readFileSync(resolve(root,'src/game/animation/shared/manifest.json'),'utf8')).commit:undefined;
 if(pinnedCommit&&!/^[a-f0-9]{40}$/.test(pinnedCommit))throw Error('Invalid pinned animation commit');
-const engine=['conversation-director','seated-illustration','story-engine','cinematic-stage','stage-world','chair-motion','scene-plan','contact-motion','facial-performance','dramatic-direction','acting-library','scene-beats','character-builder'].flatMap(n=>['js','d.ts'].map(ext=>`functions/learning-content/src/${n}.${ext}`));
-const components=['ConversationRehearsal.tsx','conversation-rehearsal.css','conversation-contact.ts','ContainerIllustration.tsx','SeatedIllustration.tsx','stage-cue-clock.ts',
+const engine=['animal-motion','conversation-director','seated-illustration','story-engine','cinematic-stage','stage-world','chair-motion','scene-plan','contact-motion','facial-performance','dramatic-direction','acting-library','scene-beats','character-builder'].flatMap(n=>['js','d.ts'].map(ext=>`functions/learning-content/src/${n}.${ext}`));
+const components=['CompanionStation.tsx','CompanionCat.tsx','illustration-plates.ts','EpisodeMotionBenchmark.tsx','ConversationRehearsal.tsx','conversation-rehearsal.css','conversation-contact.ts','ContainerIllustration.tsx','SeatedIllustration.tsx','stage-cue-clock.ts',
  'ChairStation.tsx','chair-rig.tsx','LocationAtmosphere.tsx','location-atmosphere.css','RearFigure.tsx','physical-contact.tsx','FacialPerformance.tsx','cinematic-stage.tsx','classroom-art.ts','kevin-art.ts','AngleFace.tsx','character-angles.ts','acting-motion.ts','ActivityRunner.tsx','activity-motion.ts','BackgroundLibrary.tsx','CartoonActor.tsx','RefinedFace.tsx','KevinFace.tsx','MountedActor.tsx','PuppetActor.tsx','StoryStage.tsx','action-motion.ts','scene-motion.ts','camera-framing.ts','scene-sound.ts','StoryAtmosphere.tsx','character-geometry.ts','story-player.css','ActingLibrary.tsx','ActionLibrary.tsx','CharacterBuilder.tsx','SceneBeatLibrary.tsx','ChoiceWorkshop.tsx','authoring-tools.ts'];
 const entries=[...engine.map(path=>[path,`engine/${path.split('/').at(-1)}`]),...components.map(name=>[`src/components/animated/${name}`,`components/${name}`])];
 if(selected&&selected.some(name=>!entries.some(([,dest])=>dest.split('/').at(-1)===name)))throw Error('Unknown shared animation file selection');
@@ -56,7 +56,7 @@ for(const [path,dest] of entries){
   .replace('const [localPaused,setLocalPaused]=useState(false),[hidden,setHidden]','const [hidden,setHidden]')
   .replace('const paused=motionPaused??localPaused,setPaused=onMotionPause??setLocalPaused;','const paused=motionPaused;')
   .split('\n').filter(line=>!line.includes('{!hideMotionControl&&')).join('\n');
- if(dest==='components/ConversationRehearsal.tsx')content=content.replace(/\s+hideMotionControl(?=[\s/>])/g,'');
+ if(['components/ConversationRehearsal.tsx','components/EpisodeMotionBenchmark.tsx'].includes(dest))content=content.replace(/\s+hideMotionControl(?=[\s/>])/g,'');
  if(dest==='components/story-player.css')content=content.split('\n').filter(line=>!line.startsWith('.story-motion-toggle{')).join('\n');
  if(dest==='components/CartoonActor.tsx')content=kvotheTroubadourOverlay(weedOptionAOverlay(content));
  content=studentDeskOverlay(content,dest);
@@ -89,6 +89,20 @@ if(!selected || selected.includes('BackgroundLibrary.tsx')){
  }
  if(sceneryFiles.size)manifest.scenery={commit:revision,files:[...sceneryFiles].sort()};
 }else if(previousManifest.scenery)manifest.scenery=previousManifest.scenery;
+// Registered character descriptors are vendored with the stage and verified at their own pin.
+if(!selected||selected.includes('StoryStage.tsx')){
+ const revision=pinnedCommit?(previousManifest.characterRigs?.commit||pinnedCommit):manifest.commit;
+ const dir='public/stories/animated/rigs';
+ const files=pinnedCommit?(previousManifest.characterRigs?.files??[]):[dir+'/victor-tabby.json'];
+ for(const path of files){
+  if(!/^public\/stories\/animated\/rigs\/[\w-]+\.json$/.test(path))throw Error('Unexpected registered rig path: '+path);
+  const bytes=pinnedCommit?execFileSync('git',['show',revision+':'+path],{cwd:source}):readFileSync(resolve(source,path));
+  const target=resolve(root,path);
+  if(check){if(!readFileSync(target).equals(bytes))throw Error('Shared rig drift: '+path);}
+  else pending.set(target,bytes);
+ }
+ if(files.length)manifest.characterRigs={commit:revision,files:files.sort()};
+}else if(previousManifest.characterRigs)manifest.characterRigs=previousManifest.characterRigs;
 for(const [target,bytes] of pending){mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes);}
 if(!check)writeFileSync(resolve(root,'src/game/animation/shared/manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log(`${check?'Verified':'Synced'} ${manifest.files.length} shared animation files at ${manifest.commit}`);

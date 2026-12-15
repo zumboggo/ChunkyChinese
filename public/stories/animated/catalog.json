@@ -1543,5 +1543,47 @@
       "title": "Super Supportive · Episode 31 · 就那么几滴",
       "description": "Alden offers Gorgon something he cannot take back. At a quiet desk before dawn, a jar of salsa becomes very hard to look away from."
     }
+  },
+  {
+    "id": "supportive-32-v1",
+    "category": "super-supportive",
+    "episode": 32,
+    "pebble": false,
+    "cinematic": {
+      "baseline": "stories/animated/rehearsals/supportive-32-baseline.json",
+      "comparisonLabel": "Phase 6 direction",
+      "screening": true,
+      "benchmark": [
+        {
+          "id": "supportive-31-v1",
+          "labels": [
+            "opening",
+            "lid_open",
+            "sip",
+            "reflection"
+          ]
+        },
+        {
+          "id": "supportive-32-v1",
+          "labels": [
+            "head_scratch",
+            "resist",
+            "near_miss",
+            "interrupted"
+          ]
+        }
+      ]
+    },
+    "intro": {
+      "src": "stories/animated/cutscenes/supportive-32.mp4",
+      "poster": "stories/animated/cutscenes/supportive-32.poster.jpg",
+      "title": "I think he is about to say something important.",
+      "durationSeconds": 9
+    },
+    "path": "supportive-32.json",
+    "summary": {
+      "title": "Super Supportive · Episode 32 · 就这样？",
+      "description": "Alden is ready for something extraordinary. Gorgon has a much more ordinary suggestion, and Victor has plans of his own."
+    }
   }
 ]

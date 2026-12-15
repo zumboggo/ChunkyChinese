@@ -1,7 +1,7 @@
 import catalogJson from '../../public/stories/animated/catalog.json'
 import {read,write,type Release} from './animation/storage'
 import {validateChinese,type ChinesePackage} from './animation/package'
-export type CatalogEntry = Omit<Release,'pack'|'created'> & {path:string;cinematic?:{baseline?:string};summary?:{title:string;description:string;cover?:string}}
+export type CatalogEntry = Omit<Release,'pack'|'created'> & {path:string;cinematic?:{baseline?:string;comparisonLabel?:string;screening?:boolean;benchmark?:{id:string;labels:string[]}[]};summary?:{title:string;description:string;cover?:string}}
 // Ship the catalog with its compatible player. An old open app must not fetch a
 // newer catalog whose character schema it cannot render.
 export const bundledCatalog = catalogJson as CatalogEntry[]

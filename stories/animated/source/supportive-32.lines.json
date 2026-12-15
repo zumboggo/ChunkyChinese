@@ -1,0 +1,739 @@
+{
+  "那，现在呢？接下来我们要做什么？": {
+    "english": "So… what do we do now?",
+    "pinyin": "nà, xiànzài ne jiēxiàlái wǒmen yào zuò shénme",
+    "interlinear": [
+      {
+        "chinese": "那，现在呢？",
+        "gloss": "so what about now?",
+        "pinyin": "nà, xiànzài ne"
+      },
+      {
+        "chinese": "接下来我们要做什么？",
+        "gloss": "what do we do next?",
+        "pinyin": "jiēxiàlái wǒmen yào zuò shénme"
+      }
+    ]
+  },
+  "你先回家，睡上几个小时。": {
+    "english": "Go home and get a few hours’ sleep first.",
+    "pinyin": "nǐ xiān huí jiā shuì shang jǐ ge xiǎoshí",
+    "interlinear": [
+      {
+        "chinese": "你先回家，",
+        "gloss": "go home first",
+        "pinyin": "nǐ xiān huí jiā"
+      },
+      {
+        "chinese": "睡上几个小时。",
+        "gloss": "get a few hours of sleep",
+        "pinyin": "shuì shang jǐ ge xiǎoshí"
+      }
+    ]
+  },
+  "今天晚一点，再回来上课。": {
+    "english": "Then come back for class later today.",
+    "pinyin": "jīntiān wǎn yìdiǎn zài huílái shàngkè",
+    "interlinear": [
+      {
+        "chinese": "今天晚一点，",
+        "gloss": "later today",
+        "pinyin": "jīntiān wǎn yìdiǎn"
+      },
+      {
+        "chinese": "再回来上课。",
+        "gloss": "come back for class",
+        "pinyin": "zài huílái shàngkè"
+      }
+    ]
+  },
+  "就这样？": {
+    "english": "That’s it?",
+    "pinyin": "jiù zhèyàng",
+    "interlinear": [
+      {
+        "chinese": "就这样？",
+        "gloss": "that’s it?",
+        "pinyin": "jiù zhèyàng"
+      }
+    ]
+  },
+  "他没有马上说话，只是舔了一下嘴唇。": {
+    "english": "He didn’t answer right away. He just gave his lips a little lick.",
+    "pinyin": "tā méiyǒu mǎshàng shuōhuà zhǐshì tiǎn le yíxià zuǐchún",
+    "interlinear": [
+      {
+        "chinese": "他没有马上说话，",
+        "gloss": "he didn’t speak right away",
+        "pinyin": "tā méiyǒu mǎshàng shuōhuà"
+      },
+      {
+        "chinese": "只是舔了一下嘴唇。",
+        "gloss": "just gave his lips a little lick",
+        "pinyin": "zhǐshì tiǎn le yíxià zuǐchún"
+      }
+    ]
+  },
+  "他的头往左边一歪，又往右边一歪。这样来回了几次。": {
+    "english": "His head tipped left, then right, a few times.",
+    "pinyin": "tā de tóu wǎng zuǒbian yì wāi yòu wǎng yòubian yì wāi zhèyàng láihuí le jǐ cì",
+    "interlinear": [
+      {
+        "chinese": "他的头往左边一歪，",
+        "gloss": "his head tipped to the left",
+        "pinyin": "tā de tóu wǎng zuǒbian yì wāi"
+      },
+      {
+        "chinese": "又往右边一歪。",
+        "gloss": "then tipped to the right",
+        "pinyin": "yòu wǎng yòubian yì wāi"
+      },
+      {
+        "chinese": "这样来回了几次。",
+        "gloss": "back and forth a few times",
+        "pinyin": "zhèyàng láihuí le jǐ cì"
+      }
+    ]
+  },
+  "看看他的脸。": {
+    "english": "Look at his face.",
+    "pinyin": "kànkan tā de liǎn",
+    "interlinear": [
+      {
+        "chinese": "看看",
+        "gloss": "look at",
+        "pinyin": "kànkan"
+      },
+      {
+        "chinese": "他的脸。",
+        "gloss": "his face",
+        "pinyin": "tā de liǎn"
+      }
+    ]
+  },
+  "看看瓶子。": {
+    "english": "Look at the jar.",
+    "pinyin": "kànkan píngzi",
+    "interlinear": [
+      {
+        "chinese": "看看",
+        "gloss": "look at",
+        "pinyin": "kànkan"
+      },
+      {
+        "chinese": "瓶子。",
+        "gloss": "the jar",
+        "pinyin": "píngzi"
+      }
+    ]
+  },
+  "他的头又往一边动了一下。": {
+    "english": "His head tipped to one side again.",
+    "pinyin": "tā de tóu yòu wǎng yìbiān dòng le yíxià",
+    "interlinear": [
+      {
+        "chinese": "他的头",
+        "gloss": "his head",
+        "pinyin": "tā de tóu"
+      },
+      {
+        "chinese": "又往一边动了一下。",
+        "gloss": "moved to one side again",
+        "pinyin": "yòu wǎng yìbiān dòng le yíxià"
+      }
+    ]
+  },
+  "瓶子还开着。": {
+    "english": "The jar was still open.",
+    "pinyin": "píngzi hái kāizhe",
+    "interlinear": [
+      {
+        "chinese": "瓶子",
+        "gloss": "the jar",
+        "pinyin": "píngzi"
+      },
+      {
+        "chinese": "还开着。",
+        "gloss": "was still open",
+        "pinyin": "hái kāizhe"
+      }
+    ]
+  },
+  "嗯……你晚上再来吧。": {
+    "english": "Hmm… come back this evening.",
+    "pinyin": "ǹg nǐ wǎnshang zài lái ba",
+    "interlinear": [
+      {
+        "chinese": "嗯……",
+        "gloss": "hmm…",
+        "pinyin": "ǹg"
+      },
+      {
+        "chinese": "你晚上再来吧。",
+        "gloss": "come back this evening",
+        "pinyin": "nǐ wǎnshang zài lái ba"
+      }
+    ]
+  },
+  "到时候，我们说说你以后的打算。": {
+    "english": "Then we can talk about your plans for the future.",
+    "pinyin": "dào shíhou wǒmen shuōshuo nǐ yǐhòu de dǎsuan",
+    "interlinear": [
+      {
+        "chinese": "到时候，",
+        "gloss": "then",
+        "pinyin": "dào shíhou"
+      },
+      {
+        "chinese": "我们说说",
+        "gloss": "we can talk about",
+        "pinyin": "wǒmen shuōshuo"
+      },
+      {
+        "chinese": "你以后的打算。",
+        "gloss": "your plans for the future",
+        "pinyin": "nǐ yǐhòu de dǎsuan"
+      }
+    ]
+  },
+  "我的打算？什么打算？": {
+    "english": "My plans? What plans?",
+    "pinyin": "wǒ de dǎsuan shénme dǎsuan",
+    "interlinear": [
+      {
+        "chinese": "我的打算？",
+        "gloss": "my plans?",
+        "pinyin": "wǒ de dǎsuan"
+      },
+      {
+        "chinese": "什么打算？",
+        "gloss": "what plans?",
+        "pinyin": "shénme dǎsuan"
+      }
+    ]
+  },
+  "他没有看我。他低下头，看了看瓶子里的辣酱。": {
+    "english": "He didn’t look at me. He looked down into the salsa jar.",
+    "pinyin": "tā méiyǒu kàn wǒ tā dīxià tóu kàn le kàn píngzi lǐ de làjiàng",
+    "interlinear": [
+      {
+        "chinese": "他没有看我。",
+        "gloss": "he didn’t look at me",
+        "pinyin": "tā méiyǒu kàn wǒ"
+      },
+      {
+        "chinese": "他低下头，",
+        "gloss": "he lowered his head",
+        "pinyin": "tā dīxià tóu"
+      },
+      {
+        "chinese": "看了看瓶子里的辣酱。",
+        "gloss": "and looked at the salsa in the jar",
+        "pinyin": "kàn le kàn píngzi lǐ de làjiàng"
+      }
+    ]
+  },
+  "你以前跟我说过，你对以后的生活有些想法。": {
+    "english": "You once told me you had some ideas about your future.",
+    "pinyin": "nǐ yǐqián gēn wǒ shuōguo nǐ duì yǐhòu de shēnghuó yǒuxiē xiǎngfǎ",
+    "interlinear": [
+      {
+        "chinese": "你以前跟我说过，",
+        "gloss": "you once told me",
+        "pinyin": "nǐ yǐqián gēn wǒ shuōguo"
+      },
+      {
+        "chinese": "你对以后的生活",
+        "gloss": "about your future life, you",
+        "pinyin": "nǐ duì yǐhòu de shēnghuó"
+      },
+      {
+        "chinese": "有些想法。",
+        "gloss": "had some ideas",
+        "pinyin": "yǒuxiē xiǎngfǎ"
+      }
+    ]
+  },
+  "要是系统选了你，你想做什么，你心里已经想好了。": {
+    "english": "You had already thought about what you would want to do if the System chose you.",
+    "pinyin": "yàoshi xìtǒng xuǎn le nǐ nǐ xiǎng zuò shénme nǐ xīnli yǐjīng xiǎnghǎo le",
+    "interlinear": [
+      {
+        "chinese": "要是系统选了你，",
+        "gloss": "if the System chose you",
+        "pinyin": "yàoshi xìtǒng xuǎn le nǐ"
+      },
+      {
+        "chinese": "你想做什么，",
+        "gloss": "what you would want to do",
+        "pinyin": "nǐ xiǎng zuò shénme"
+      },
+      {
+        "chinese": "你心里已经想好了。",
+        "gloss": "you had already thought through",
+        "pinyin": "nǐ xīnli yǐjīng xiǎnghǎo le"
+      }
+    ]
+  },
+  "我很想听你说说这些事。": {
+    "english": "I’d really like to hear about those things.",
+    "pinyin": "wǒ hěn xiǎng tīng nǐ shuōshuo zhèxiē shì",
+    "interlinear": [
+      {
+        "chinese": "我很想听你",
+        "gloss": "I’d really like to hear you",
+        "pinyin": "wǒ hěn xiǎng tīng nǐ"
+      },
+      {
+        "chinese": "说说这些事。",
+        "gloss": "talk about those things",
+        "pinyin": "shuōshuo zhèxiē shì"
+      }
+    ]
+  },
+  "哦。好啊。": {
+    "english": "Oh. Okay.",
+    "pinyin": "ò hǎo a",
+    "interlinear": [
+      {
+        "chinese": "哦。",
+        "gloss": "oh",
+        "pinyin": "ò"
+      },
+      {
+        "chinese": "好啊。",
+        "gloss": "okay",
+        "pinyin": "hǎo a"
+      }
+    ]
+  },
+  "我不知道说什么好，就抓了抓后脑勺。": {
+    "english": "I didn’t know what to say, so I scratched the back of my head.",
+    "pinyin": "wǒ bù zhīdào shuō shénme hǎo jiù zhuā le zhuā hòunǎosháo",
+    "interlinear": [
+      {
+        "chinese": "我不知道说什么好，",
+        "gloss": "I didn’t know what to say",
+        "pinyin": "wǒ bù zhīdào shuō shénme hǎo"
+      },
+      {
+        "chinese": "就抓了抓后脑勺。",
+        "gloss": "so I scratched the back of my head",
+        "pinyin": "jiù zhuā le zhuā hòunǎosháo"
+      }
+    ]
+  },
+  "其实，你要是觉得我们的睡衣派对很好玩……": {
+    "english": "You know, if you thought our sleepover was that much fun…",
+    "pinyin": "qíshí nǐ yàoshi juéde wǒmen de shuìyī pàiduì hěn hǎowán",
+    "interlinear": [
+      {
+        "chinese": "其实，",
+        "gloss": "you know",
+        "pinyin": "qíshí"
+      },
+      {
+        "chinese": "你要是觉得",
+        "gloss": "if you thought",
+        "pinyin": "nǐ yàoshi juéde"
+      },
+      {
+        "chinese": "我们的睡衣派对很好玩……",
+        "gloss": "our sleepover was so much fun…",
+        "pinyin": "wǒmen de shuìyī pàiduì hěn hǎowán"
+      }
+    ]
+  },
+  "想再来一次，跟我说一声就好了。": {
+    "english": "If you want to do it again, you can just say so.",
+    "pinyin": "xiǎng zài lái yí cì gēn wǒ shuō yì shēng jiù hǎo le",
+    "interlinear": [
+      {
+        "chinese": "想再来一次，",
+        "gloss": "if you want to do it again",
+        "pinyin": "xiǎng zài lái yí cì"
+      },
+      {
+        "chinese": "跟我说一声就好了。",
+        "gloss": "you can just say so",
+        "pinyin": "gēn wǒ shuō yì shēng jiù hǎo le"
+      }
+    ]
+  },
+  "真的。你不用找个原因才叫我来。": {
+    "english": "Really. You don’t need an excuse to invite me over.",
+    "pinyin": "zhēn de nǐ búyòng zhǎo ge yuányīn cái jiào wǒ lái",
+    "interlinear": [
+      {
+        "chinese": "真的。",
+        "gloss": "really",
+        "pinyin": "zhēn de"
+      },
+      {
+        "chinese": "你不用找个原因",
+        "gloss": "you don’t need an excuse",
+        "pinyin": "nǐ búyòng zhǎo ge yuányīn"
+      },
+      {
+        "chinese": "才叫我来。",
+        "gloss": "to invite me over",
+        "pinyin": "cái jiào wǒ lái"
+      }
+    ]
+  },
+  "我真希望，我也能像你们人类那样翻白眼。": {
+    "english": "I really wish I could roll my eyes the way you humans do.",
+    "pinyin": "wǒ zhēn xīwàng wǒ yě néng xiàng nǐmen rénlèi nàyàng fān báiyǎn",
+    "interlinear": [
+      {
+        "chinese": "我真希望，",
+        "gloss": "I really wish",
+        "pinyin": "wǒ zhēn xīwàng"
+      },
+      {
+        "chinese": "我也能像你们人类那样",
+        "gloss": "I too could, like you humans,",
+        "pinyin": "wǒ yě néng xiàng nǐmen rénlèi nàyàng"
+      },
+      {
+        "chinese": "翻白眼。",
+        "gloss": "roll my eyes",
+        "pinyin": "fān báiyǎn"
+      }
+    ]
+  },
+  "什么话也不用说，心里是什么意思，人家一看就知道。": {
+    "english": "The other person knows just what you mean, without your having to say a word.",
+    "pinyin": "shénme huà yě búyòng shuō xīnli shì shénme yìsi rénjia yí kàn jiù zhīdào",
+    "interlinear": [
+      {
+        "chinese": "什么话也不用说，",
+        "gloss": "you don’t have to say a word",
+        "pinyin": "shénme huà yě búyòng shuō"
+      },
+      {
+        "chinese": "心里是什么意思，",
+        "gloss": "what you mean",
+        "pinyin": "xīnli shì shénme yìsi"
+      },
+      {
+        "chinese": "人家一看就知道。",
+        "gloss": "the other person knows at a glance",
+        "pinyin": "rénjia yí kàn jiù zhīdào"
+      }
+    ]
+  },
+  "我一听就笑了，鼻子里还哼了一声。": {
+    "english": "I laughed. A snort came out of my nose.",
+    "pinyin": "wǒ yì tīng jiù xiào le bízi lǐ hái hēng le yì shēng",
+    "interlinear": [
+      {
+        "chinese": "我一听就笑了，",
+        "gloss": "I laughed when I heard that",
+        "pinyin": "wǒ yì tīng jiù xiào le"
+      },
+      {
+        "chinese": "鼻子里还哼了一声。",
+        "gloss": "and let out a snort",
+        "pinyin": "bízi lǐ hái hēng le yì shēng"
+      }
+    ]
+  },
+  "我们就说到这儿。我拿好东西，准备走了。": {
+    "english": "That was the end of our talk. I gathered my things to leave.",
+    "pinyin": "wǒmen jiù shuō dào zhèr wǒ náhǎo dōngxi zhǔnbèi zǒu le",
+    "interlinear": [
+      {
+        "chinese": "我们就说到这儿。",
+        "gloss": "that was the end of our talk",
+        "pinyin": "wǒmen jiù shuō dào zhèr"
+      },
+      {
+        "chinese": "我拿好东西，",
+        "gloss": "I gathered my things",
+        "pinyin": "wǒ náhǎo dōngxi"
+      },
+      {
+        "chinese": "准备走了。",
+        "gloss": "and got ready to leave",
+        "pinyin": "zhǔnbèi zǒu le"
+      }
+    ]
+  },
+  "可是，还有维克多呢。我得让这只猫回到箱子里。": {
+    "english": "But there was still Victor. I had to get him back into his carrier.",
+    "pinyin": "kěshì, hái yǒu Wéikèduō ne wǒ děi ràng zhè zhī māo huídào xiāngzi lǐ",
+    "interlinear": [
+      {
+        "chinese": "可是，还有维克多呢。",
+        "gloss": "but there was still Victor",
+        "pinyin": "kěshì, hái yǒu Wéikèduō ne"
+      },
+      {
+        "chinese": "我得让这只猫",
+        "gloss": "I had to get this cat",
+        "pinyin": "wǒ děi ràng zhè zhī māo"
+      },
+      {
+        "chinese": "回到箱子里。",
+        "gloss": "back into the carrier",
+        "pinyin": "huídào xiāngzi lǐ"
+      }
+    ]
+  },
+  "先看看猫。": {
+    "english": "Look at the cat first.",
+    "pinyin": "xiān kànkan māo",
+    "interlinear": [
+      {
+        "chinese": "先看看",
+        "gloss": "first look at",
+        "pinyin": "xiān kànkan"
+      },
+      {
+        "chinese": "猫。",
+        "gloss": "the cat",
+        "pinyin": "māo"
+      }
+    ]
+  },
+  "先看看箱子。": {
+    "english": "Look at the carrier first.",
+    "pinyin": "xiān kànkan xiāngzi",
+    "interlinear": [
+      {
+        "chinese": "先看看",
+        "gloss": "first look at",
+        "pinyin": "xiān kànkan"
+      },
+      {
+        "chinese": "箱子。",
+        "gloss": "the carrier",
+        "pinyin": "xiāngzi"
+      }
+    ]
+  },
+  "它的耳朵先动了一下。": {
+    "english": "His ears twitched first.",
+    "pinyin": "tā de ěrduo xiān dòng le yíxià",
+    "interlinear": [
+      {
+        "chinese": "它的耳朵",
+        "gloss": "his ears",
+        "pinyin": "tā de ěrduo"
+      },
+      {
+        "chinese": "先动了一下。",
+        "gloss": "twitched first",
+        "pinyin": "xiān dòng le yíxià"
+      }
+    ]
+  },
+  "箱子的门还开着。": {
+    "english": "The carrier door was still open.",
+    "pinyin": "xiāngzi de mén hái kāizhe",
+    "interlinear": [
+      {
+        "chinese": "箱子的门",
+        "gloss": "the carrier door",
+        "pinyin": "xiāngzi de mén"
+      },
+      {
+        "chinese": "还开着。",
+        "gloss": "was still open",
+        "pinyin": "hái kāizhe"
+      }
+    ]
+  },
+  "我刚要把它抱起来，它就用力往后一坐。它可不想进去。": {
+    "english": "As I went to pick him up, he planted himself firmly back down. He wasn’t going in willingly.",
+    "pinyin": "wǒ gāng yào bǎ tā bào qǐlai tā jiù yònglì wǎng hòu yí zuò tā kě bù xiǎng jìnqu",
+    "interlinear": [
+      {
+        "chinese": "我刚要把它抱起来，",
+        "gloss": "just as I went to pick him up",
+        "pinyin": "wǒ gāng yào bǎ tā bào qǐlai"
+      },
+      {
+        "chinese": "它就用力往后一坐。",
+        "gloss": "he planted himself back down",
+        "pinyin": "tā jiù yònglì wǎng hòu yí zuò"
+      },
+      {
+        "chinese": "它可不想进去。",
+        "gloss": "he really didn’t want to go in",
+        "pinyin": "tā kě bù xiǎng jìnqu"
+      }
+    ]
+  },
+  "我一下子把手拿开。再晚一点，我可就少一根手指了。": {
+    "english": "I snatched my hand away. A moment later and I’d have been down a finger.",
+    "pinyin": "wǒ yíxiàzi bǎ shǒu nákāi zài wǎn yìdiǎn wǒ kě jiù shǎo yì gēn shǒuzhǐ le",
+    "interlinear": [
+      {
+        "chinese": "我一下子把手拿开。",
+        "gloss": "I pulled my hand away fast",
+        "pinyin": "wǒ yíxiàzi bǎ shǒu nákāi"
+      },
+      {
+        "chinese": "再晚一点，",
+        "gloss": "a moment later",
+        "pinyin": "zài wǎn yìdiǎn"
+      },
+      {
+        "chinese": "我可就少一根手指了。",
+        "gloss": "I’d have been a finger short",
+        "pinyin": "wǒ kě jiù shǎo yì gēn shǒuzhǐ le"
+      }
+    ]
+  },
+  "等它终于进了箱子，我们两个都快没气了，好像刚跑了很远的路。": {
+    "english": "By the time he was inside, we were both out of breath, as if we’d just run a long way.",
+    "pinyin": "děng tā zhōngyú jìn le xiāngzi wǒmen liǎng ge dōu kuài méi qì le hǎoxiàng gāng pǎo le hěn yuǎn de lù",
+    "interlinear": [
+      {
+        "chinese": "等它终于进了箱子，",
+        "gloss": "by the time he finally got inside",
+        "pinyin": "děng tā zhōngyú jìn le xiāngzi"
+      },
+      {
+        "chinese": "我们两个都快没气了，",
+        "gloss": "we were both out of breath",
+        "pinyin": "wǒmen liǎng ge dōu kuài méi qì le"
+      },
+      {
+        "chinese": "好像刚跑了很远的路。",
+        "gloss": "as if we’d just run a long way",
+        "pinyin": "hǎoxiàng gāng pǎo le hěn yuǎn de lù"
+      }
+    ]
+  },
+  "金枪鱼早就吃完了。我把空罐头扔进垃圾桶。": {
+    "english": "The tuna was long gone. I tossed the empty can into the bin.",
+    "pinyin": "jīnqiāngyú zǎo jiù chīwán le wǒ bǎ kōng guàntou rēng jìn lājītǒng",
+    "interlinear": [
+      {
+        "chinese": "金枪鱼早就吃完了。",
+        "gloss": "the tuna was long gone",
+        "pinyin": "jīnqiāngyú zǎo jiù chīwán le"
+      },
+      {
+        "chinese": "我把空罐头",
+        "gloss": "the empty can, I",
+        "pinyin": "wǒ bǎ kōng guàntou"
+      },
+      {
+        "chinese": "扔进垃圾桶。",
+        "gloss": "tossed into the bin",
+        "pinyin": "rēng jìn lājītǒng"
+      }
+    ]
+  },
+  "这下可以走了。我走到门口。": {
+    "english": "Now I could leave. I walked over to the door.",
+    "pinyin": "zhèxià kěyǐ zǒu le wǒ zǒu dào ménkǒu",
+    "interlinear": [
+      {
+        "chinese": "这下可以走了。",
+        "gloss": "now I could leave",
+        "pinyin": "zhèxià kěyǐ zǒu le"
+      },
+      {
+        "chinese": "我走到门口。",
+        "gloss": "I walked over to the door",
+        "pinyin": "wǒ zǒu dào ménkǒu"
+      }
+    ]
+  },
+  "戈尔贡，过几个小时再见。": {
+    "english": "Gorgon, see you in a few hours.",
+    "pinyin": "Gē’ěrgòng guò jǐ ge xiǎoshí zàijiàn",
+    "interlinear": [
+      {
+        "chinese": "戈尔贡，",
+        "gloss": "Gorgon",
+        "pinyin": "Gē’ěrgòng"
+      },
+      {
+        "chinese": "过几个小时再见。",
+        "gloss": "see you in a few hours",
+        "pinyin": "guò jǐ ge xiǎoshí zàijiàn"
+      }
+    ]
+  },
+  "那，晚上我们还要见面，对吧？": {
+    "english": "So we’re meeting again tonight, right?",
+    "pinyin": "nà wǎnshang wǒmen hái yào jiànmiàn duì ba",
+    "interlinear": [
+      {
+        "chinese": "那，",
+        "gloss": "so",
+        "pinyin": "nà"
+      },
+      {
+        "chinese": "晚上我们还要见面，",
+        "gloss": "we’re meeting again tonight",
+        "pinyin": "wǎnshang wǒmen hái yào jiànmiàn"
+      },
+      {
+        "chinese": "对吧？",
+        "gloss": "right?",
+        "pinyin": "duì ba"
+      }
+    ]
+  },
+  "对。": {
+    "english": "Yes.",
+    "pinyin": "duì",
+    "interlinear": [
+      {
+        "chinese": "对。",
+        "gloss": "yes",
+        "pinyin": "duì"
+      }
+    ]
+  },
+  "好。": {
+    "english": "Okay.",
+    "pinyin": "hǎo",
+    "interlinear": [
+      {
+        "chinese": "好。",
+        "gloss": "okay",
+        "pinyin": "hǎo"
+      }
+    ]
+  },
+  "我已经把手放在门把手上了。": {
+    "english": "My hand was already on the door handle.",
+    "pinyin": "wǒ yǐjīng bǎ shǒu fàng zài ménbǎshou shang le",
+    "interlinear": [
+      {
+        "chinese": "我已经把手",
+        "gloss": "my hand was already",
+        "pinyin": "wǒ yǐjīng bǎ shǒu"
+      },
+      {
+        "chinese": "放在门把手上了。",
+        "gloss": "resting on the door handle",
+        "pinyin": "fàng zài ménbǎshou shang le"
+      }
+    ]
+  },
+  "就在这时，我听到他又说——": {
+    "english": "Just then, I heard him say—",
+    "pinyin": "jiù zài zhèshí wǒ tīngdào tā yòu shuō",
+    "interlinear": [
+      {
+        "chinese": "就在这时，",
+        "gloss": "just then",
+        "pinyin": "jiù zài zhèshí"
+      },
+      {
+        "chinese": "我听到他又说——",
+        "gloss": "I heard him say—",
+        "pinyin": "wǒ tīngdào tā yòu shuō"
+      }
+    ]
+  }
+}

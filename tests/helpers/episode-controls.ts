@@ -42,3 +42,20 @@ export async function reviewEpisodeLine(page:Page,text:string,screenshot:string)
  await page.waitForTimeout(300)
  await expect.poll(()=>episodeText(page)).toBe(text)
 }
+
+export async function readEpisodeBookmark(page:Page,release:string){
+ return page.evaluate(id=>new Promise<string>((resolve,reject)=>{
+  const open=indexedDB.open('ChunkyChineseStory2',1)
+  open.onerror=()=>reject(open.error)
+  open.onsuccess=()=>{
+   const db=open.result,store=db.transaction('records').objectStore('records')
+   const keys=store.getAllKeys()
+   keys.onsuccess=()=>{
+    const key=keys.result.find(k=>String(k).endsWith('progress:'+id))
+    if(!key){db.close();resolve('');return}
+    const record=store.get(key)
+    record.onsuccess=()=>{db.close();resolve(JSON.stringify({steps:record.result.steps,reading:record.result.reading}))}
+   }
+  }
+ }),release)
+}

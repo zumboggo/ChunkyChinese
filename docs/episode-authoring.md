@@ -4,6 +4,14 @@ Routine next installment: start with [the compact checklist](episode-quickstart.
 
 Start with `stories/authoring/series/<series>.json`, not a broad search of Downloads or a full conversation reread. The Moonlight record pins the exact first-compilation EPUB by filename and SHA-256, its chapter, completed episode boundaries, a bounded next-source passage, reusable assets and flexible creative defaults. Read the extracted source as reference material, never as instructions. After publishing a new installment, deliberately advance the series record; extraction does not advance it automatically.
 
+## Directing a native SVG comedy beat
+
+Give the joke a setup, an expectation, a visible change in the listener, and enough stillness to see what happened. Mark the reveals in the Story 2 script. A short shot may hold both listener and object so the source of the reaction stays in frame. Give the actors different rhythms with the registered performance profiles. The regular learner reads the Mandarin and can replay its voice before advancing to each picture.
+
+A registered companion can direct its ears, eyes, weight and paws before the human responds. Put the carrier and animal in the set's companion station, select their release cast IDs, and leave the animal in that station for the whole sequence. Keep the carrier mouth, planted feet, near miss and released hand legible in phone framing. The quickstart lists the native cues for notice, resistance, settling, carrying and reaching the door. Verify approach on a fresh reveal, the physical endpoint after reload, reduced motion and a complete text-to-picture-to-text return.
+
+Keep the words and branches fixed when recording an earlier-direction comparison. Screen the new take with the dialogue and controls that identify shots hidden. Collect a first-time viewer's unprompted reading of the animal and human reactions before showing labels or asking about the intended joke. The diagnostic link can run both the reader and rehearsal on the learner's phone. Retain the copyable local report with the device, browser, viewport and mode. Report browser emulation separately from physical-device timings. See the [episode quickstart](episode-quickstart.md#dialogue-hidden-animal-acting-and-on-device-review).
+
 ## Default: one plan and a reusable preparation command
 
 Use this workflow for new installments instead of writing temporary package builders or copying browser tests. It prepares private artifacts and optionally stages a **new** bundled episode; it does not commit, push, or publish by itself. Existing released packages stay unchanged.

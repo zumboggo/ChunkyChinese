@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'episode-41a2ac2f5d55'
+const CACHE_VERSION = 'episode-09d79fca9f77'
 const BUILD_ASSETS = []
 const EPISODE_OFFLINE_CACHE = 'chunky-episode-downloads-v1'
 const COURSE_OFFLINE_CACHE = 'chunky-listening-course-v1'

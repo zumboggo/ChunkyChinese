@@ -22,6 +22,13 @@ class SourceTests(unittest.TestCase):
         self.record['source']['nextStart']='absent'
         with self.assertRaisesRegex(ValueError,'exactly once'):source.extract(self.record)
 
+    def test_chapter_end_includes_final_sentence_and_preserves_guards(self):
+        self.record['source'].update(nextStart='Start here',nextEndBefore='@chapter-end')
+        self.assertEqual(source.extract(self.record),'Start here & continue. Stop here.')
+        with self.assertRaisesRegex(ValueError,'Narrow the anchors'):source.extract(self.record,limit=5)
+        self.record['source']['nextStart']='Missing start'
+        with self.assertRaisesRegex(ValueError,'exactly once'):source.extract(self.record)
+
 class PublishTests(unittest.TestCase):
     def test_live_fetch_preserves_binary_video_bytes(self):
         content=b'\x00\xff\x80ftypisom\x00'
