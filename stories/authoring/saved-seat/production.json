@@ -1,0 +1,34 @@
+{
+  "title": "给谁留的？ · Who Is the Seat For?",
+  "description": "Lin spots a book on the table. When Mei says the seat is taken, Lin has to decide what to ask next.",
+  "notice": "An original Mandarin micro-story. Read the Chinese with pinyin and phrase glosses, listen, then advance to see the performance. Your place is saved on this device.",
+  "rigs": {
+    "Lin": "lin",
+    "Mei": "mei"
+  },
+  "sets": {
+    "library": "reading-room"
+  },
+  "script": "directed.story",
+  "reveals": [
+    "arrival",
+    "pause",
+    "leave",
+    "reveal",
+    "pickup",
+    "join",
+    "open"
+  ],
+  "voices": {
+    "I": "zh-CN-XiaoxiaoNeural",
+    "Lin": "zh-CN-XiaoxiaoNeural",
+    "Mei": "zh-CN-XiaoxiaoNeural",
+    "choice": "zh-CN-XiaoxiaoNeural"
+  },
+  "opening": {
+    "method": "Local native stage rendered with the shared virtual clock, 20 frames/second; macOS Samantha English speech.",
+    "spoken": "One book. Two friends. Who is this seat really for?",
+    "durationSeconds": 6,
+    "newPaidChargesUsd": 0
+  }
+}

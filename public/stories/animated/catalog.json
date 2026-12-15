@@ -1506,5 +1506,22 @@
       "title": "Super Supportive · Episode 30 · 我们不是朋友吗",
       "description": "Alden asks whether they are friends. Gorgon offers a warning he cannot fully explain."
     }
+  },
+  {
+    "id": "saved-seat-v1",
+    "path": "saved-seat-v1.json",
+    "category": "practice",
+    "pebble": false,
+    "summary": {
+      "title": "给谁留的？ · Who Is the Seat For?",
+      "description": "A library misunderstanding. Choose what Lin asks, then discover why a book has been sitting there.",
+      "cover": "stories/animated/cutscenes/saved-seat-poster.jpg"
+    },
+    "intro": {
+      "src": "stories/animated/cutscenes/saved-seat-intro.mp4",
+      "poster": "stories/animated/cutscenes/saved-seat-poster.jpg",
+      "title": "Is this seat taken?",
+      "durationSeconds": 6
+    }
   }
 ]

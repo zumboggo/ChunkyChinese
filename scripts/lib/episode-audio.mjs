@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {pinyin} from 'pinyin-pro'
 import {compileStory} from '../../src/game/animation/shared/engine/story-engine.js'
-export function addEpisodeAudio(pack,{cache=resolve('.local/story-audio'),pinyinOnly=false}={}){
+export function addEpisodeAudio(pack,{cache=resolve('.local/story-audio'),pinyinOnly=false,voices={}}={}){
  mkdirSync(cache,{recursive:true})
  const c=compileStory(pack.script,pack.assets);if(c.errors.length)throw Error(JSON.stringify(c.errors))
  pack.chinese??={lines:{}}
@@ -17,7 +17,8 @@ export function addEpisodeAudio(pack,{cache=resolve('.local/story-audio'),pinyin
   if(pack.audioLanguage==='mandarin-only'){
    const speaker=c.story.nodes.find(n=>n.type==='say'&&n.text===text)?.actor
    const female=['Connie','Hannah','Cly'].includes(speaker)
-   const voice=female?'zh-CN-XiaoxiaoNeural':'zh-CN-YunxiNeural'
+   const voice=voices[speaker??'choice']??(female?'zh-CN-XiaoxiaoNeural':'zh-CN-YunxiNeural')
+   if(!['zh-CN-XiaoxiaoNeural','zh-CN-YunxiNeural'].includes(voice))throw Error('Select an approved Mandarin voice for '+(speaker??'choice'))
    const key=createHash('sha256').update(`edge:${voice}:rate=-10%:pitch=+0Hz:volume=+0%:audio-24khz-48kbitrate-mono-mp3:${text}`).digest('hex')
    const output=resolve(cache,key+'.mp3')
    if((statSync(output,{throwIfNoEntry:false})?.size??0)<100){

@@ -9,7 +9,7 @@ export interface EpisodeIntroMedia {src:string;poster:string;title:string;durati
 export interface Release {previewOnly?:boolean;id:string;pack:ChinesePackage;created:string;resumeFrom?:string;category?:'daily-life'|'lms'|'name-of-the-wind'|'jedi'|'super-supportive'|'practice';episode?:number;intro?:EpisodeIntroMedia}
 /** Only directions that settle between readable steps may change on a compatible reissue.
  * A beat or act has readable text, so its line participates in the comparison. */
-const visualDirection = /^(?:scene|show|move|camera|rest|react|prop|effect|walk|place|look|orient|express|object|perform|activity|scroll|lighting|ambience|environment|sound)\s+(?!\s*\[)|^# (?:acting|gesture)\s/
+const visualDirection = /^(?:scene|show|move|camera|rest|react|prop|effect|walk|place|look|orient|express|object|perform|activity|scroll|lighting|ambience|environment|sound|chair)\s+(?!\s*\[)|^# (?:acting|gesture)\s/
 export const playbackScript=(script:string)=>script.split('\n').filter(line=>!visualDirection.test(line.trim())).join('\n')
 /** Visual-only revisions replay the same steps without rewriting old attempts. */
 export async function progressForRelease(identity:string,release:Release):Promise<StoryProgress|undefined>{

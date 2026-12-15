@@ -5,7 +5,7 @@ import PixelScene from './pixel/PixelScene'
 import {pixelShots,scriptFingerprint} from './pixel/direction'
 import OutcomeScorecard from './OutcomeScorecard.tsx'
 import EpisodeAtmosphere from './EpisodeAtmosphere'
-import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {advanceStory,compileStory,replayStory,quizScore,type StoryState} from './shared/engine/story-engine.js'
 import StoryStage from './shared/components/StoryStage'
 import {playSceneMotion} from './shared/components/scene-motion'
@@ -46,6 +46,12 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
  const [pixelActive,setPixelActive]=useState(savedReading?.phase==='pixel'&&!shots?.get(state?.cursor??-1)?.comic)
  const [textPage,setTextPage]=useState(intertitles?Math.max(0,savedReading?.page??0):0)
  const [imageActive,setImageActive]=useState(intertitles&&savedReading?.image===true)
+ // The text slide has no mounted stage. Prime it with the preceding bookmark
+ // before playing a fresh reveal so grips and footsteps can start at their origins.
+ // A saved reveal opens directly on its settled picture.
+ const [revealFrom,setRevealFrom]=useState<StoryState|null>(null)
+ const restoredChair=useRef((intertitles?savedReading?.image:initial?.steps.length)?state?.cursor:undefined)
+ useLayoutEffect(()=>{if(revealFrom)setRevealFrom(null)},[revealFrom])
  const pixelGate=useRef(pixelActive),pixelReady=useRef(false)
  const pixelShot=state?shots?.get(state.cursor):undefined
  useEffect(()=>{
@@ -80,7 +86,11 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
  const line=pack.chinese?.lines[current?.text],score=pack.quiz.length===4&&progress.quizzes.length?quizScore(pack.quiz,progress.quizzes.at(-1)!):null
  const pages=intertitlePages(line),pageIndex=Math.min(textPage,pages.length-1)
  function turnPage(page:number,image=false){
+  restoredChair.current=undefined
   slideAudioController.current?.abort();audioModeController.current?.abort();sound.current?.pause();setAudioPlaying(false);setSpeaking(false)
+  if(image&&!imageActive&&!pixelPilot&&!reduced&&!motionPaused&&compiled.story&&state?.cues?.length&&progress.steps.length){
+   setRevealFrom(replayStory(compiled.story,progress.steps.slice(0,-1),progress.seed))
+  }
   setTextPage(page);setImageActive(image)
   if(state){const p={...progress,reading:{cursor:state.cursor,encounter:1,phase:'text' as const,page,image}};setProgress(p);onProgress?.(p)}
  }
@@ -177,6 +187,7 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
  useEffect(()=>{if(reduced){motion.current?.abort();setResponses({});}},[reduced])
  const animate=async(el:HTMLElement|null,frames:Keyframe[],duration=420)=>{if(reduced||!el?.animate)return;try{await el.animate(frames,{duration,easing:'ease-in-out'}).finished}catch{/* navigation cancellation */}}
  function back(sentence=false){
+  restoredChair.current=undefined
   if(intertitles&&!pixelActive&&!state?.ended&&current?.type!=='choice'){if(imageActive){turnPage(pages.length-1);return}if(pageIndex>0){turnPage(pageIndex-1);return}}
   if(pixelGate.current){pixelGate.current=false;pixelReady.current=false;setPixelActive(false);setEncounter(audioModeOptions.count);saveReading(audioModeOptions.count,'text');return}
 
@@ -192,13 +203,17 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
   if(intertitles){
    const priorLine=pack.chinese?.lines[compiled.story.nodes[previous.cursor]?.text]
    const page=intertitlePages(priorLine).length-1,image=!!shots?.get(previous.cursor)?.comic||(!pixelPilot&&['say','act'].includes(compiled.story.nodes[previous.cursor]?.type)&&(!pack.presentation?.animationLabels.length||animationBeats.has(previous.cursor)))
-   setTextPage(page);setImageActive(image);setEncounter(1)
+   if(image&&!imageActive&&!pixelPilot&&!reduced&&!motionPaused&&compiled.story&&state?.cues?.length&&progress.steps.length){
+   setRevealFrom(replayStory(compiled.story,progress.steps.slice(0,-1),progress.seed))
+  }
+  setTextPage(page);setImageActive(image);setEncounter(1)
    p.reading={cursor:previous.cursor,encounter:1,phase:'text',page,image}
   }
   setState(previous);setProgress(p);onProgress?.(p)
  }
  async function advance(option:string|null){
   if(!state||!compiled.story||state.ended||lock.current)return
+  restoredChair.current=undefined
   if(intertitles&&current?.type!=='choice'&&!imageActive){
    if(pageIndex<pages.length-1){turnPage(pageIndex+1);return}
    if(pixelShot?.comic||(!pixelPilot&&(!pack.presentation?.animationLabels.length||animationBeats.has(state.cursor)))){turnPage(pageIndex,true);return}
@@ -286,9 +301,9 @@ export default function StoryPlayback({pack,directionScript=pack.script,initial,
    <label><input type="checkbox" checked={motionPaused} onChange={e=>setMotionPaused(e.target.checked)}/> Pause scene motion</label>
    <label><input type="checkbox" checked={reduceMotion} onChange={e=>setReduceMotion(e.target.checked)}/> Reduce motion</label>
    </details></div></details>
-  {(!reading||animationScreen)&&<StoryStage pack={pack} state={state} current={current} speaking={speaking&&!state.ended} reduced={reduced} responses={responses} motionPaused={motionPaused}/>}
+  {(!reading||animationScreen)&&<StoryStage restoreChair={restoredChair.current===state.cursor} pack={pack} state={revealFrom??state} current={revealFrom?compiled.story.nodes[revealFrom.cursor]:current} speaking={speaking&&!state.ended} reduced={reduced} responses={responses} motionPaused={motionPaused}/>}
   <div className="story-meters">{Object.entries(compiled.story.variables).filter(([,v])=>(v as {visible:boolean}).visible).map(([id])=><span key={id}>{id}: {String(state.variables[id])}</span>)}</div>
-  {pixelActive&&pixelShot?<PixelScene key={state.cursor} shot={pixelShot} reduced={reduced||motionPaused} onReady={()=>{pixelReady.current=true}} onNext={()=>void advance(null)} onBack={()=>back()}/>:<section className={`story-dialogue${pixelShot?.comic&&(!intertitles||imageActive)?' story-comic':''}`} aria-live="polite">{pixelShot?.comic&&(!intertitles||imageActive)&&!state.ended&&<ComicPanel shot={pixelShot.comic}/>}{state.ended?<>{pack.outcomeScorecard&&<OutcomeScorecard definition={pack.outcomeScorecard} state={state}/>}<h2>{pack.quiz.length===4?(score!==null&&score>=75?'Complete':'Four questions before we return'):'Scene complete'}</h2>{pack.quiz.length===4&&<>{score!==null&&<p>{score}/100 · {score>=75?'Complete':'Review and retry'}</p>}{(score===null||score<75)&&<><div data-quiz>{pack.quiz.map((q,i)=><fieldset key={i}><legend>{q.prompt}</legend>{q.options.map((o,j)=><button key={j} aria-pressed={answers[i]===j} onClick={()=>setAnswers(answers.map((a,k)=>k===i?j:a))}>{j+1}. {o}</button>)}{score!==null&&<p>{q.explanation}</p>}</fieldset>)}</div><button data-next disabled={answers.includes(-1)} onClick={()=>{const p={...progress,quizzes:[...progress.quizzes,answers]};setProgress(p);onProgress?.(p);setAnswers([-1,-1,-1,-1])}}>Check answers</button></>}</>}{onNextEpisode&&(pack.quiz.length!==4||(score!==null&&score>=75))&&<div className="episode-up-next"><p className="game-kicker">UP NEXT</p>{nextEpisodePreview&&<><h3>{nextEpisodePreview.title}</h3><p>{nextEpisodePreview.teaser}</p></>}<button className="next-episode" data-next onClick={onNextEpisode}>Continue to {nextEpisodePreview?.number?`Episode ${nextEpisodePreview.number}`:'next episode'} →</button></div>}{onComplete&&<button data-next onClick={onComplete}>Continue to the conversation</button>}</>:current.type==='choice'?<><h2>What do I do?</h2>{current.options.map((o:{id:string;text:string},i:number)=><div className="episode-choice-card" key={o.id}><EpisodeInterlinear text={o.text} line={pack.chinese?.lines[o.text]} showChinese={showChinese} showPinyin={showPinyin} showGloss={showGloss} interactive/><button className="episode-choice" aria-label={`Choose option ${i+1}`} data-next disabled={busy} onClick={()=>void advance(o.id)}>Choose {i+1}</button>{autoPlay&&<button className="audio-play" aria-label={'Hear option: '+o.text} onClick={()=>play(o.text,false,false,true)}><PlayIcon/></button>}</div>)}</>:<><div className="episode-line" hidden={imageActive}>{(display.showChinese||display.showPinyin||display.showGloss)&&<EpisodeInterlinear key={`${state.cursor}:${encounter}:${pageIndex}`} text={current.text} line={intertitles?pages[pageIndex]:line} showChinese={display.showChinese} showPinyin={display.showPinyin} showGloss={display.showGloss} interactive/>}</div>{reading?<div className="reading-navigation">{navigation}</div>:navigation}<strong className="episode-speaker">{current.type==='act'||current.beat?'On the scene':current.actor==='I'?'Narrator':pack.assets.characters[current.actor]?.name??current.actor}</strong></>}{error&&<p role="status">{error}</p>}</section>}
+  {pixelActive&&pixelShot?<PixelScene key={state.cursor} shot={pixelShot} reduced={reduced||motionPaused} onReady={()=>{pixelReady.current=true}} onNext={()=>void advance(null)} onBack={()=>back()}/>:<section className={`story-dialogue${pixelShot?.comic&&(!intertitles||imageActive)?' story-comic':''}`} aria-live="polite">{pixelShot?.comic&&(!intertitles||imageActive)&&!state.ended&&<ComicPanel shot={pixelShot.comic}/>}{state.ended?<>{pack.outcomeScorecard&&<OutcomeScorecard definition={pack.outcomeScorecard} state={state}/>}<h2>{pack.quiz.length===4?(score!==null&&score>=75?'Complete':'Four questions before we return'):'Scene complete'}</h2>{pack.quiz.length===4&&<>{score!==null&&<p>{score}/100 · {score>=75?'Complete':'Review and retry'}</p>}{(score===null||score<75)&&<><div data-quiz>{pack.quiz.map((q,i)=><fieldset key={i}><legend>{q.prompt}</legend>{q.options.map((o,j)=><button key={j} aria-pressed={answers[i]===j} onClick={()=>setAnswers(answers.map((a,k)=>k===i?j:a))}>{j+1}. {o}</button>)}{score!==null&&<p>{q.explanation}</p>}</fieldset>)}</div><button data-next disabled={answers.includes(-1)} onClick={()=>{const p={...progress,quizzes:[...progress.quizzes,answers]};setProgress(p);onProgress?.(p);setAnswers([-1,-1,-1,-1])}}>Check answers</button></>}</>}{onNextEpisode&&(pack.quiz.length!==4||(score!==null&&score>=75))&&<div className="episode-up-next"><p className="game-kicker">UP NEXT</p>{nextEpisodePreview&&<><h3>{nextEpisodePreview.title}</h3><p>{nextEpisodePreview.teaser}</p></>}<button className="next-episode" data-next onClick={onNextEpisode}>Continue to {nextEpisodePreview?.number?`Episode ${nextEpisodePreview.number}`:'next episode'} →</button></div>}{onComplete&&<button data-next onClick={onComplete}>Continue to the conversation</button>}</>:current.type==='choice'?<><h2>What do I do?</h2>{current.options.map((o:{id:string;text:string},i:number)=><div className="episode-choice-card" key={o.id}><EpisodeInterlinear text={o.text} line={pack.chinese?.lines[o.text]} showChinese={showChinese} showPinyin={showPinyin} showGloss={showGloss} interactive/><button className="episode-choice" aria-label={`Choose option ${i+1}`} data-next disabled={busy} onClick={()=>void advance(o.id)}>Choose {i+1}</button>{(autoPlay||intertitles)&&<button className="audio-play" aria-label={'Hear option: '+o.text} onClick={()=>play(o.text,false,false,true)}><PlayIcon/></button>}</div>)}</>:<><div className="episode-line" hidden={imageActive}>{(display.showChinese||display.showPinyin||display.showGloss)&&<EpisodeInterlinear key={`${state.cursor}:${encounter}:${pageIndex}`} text={current.text} line={intertitles?pages[pageIndex]:line} showChinese={display.showChinese} showPinyin={display.showPinyin} showGloss={display.showGloss} interactive/>}</div>{reading?<div className="reading-navigation">{navigation}</div>:navigation}<strong className="episode-speaker">{current.type==='act'||current.beat?'On the scene':current.actor==='I'?'Narrator':pack.assets.characters[current.actor]?.name??current.actor}</strong></>}{error&&<p role="status">{error}</p>}</section>}
 
   <footer><p className="game-key-hints">X: choice A / continue · Y: choice B / replay audio · B: previous sentence · D-pad: scroll · 1–4: choose · Space: play / pause · ←: back · → or 1: continue</p><button aria-expanded={history} onClick={()=>setHistory(!history)}>Recall the conversation</button></footer>{history&&<aside>{state.history.map((h,i)=><p key={i}>{pack.assets.characters[h.actor]?.name??'I'}: {h.text}</p>)}</aside>}
  </div>

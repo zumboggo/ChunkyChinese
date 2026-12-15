@@ -16,7 +16,7 @@ export function episodeMedia(value:unknown):string[]{
  }
  visit(value);return [...urls]
 }
-export async function downloadEpisodes(onProgress:(p:DownloadProgress)=>void,signal:AbortSignal,catalog:CatalogEntry[]=bundledCatalog){
+export async function downloadEpisodes(onProgress:(p:DownloadProgress)=>void,signal:AbortSignal,catalog:CatalogEntry[]=bundledCatalog,{includeLibraryArt=true}={}){
  if(!('caches' in globalThis))throw Error('Offline downloads need a secure browser with storage enabled.')
  // Includes the loaded Game player chunk as well as the startup shell.
  onProgress({done:0,total:catalog.length,title:'Preparing the offline app…',failed:[]})
@@ -50,7 +50,7 @@ export async function downloadEpisodes(onProgress:(p:DownloadProgress)=>void,sig
   }catch(error){if(signal.aborted)throw error;failed.push(entry.summary?.title??entry.id)}
  }
  // Covers used by the book selector are independent of episode artwork.
- for(const path of ['gate-in-the-mist.json','jedi/series-cover.jpg','super-supportive/series-cover.png']){
+ for(const path of includeLibraryArt?['gate-in-the-mist.json','jedi/series-cover.jpg','super-supportive/series-cover.png']:[]){
   try{await media(import.meta.env.BASE_URL+'stories/animated/'+path)}catch(error){if(signal.aborted)throw error;failed.push('Library asset: '+path)}
  }
  const result={done,total:catalog.length,title:'',failed}

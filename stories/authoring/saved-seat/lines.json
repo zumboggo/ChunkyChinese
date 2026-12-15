@@ -1,0 +1,16 @@
+[
+  {"speaker":"I","english":"I walked over and saw a book on the table.","parts":[["我走过去，","wǒ zǒu guòqu","I walked over"],["看见桌子上","kànjiàn zhuōzi shang","and saw on the table"],["有一本书。","yǒu yì běn shū","a book"]]},
+  {"speaker":"Lin","english":"Is anyone sitting here?","parts":[["这里","zhèlǐ","here"],["有人吗？","yǒu rén ma","is this seat taken?"]]},
+  {"speaker":"Mei","english":"Yes. I'm saving it for her.","parts":[["有。","yǒu","yes"],["我给她留的。","wǒ gěi tā liú de","I'm saving it for her"]]},
+  {"speaker":"I","english":"My hand stopped in midair.","parts":[["我的手","wǒ de shǒu","my hand"],["停在半空。","tíng zài bànkōng","stopped in midair"]]},
+  {"speaker":"Lin","english":"Then I'll sit over there.","parts":[["那我","nà wǒ","in that case, I'll"],["去那边坐。","qù nàbiān zuò","go sit over there"]]},
+  {"speaker":"Lin","english":"When is she coming?","parts":[["她什么时候","tā shénme shíhou","when is she"],["来？","lái","coming?"]]},
+  {"speaker":"Mei","english":"Wait. Where are you going?","parts":[["等一下，","děng yíxià","wait a second"],["你去哪？","nǐ qù nǎ","where are you going?"]]},
+  {"speaker":"Mei","english":"She's already here.","parts":[["她已经","tā yǐjīng","she has already"],["到了。","dào le","arrived"]]},
+  {"speaker":"Lin","english":"Who? How come I can't see her?","parts":[["谁啊？","shéi a","who?"],["我怎么","wǒ zěnme","how come I"],["没看见？","méi kànjiàn","didn't see her?"]]},
+  {"speaker":"Mei","english":"You! Yesterday you said reading by yourself was no fun.","parts":[["是你啊。","shì nǐ a","it's you"],["你昨天说，","nǐ zuótiān shuō","yesterday you said"],["一个人看书没意思。","yí ge rén kàn shū méi yìsi","reading alone is no fun"]]},
+  {"speaker":"I","english":"She picked up the book. So the book had been saving the seat for me.","parts":[["她把书拿了起来。","tā bǎ shū ná le qǐlai","she picked up the book"],["原来，那本书","yuánlái, nà běn shū","it turned out that book"],["是替我占座的。","shì tì wǒ zhànzuò de","was keeping the seat for me"]]},
+  {"speaker":"Lin","english":"What about the book? Does it want a seat too?","parts":[["那书呢？","nà shū ne","what about the book?"],["它也要坐吗？","tā yě yào zuò ma","does it want to sit too?"]]},
+  {"speaker":"Mei","english":"It's been sitting longer than you have today. Let it stand for a bit!","parts":[["它今天","tā jīntiān","today it has"],["坐得比你久。","zuò de bǐ nǐ jiǔ","sat longer than you"],["让它站一会儿吧！","ràng tā zhàn yíhuìr ba","let it stand for a bit!"]]},
+  {"speaker":"I","english":"I sat down. She opened the book and we read together.","parts":[["我坐下来。","wǒ zuò xiàlai","I sat down"],["她把书打开，","tā bǎ shū dǎkāi","she opened the book"],["我们一起看。","wǒmen yìqǐ kàn","we read together"]]}
+]
