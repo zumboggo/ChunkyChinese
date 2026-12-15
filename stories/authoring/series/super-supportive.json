@@ -5,9 +5,9 @@
     "epub": "~/Documents/Books/Super Supportive -- Sleyca -- 2025 -- 6a716b2fe62a46534769300b0edee01b -- Anna’s Archive.epub",
     "sha256": "846e32b5e0a0df9e8a162feec7a46af456089b1fc7a399baeff0b3d10d24fb63",
     "chapter": "OEBPS/Text/0009_NINE_Gorgon.xhtml",
-    "nextStart": "“I trust you,” Alden said.",
-    "nextEndBefore": "“So, what do we do now?”",
-    "continuationNote": "Explicit permission, blood already placed in salsa, Gorgon drinks with no spectacle, and Alden asks about taste; stop before next plans."
+    "nextStart": "“So, what do we do now?”",
+    "nextEndBefore": "“Seventy percent.”",
+    "continuationNote": "Continue with rest, class and the later conversation about his hopes. Stop at the door before Gorgon revises his estimate."
   },
   "completed": [
     {
@@ -129,9 +129,13 @@
     {
       "episode": "supportive-30-v1",
       "end": "Gorgon says he has not tasted Alden’s blood. He warns Alden does not understand the offer, denies they can properly be friends, but says he is fond of him and wishes him well. He warns of side effects he cannot classify. Alden privately recognizes that the gaze erased his former doubt; he feels Gorgon is fundamentally benevolent. Stop before explicit renewed permission or any drinking."
+    },
+    {
+      "episode": "supportive-31-v1",
+      "end": "Alden explicitly permits Gorgon to have his blood. Gorgon explains there were already a few drops in the salsa before he dressed the hand. Their second meeting of eyes has no new effect. Gorgon opens the jar and takes a sip. Nothing visible happens. Alden abandons a serious question, asks about taste and keeps waiting until he finally comes back to himself. No next steps discussed."
     }
   ],
-  "assetsFrom": "stories/animated/supportive-30.json",
+  "assetsFrom": "stories/animated/supportive-31.json",
   "vocabularySupplement": "stories/authoring/moonlight-familiar-words.json",
   "coverage": {
     "min": 95,
@@ -146,17 +150,17 @@
     "openingArt": "Each opening depicts an episode-specific event, location, action and composition. Preserve approved character identity while experimenting with a distinct art medium each episode. Identity references must not cause repeated scenery."
   },
   "continuity": [
-    "Hannah remains missing, not confirmed dead.",
-    "Gorgon’s food restrictions remain unresolved. No proposed food test has been carried out.",
-    "Alden has no confirmed selection or powers; the effect of his wordchain is uncertain."
+    "Hannah is missing. Her death remains unconfirmed.",
+    "Alden has explicitly given permission. Gorgon drank salsa containing a few drops of his blood; no visible effect followed.",
+    "The right-hand wound is bandaged. Alden has not learned what the offering means. No selection or power has been confirmed."
   ],
   "castRecipes": "stories/characters/super-supportive/cast-11.json",
-  "castBundle": "public/stories/animated/cast/supportive-13.json",
+  "castBundle": "public/stories/animated/cast/supportive-31.json",
   "pendingPublication": [],
   "localContinuation": {
-    "note": "Published through supportive-30-v1",
-    "nextStart": "“I trust you,” Alden said.",
-    "nextEndBefore": "“So, what do we do now?”",
-    "assetsFrom": "stories/animated/supportive-30.json"
+    "note": "Published through supportive-31-v1",
+    "nextStart": "“So, what do we do now?”",
+    "nextEndBefore": "“Seventy percent.”",
+    "assetsFrom": "stories/animated/supportive-31.json"
   }
 }
