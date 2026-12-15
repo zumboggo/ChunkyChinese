@@ -13,6 +13,7 @@ camera medium Lin over 0.55
 react Lin shrug
 # acting Lin nervous-smile subtle
 I: 我的手停在半空。
+camera two Lin Mei over 0.45
 choice response
 option leave "那我去那边坐。" -> leave
 option ask "她什么时候来？" -> ask
@@ -27,7 +28,7 @@ goto truth
 label truth
 Lin: 谁啊？我怎么没看见？
 label reveal
-camera medium Lin over 0.5
+camera listener Lin over 0.5
 # acting Lin sudden-realization
 # acting Mei deadpan subtle
 Mei: 是你啊。你昨天说，一个人看书没意思。

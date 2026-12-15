@@ -4,6 +4,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {compileStory} from '../src/game/animation/shared/engine/story-engine.js';
+import {episodeRoutes} from './lib/episode-plan.mjs';
 import {addEpisodeAudio} from './lib/episode-audio.mjs';
 import {validateChinese} from '../src/game/animation/package.ts';
 
@@ -31,8 +32,9 @@ if(c.errors.length||!c.story)throw Error(JSON.stringify(c.errors));
 const texts=new Set(c.story.nodes.flatMap(n=>n.type==='say'?[n.text]:n.type==='choice'?n.options.map(o=>o.text):[]));
 if(texts.size!==Object.keys(lines).length||[...texts].some(t=>!lines[t]))throw Error('Review an exact annotation for each spoken line and choice.');
 if(Object.values(lines).some(l=>l.interlinear.length>3))throw Error('Split longer lines across authored pages and supply exact page recordings.');
+const routes=episodeRoutes(pack);
 const audio=addEpisodeAudio(pack,{cache:cache&&resolve(cache),voices:settings.voices});
 const result=validateChinese(pack);
 if(result.errors.length)throw Error(JSON.stringify(result.errors));
 writeFileSync(output,JSON.stringify(pack)+'\n');
-console.log(pack.title,texts.size+' unique Mandarin entries, '+audio.generated+' new / '+audio.reused+' cached, '+Buffer.byteLength(JSON.stringify(pack))+' bytes');
+console.log(pack.title,routes.length+' checked routes, '+texts.size+' unique Mandarin entries, '+audio.generated+' new / '+audio.reused+' cached, '+Buffer.byteLength(JSON.stringify(pack))+' bytes');
