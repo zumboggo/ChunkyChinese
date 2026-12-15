@@ -5,9 +5,9 @@
     "epub": "~/Documents/Books/Super Supportive -- Sleyca -- 2025 -- 6a716b2fe62a46534769300b0edee01b -- Anna’s Archive.epub",
     "sha256": "846e32b5e0a0df9e8a162feec7a46af456089b1fc7a399baeff0b3d10d24fb63",
     "chapter": "OEBPS/Text/0009_NINE_Gorgon.xhtml",
-    "nextStart": "“So, what do we do now?”",
-    "nextEndBefore": "“Seventy percent.”",
-    "continuationNote": "Continue with rest, class and the later conversation about his hopes. Stop at the door before Gorgon revises his estimate."
+    "nextStart": "“Seventy percent.”",
+    "nextEndBefore": "@chapter-end",
+    "continuationNote": "The next installment begins with the interrupted statement. Read to the end of Chapter 9."
   },
   "completed": [
     {
@@ -133,9 +133,13 @@
     {
       "episode": "supportive-31-v1",
       "end": "Alden explicitly permits Gorgon to have his blood. Gorgon explains there were already a few drops in the salsa before he dressed the hand. Their second meeting of eyes has no new effect. Gorgon opens the jar and takes a sip. Nothing visible happens. Alden abandons a serious question, asks about taste and keeps waiting until he finally comes back to himself. No next steps discussed."
+    },
+    {
+      "episode": "supportive-32-v1",
+      "end": "Gorgon sends Alden to sleep and return for class, then invites him back to discuss his hopes. They joke about slumber parties and eye-rolling. Victor is back in his carrier. The empty tuna can is in the bin. Alden is holding the door handle when Gorgon begins to speak. His statement has not been heard."
     }
   ],
-  "assetsFrom": "stories/animated/supportive-31.json",
+  "assetsFrom": "stories/animated/supportive-32.json",
   "vocabularySupplement": "stories/authoring/moonlight-familiar-words.json",
   "coverage": {
     "min": 95,
@@ -150,17 +154,17 @@
     "openingArt": "Each opening depicts an episode-specific event, location, action and composition. Preserve approved character identity while experimenting with a distinct art medium each episode. Identity references must not cause repeated scenery."
   },
   "continuity": [
-    "Hannah is missing. Her death remains unconfirmed.",
-    "Alden has explicitly given permission. Gorgon drank salsa containing a few drops of his blood; no visible effect followed.",
-    "The right-hand wound is bandaged. Alden has not learned what the offering means. No selection or power has been confirmed."
+    "Hannah is missing; her fate remains unconfirmed.",
+    "Alden’s anatomical right hand remains taped. Victor is in his carrier.",
+    "Gorgon remains restrained; the open salsa jar and separate lid are at his desk. No revised estimate or new powers revealed."
   ],
   "castRecipes": "stories/characters/super-supportive/cast-11.json",
-  "castBundle": "public/stories/animated/cast/supportive-31.json",
+  "castBundle": "public/stories/animated/cast/supportive-32.json",
   "pendingPublication": [],
   "localContinuation": {
-    "note": "Published through supportive-31-v1",
-    "nextStart": "“So, what do we do now?”",
-    "nextEndBefore": "“Seventy percent.”",
-    "assetsFrom": "stories/animated/supportive-31.json"
+    "note": "Published through supportive-32-v1",
+    "nextStart": "“Seventy percent.”",
+    "nextEndBefore": "@chapter-end",
+    "assetsFrom": "stories/animated/supportive-32.json"
   }
 }
