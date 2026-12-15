@@ -28,9 +28,12 @@ test('Chinese custom views, casts, directions, props and phone framing',async({p
 })
 test('interruptions, pause, hidden tab, reduced motion and restored comparison settings',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await open(page);const scope=page.locator('.chinese-angles'),arm=scope.locator('[data-actor="Hyun"] [data-arm="right"]').last()
- await scope.getByLabel('Performance',{exact:true}).selectOption('insist');await page.waitForTimeout(250)
+ const startingArm=await arm.innerHTML()
+ await scope.getByLabel('Performance',{exact:true}).selectOption('insist')
+ await expect.poll(()=>arm.innerHTML(),{timeout:4000}).not.toBe(startingArm)
  await scope.getByRole('button',{name:'Pause motion',exact:true}).click();const before=await arm.innerHTML();await page.waitForTimeout(350);expect(await arm.innerHTML()).toBe(before)
- await scope.getByRole('button',{name:'Resume motion',exact:true}).click();await page.waitForTimeout(200);expect(await arm.innerHTML()).not.toBe(before)
+ await scope.getByRole('button',{name:'Resume motion',exact:true}).click()
+ await expect.poll(()=>arm.innerHTML(),{timeout:4000}).not.toBe(before)
  await scope.getByLabel('Performance',{exact:true}).selectOption('reassure');
  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))});await page.waitForTimeout(80);const hidden=await arm.innerHTML();await page.waitForTimeout(300);expect(await arm.innerHTML()).toBe(hidden)
  await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:false});document.dispatchEvent(new Event('visibilitychange'))})
