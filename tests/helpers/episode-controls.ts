@@ -25,14 +25,14 @@ export async function reviewEpisodeLine(page:Page,text:string,screenshot:string)
  // Autoplay may begin after the line appears; settle it before starting review.
  await expect(async()=>{
   if(await pause.isVisible()){await pause.focus();await pause.press('Enter')}
-  await expect(page.getByRole('button',{name:/^Play (?:passage )?audio$/})).toBeVisible({timeout:1000})
+  await expect(page.getByRole('button',{name:/^Play (?:(?:slide|passage) )?audio$/})).toBeVisible({timeout:1000})
  }).toPass({timeout:10000})
  // Autoplay is scheduled on the next frame. If it starts between the Play
  // lookup and activation, that activation pauses it; request playback again
  // and still require an observed playing state before capturing the review.
  await expect(async()=>{
   if(await pause.isVisible())return
-  const play=page.getByRole('button',{name:/^Play (?:passage )?audio$/})
+  const play=page.getByRole('button',{name:/^Play (?:(?:slide|passage) )?audio$/})
   await play.focus();await play.press('Enter')
   await expect(pause).toBeVisible({timeout:1500})
  }).toPass({timeout:10000,intervals:[200,500]})

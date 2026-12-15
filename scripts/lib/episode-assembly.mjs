@@ -14,6 +14,24 @@ export function loadAssets(plan){
  if(!plan.authoring)return assets
  const author=read(plan.authoring)
  if(author.castRecipes)for(const recipe of read(author.castRecipes))assets.characters[recipe.id]=createCharacter(recipe)
+ // Preserve the approved portrait when an existing character gains a newer rig.
+ for(const [id,direction] of Object.entries(author.rigs??{})){
+  const actor=assets.characters[id]
+  if(!actor)throw Error('Unknown cast member: '+id)
+  const descriptor=direction.file?read(direction.file):undefined
+  if(descriptor&&(!descriptor.rig||descriptor.id!==id))throw Error('Rig descriptor does not match '+id)
+  actor.rig={...actor.rig,...descriptor?.rig,...direction.parameters}
+  if(descriptor?.provenance)actor.provenance=descriptor.provenance
+ }
+ for(const [id,setId] of Object.entries(author.stageSets??{})){
+  if(!/^[a-z0-9-]+$/.test(setId))throw Error('Invalid registered stage set: '+setId)
+  const bg=read(resolve('public/stories/animated/sets',setId,'set.json'))
+  for(const image of [bg,...(bg.stage?.layers??[])]){
+   if(!/^stories\/animated\/sets\/[\w/-]+\.webp$/.test(image.src))throw Error('Unregistered stage image for '+setId)
+   image.src='data:image/webp;base64,'+readFileSync(resolve('public',image.src)).toString('base64')
+  }
+  assets.backgrounds[id]=bg
+ }
  for(const [id,bg] of Object.entries(author.backgrounds??{})){
   const extension=extname(bg.file).toLowerCase(),mime={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp'}[extension]
   if(!mime)throw Error('Backgrounds must be PNG, JPEG or WebP; use game:background for authored SVG scenes.')
@@ -69,12 +87,12 @@ export function stageMedia(plan){
 export function stageCast(plan,assets){
  if(!plan.authoring)return
  const author=read(plan.authoring)
- if(!author.castRecipes)return
+ if(!author.castRecipes&&!Object.keys(author.rigs??{}).length)return
  const path=`public/stories/animated/cast/${plan.id}.json`,data=JSON.stringify(assets.characters,null,2)+'\n'
  if(existsSync(path)&&readFileSync(path,'utf8')!==data)throw Error('Refusing to replace cast bundle: '+path)
  if(!existsSync(path)){mkdirSync(dirname(path),{recursive:true});writeFileSync(path,data,{flag:'wx'})}
  plan.castFrom=path
- plan.continuation.castRecipes=author.castRecipes
+ if(author.castRecipes)plan.continuation.castRecipes=author.castRecipes
  plan.continuation.castBundle=path
 }
 export function saveAuthoringRecord(plan,report,vocabulary){

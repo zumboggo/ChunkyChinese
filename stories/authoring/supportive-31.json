@@ -1,0 +1,174 @@
+{
+  "id": "supportive-31",
+  "series": "super-supportive",
+  "title": "Super Supportive · Episode 31 · 就那么几滴",
+  "description": "Alden offers Gorgon something he cannot take back. At a quiet desk before dawn, a jar of salsa becomes very hard to look away from.",
+  "presentation": {
+    "mode": "reading",
+    "layout": "intertitles",
+    "animationLabels": [
+      "opening",
+      "trust_hand",
+      "jar_indication",
+      "blood_soup",
+      "eye_meet",
+      "reflection",
+      "dear",
+      "lid_open",
+      "sip",
+      "held_breath",
+      "nothing",
+      "almost_ask",
+      "taste",
+      "deadpan",
+      "still_waiting",
+      "back_to_room"
+    ]
+  },
+  "audioLanguage": "mandarin-only",
+  "sources": [
+    {
+      "title": "Super Supportive — Sleyca, Chapter 9",
+      "url": "https://www.royalroad.com/fiction/63759/super-supportive",
+      "note": "Adapted from the registered reader-provided EPUB, from renewed permission through the unspoken question after the taste of salsa."
+    }
+  ],
+  "planning": {
+    "sourceBoundary": "Verified Chapter 9. Begin with renewed permission; stop as Alden comes back to himself, before he asks what to do next.",
+    "dramaticChange": "Alden means his declaration of trust, yet his hand, involuntary step and held breath betray his fear. The ordinary taste leaves him still hoping for an explanation.",
+    "essentialNewWords": [
+      "绷带",
+      "辣酱",
+      "拳头"
+    ],
+    "englishNarrationPurpose": "",
+    "choicesAndCallbacks": [
+      "After identifying the salsa, inspect either the jar or the freshly dressed hand.",
+      "Inside his half-question, attend to what he wants to know or what Gorgon can tell him."
+    ],
+    "sceneActivities": [
+      "Taped anatomical right hand on the desk. Gorgon indicates the closed jar.",
+      "Gorgon looks up, Alden recoils; his reflection narrows into focus once he holds still.",
+      "Open lid, lift jar, drink, lower, release. Both stay still through the anticlimax."
+    ]
+  },
+  "continuation": {
+    "end": "Alden explicitly permits Gorgon to have his blood. Gorgon explains there were already a few drops in the salsa before he dressed the hand. Their second meeting of eyes has no new effect. Gorgon opens the jar and takes a sip. Nothing visible happens. Alden abandons a serious question, asks about taste and keeps waiting until he finally comes back to himself. No next steps discussed.",
+    "nextStart": "“So, what do we do now?”",
+    "nextEndBefore": "“Seventy percent.”",
+    "note": "Continue with rest, class and the later conversation about his hopes. Stop at the door before Gorgon revises his estimate.",
+    "castBundle": "public/stories/animated/cast/supportive-31.json",
+    "continuity": [
+      "Hannah is missing. Her death remains unconfirmed.",
+      "Alden has explicitly given permission. Gorgon drank salsa containing a few drops of his blood; no visible effect followed.",
+      "The right-hand wound is bandaged. Alden has not learned what the offering means. No selection or power has been confirmed."
+    ]
+  },
+  "routes": [
+    {
+      "choices": [
+        "jar",
+        "wonder"
+      ],
+      "contains": [
+        "我相信你。",
+        "原来，血已经在辣酱里了。",
+        "我想知道，这到底是怎么回事。",
+        "就是辣酱的味道。"
+      ],
+      "endsWith": "过了好一会儿，我才回过神来。"
+    },
+    {
+      "choices": [
+        "jar",
+        "answer"
+      ],
+      "contains": [
+        "我相信你。",
+        "原来，血已经在辣酱里了。",
+        "我想听他自己怎么说。",
+        "就是辣酱的味道。"
+      ],
+      "endsWith": "过了好一会儿，我才回过神来。"
+    },
+    {
+      "choices": [
+        "hand",
+        "wonder"
+      ],
+      "contains": [
+        "我相信你。",
+        "我看看自己的右手。他包得好好的。",
+        "我想知道，这到底是怎么回事。",
+        "就是辣酱的味道。"
+      ],
+      "endsWith": "过了好一会儿，我才回过神来。"
+    },
+    {
+      "choices": [
+        "hand",
+        "answer"
+      ],
+      "contains": [
+        "我相信你。",
+        "我看看自己的右手。他包得好好的。",
+        "我想听他自己怎么说。",
+        "就是辣酱的味道。"
+      ],
+      "endsWith": "过了好一会儿，我才回过神来。"
+    }
+  ],
+  "catalog": {
+    "id": "supportive-31-v1",
+    "category": "super-supportive",
+    "episode": 31,
+    "pebble": false,
+    "cinematic": {
+      "baseline": "stories/animated/rehearsals/supportive-31-baseline.json"
+    },
+    "intro": {
+      "src": "stories/animated/cutscenes/supportive-31.mp4",
+      "poster": "stories/animated/cutscenes/supportive-31.poster.jpg",
+      "title": "I trust him. Now I just have to stand still.",
+      "durationSeconds": 6
+    }
+  },
+  "teaser": {
+    "scene": "Alden approaches the counter in the predawn consulate. His taped right hand comes to rest.",
+    "style": "Native animated SVG two-shot and desk insert over a painted room.",
+    "identityReference": "Existing Super Supportive cast, seated Gorgon illustration and Alden’s taped anatomical right hand.",
+    "model": "Native Story 2 with local Daniel speech",
+    "paidAttempts": 0,
+    "verifiedMaximumUsd": 0,
+    "image": "stories/characters/super-supportive/supportive-31-opening.jpg",
+    "checks": {
+      "sha256": "98784511967206a7629c1216b6f82e3585dece34083bd9235195cbf1c929c03d",
+      "dimensions": [
+        854,
+        480
+      ],
+      "total_seconds": 6,
+      "hold_seconds": 0,
+      "motion_seconds": 5.958333333333333,
+      "audio_non_silent": true,
+      "speech_check": "pass",
+      "transcription": "I trust him, now I just have to stand still."
+    }
+  },
+  "verification": {
+    "packageBytes": 2884762,
+    "reachableRoutes": 4,
+    "browserRoutes": 4,
+    "familiarityPercent": {
+      "min": 95.23809523809524,
+      "max": 95.29780564263324
+    },
+    "pinyinReviewed": true,
+    "browser": "Full selected route suite on phone and desktop; exhaustive engine/replay checks.",
+    "reviewTargets": [
+      "他的眼睛像黑色的水，我在里面看见了自己。",
+      "就是辣酱的味道。",
+      "过了好一会儿，我才回过神来。"
+    ]
+  }
+}

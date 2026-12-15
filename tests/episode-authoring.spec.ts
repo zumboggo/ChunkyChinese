@@ -15,7 +15,8 @@ for(const [index,route] of fixture.routes.entries())test(`authoring route ${inde
  const retryTargets=JSON.parse(process.env.EPISODE_RETRY_TARGETS??'[]') as {title:string;project:string}[]
  test.skip(retryTargets.length>0&&!retryTargets.some(t=>t.title===info.title&&t.project===info.project.name),'Outside diagnostic retry')
  const pack=JSON.parse(readFileSync(fixture.packagePath,'utf8')) as ChinesePackage
- const directedShots=pixelShots(pack.script,compileStory(pack.script,pack.assets).story)
+ const compiled=compileStory(pack.script,pack.assets).story
+ const directedShots=pixelShots(pack.script,compiled)
  const intertitles=usesIntertitles(pack.script,pack.presentation)
  const pixelPilot=!!directedShots
  const comicPilot=!!directedShots&&[...directedShots.values()].every(s=>s.comic)
@@ -58,10 +59,10 @@ for(const [index,route] of fixture.routes.entries())test(`authoring route ${inde
    const pages=intertitlePages(pack.chinese?.lines[beat.text])
    const firstText=intertitles?pages[0].interlinear?.map(c=>c.chinese).join('')??beat.text:beat.text
    await expect.poll(currentText).toBe(firstText)
+   const cursor=replayStory(compiled,route.beats.slice(0,i).map(b=>b.type==='choice'?b.option!:null),1).cursor
+   const nativeReveal=!pixelPilot&&!!pack.presentation&&(!pack.presentation.animationLabels.length||animationCursors(compiled,pack.presentation.animationLabels).has(cursor))
    if(pack.presentation?.mode==='reading'){
-    const compiled=compileStory(pack.script,pack.assets).story
-    const cursor=replayStory(compiled,route.beats.slice(0,i).map(b=>b.type==='choice'?b.option!:null),1).cursor
-    const animated=!pixelPilot&&animationCursors(compiled,pack.presentation.animationLabels).has(cursor)
+    const animated=!intertitles&&!pixelPilot&&animationCursors(compiled,pack.presentation.animationLabels).has(cursor)
     await expect(page.locator('.animated-story')).toHaveAttribute('data-reading-screen',animated?'animation':'text')
     await expect(page.locator('.story-stage')).toHaveCount(animated?1:0)
     expect(await page.locator('.story-dialogue').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBe(true)
@@ -95,14 +96,17 @@ for(const [index,route] of fixture.routes.entries())test(`authoring route ${inde
      await expect(page.locator('.comic-panel,.pixel-scene')).toHaveCount(0)
      await continueEpisode(page)
     }
-    await expect(page.locator('.animated-story')).toHaveAttribute('data-reading-screen',comicPilot?'image':'pixel')
-    await expect(page.locator(comicPilot?'.comic-panel':'.pixel-scene')).toBeVisible()
+    const shot=directedShots?.get(cursor)
+    if(!nativeReveal&&!shot)continue
+    const reveal=shot&&!shot.comic?'pixel':'image'
+    await expect(page.locator('.animated-story')).toHaveAttribute('data-reading-screen',reveal)
+    await expect(page.locator(nativeReveal?'.story-stage':shot?.comic?'.comic-panel':'.pixel-scene')).toBeVisible()
     await expect(page.locator('.episode-line')).not.toBeVisible()
     if(fixture.review?.lines.includes(beat.text))await page.screenshot({path:info.outputPath(`reveal-${i}.png`),fullPage:true})
     await page.keyboard.press('ArrowLeft')
     await expect.poll(currentText).toBe(pages.at(-1)?.interlinear?.map(c=>c.chinese).join('')??beat.text)
     await continueEpisode(page)
-    await expect(page.locator('.animated-story')).toHaveAttribute('data-reading-screen',comicPilot?'image':'pixel')
+    await expect(page.locator('.animated-story')).toHaveAttribute('data-reading-screen',reveal)
     await continueEpisode(page)
     continue
    }

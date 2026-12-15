@@ -46,6 +46,8 @@ export async function downloadEpisodes(onProgress:(p:DownloadProgress)=>void,sig
   try{
    const release=await loadBundledEntry(entry,{requireStorage:true,signal})
    for(const url of episodeMedia([entry,release.pack,intertitleAudioMedia(release.pack)]))await media(url)
+   const baseline=entry.cinematic?.baseline
+   if(baseline&&/^stories\/animated\/rehearsals\/[a-z0-9-]+\.json$/.test(baseline))await media(import.meta.env.BASE_URL+baseline)
    done++
   }catch(error){if(signal.aborted)throw error;failed.push(entry.summary?.title??entry.id)}
  }

@@ -1523,5 +1523,25 @@
       "title": "Is this seat taken?",
       "durationSeconds": 6
     }
+  },
+  {
+    "id": "supportive-31-v1",
+    "category": "super-supportive",
+    "episode": 31,
+    "pebble": false,
+    "cinematic": {
+      "baseline": "stories/animated/rehearsals/supportive-31-baseline.json"
+    },
+    "intro": {
+      "src": "stories/animated/cutscenes/supportive-31.mp4",
+      "poster": "stories/animated/cutscenes/supportive-31.poster.jpg",
+      "title": "I trust him. Now I just have to stand still.",
+      "durationSeconds": 6
+    },
+    "path": "supportive-31.json",
+    "summary": {
+      "title": "Super Supportive · Episode 31 · 就那么几滴",
+      "description": "Alden offers Gorgon something he cannot take back. At a quiet desk before dawn, a jar of salsa becomes very hard to look away from."
+    }
   }
 ]
