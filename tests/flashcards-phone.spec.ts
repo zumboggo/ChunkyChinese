@@ -176,3 +176,28 @@ test('a repeated learning card resets its dismiss animation', async ({ page }) =
   await expect(repeatedCard).toBeVisible()
   await expect(repeatedCard).not.toHaveClass(/card-dismiss-/)
 })
+
+test('weekly review days persist when the learner reopens settings', async ({page}) => {
+  await page.goto('/')
+  await page.getByRole('button',{name:'Settings',exact:true}).first().click()
+  await selectSettings(page,'Flashcards')
+  const schedule = page.getByRole('combobox',{name:'Review days per week'})
+  await expect(schedule).toHaveValue('127')
+  await schedule.selectOption('18')
+  await expect.poll(() => page.evaluate(async () => {
+    const db=await new Promise<IDBDatabase>(resolve=>{
+      const req=indexedDB.open('chunky-chinese-vocab')
+      req.onsuccess=()=>resolve(req.result)
+    })
+    try {
+      return await new Promise<number>(resolve=>{
+        const req=db.transaction('settings').objectStore('settings').get('userSettings')
+        req.onsuccess=()=>resolve(req.result?.flashcardReviewDays)
+      })
+    } finally {db.close()}
+  })).toBe(18)
+  await page.reload()
+  await page.getByRole('button',{name:'Settings',exact:true}).first().click()
+  await selectSettings(page,'Flashcards')
+  await expect(schedule).toHaveValue('18')
+})

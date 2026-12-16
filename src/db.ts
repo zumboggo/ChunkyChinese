@@ -1,3 +1,4 @@
+import {validReviewDays} from './scheduler'
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import JSZip from 'jszip'
 import {
@@ -457,6 +458,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   flashcardsPerDay: 50,
   listeningRepsGoal: 75,
   flashcardQueueMode: 'mixed',
+  flashcardReviewDays: 127,
   selectedFlashcardDeckIds: ['all'],
   flashcardAudioFrontPercent: 40,
   darkMode: false,
@@ -538,6 +540,7 @@ export function sanitizeUserSettings(saved?: Partial<UserSettings> & { coins?: n
   const merged = { ...DEFAULT_USER_SETTINGS, ...rest }
   const settings: UserSettings = {
     ...merged,
+    flashcardReviewDays: validReviewDays(merged.flashcardReviewDays),
     readerPinyinMode: migrateReaderPlaylistDefaults ? 'adaptive' : merged.readerPinyinMode,
     selectedFlashcardDeckIds: sanitizeSelectedFlashcardDeckIds(merged.selectedFlashcardDeckIds),
     readerListeningRate: clampReaderListeningRate(merged.readerListeningRate),
@@ -2031,7 +2034,8 @@ export async function getDashboardStats(): Promise<DashboardStats> {
   const todayEvents = events.filter((event) => new Date(event.timestamp) >= start)
   const now = Date.now()
   const soon = now + 24 * 60 * 60 * 1000
-  const dueWords = scopedWords.filter((word) => isWordDueForReview(word, now))
+  const {flashcardReviewDays} = await getUserSettings()
+  const dueWords = scopedWords.filter(word => isFsrsCardDue(word,now,flashcardReviewDays))
   const todayRatings = todayEvents.filter((event) => event.type === 'fsrs_rating' && scopedWordIds.has(event.itemId))
   const successfulRatingsToday = todayRatings.filter(
     (event) => event.rating === 'good' || event.rating === 'easy',
@@ -2063,7 +2067,7 @@ export async function getDashboardStats(): Promise<DashboardStats> {
       scheduled: scopedWords.filter((word) => Boolean(word.fsrsDueAt)).length,
     },
     dueNow: dueWords.length,
-    dueSoon: scopedWords.filter((word) => isWordDueSoon(word, now, soon)).length,
+    dueSoon: scopedWords.filter((word) => isFsrsCardDueSoon(word,now,soon,flashcardReviewDays)).length,
     scheduled: scopedWords.filter((word) => Boolean(word.fsrsDueAt)).length,
     minutesToday: (todayHeatmap?.studySeconds ?? 0) / 60,
     clipsCompletedToday: todayEvents.filter((event) => event.type === 'complete').length,
@@ -2741,14 +2745,6 @@ function detectProgressImportFields(rows: Record<string, string>[]): ProgressImp
 
 function normalizeProgressHeader(value: string): string {
   return value.trim().toLocaleLowerCase().replace(/[^a-z0-9]/g, '')
-}
-
-function isWordDueForReview(word: VocabWord, now: number): boolean {
-  return isFsrsCardDue(word, now)
-}
-
-function isWordDueSoon(word: VocabWord, now: number, soon: number): boolean {
-  return isFsrsCardDueSoon(word, now, soon)
 }
 
 function startOfToday(): Date {

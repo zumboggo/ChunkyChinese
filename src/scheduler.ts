@@ -84,13 +84,25 @@ export function fsrsDueTime(word: VocabWord): number {
   return Number.isFinite(due) ? due : 0
 }
 
-export function isFsrsCardDue(word: VocabWord, now = Date.now()): boolean {
-  if (!word.fsrsDueAt) return false
-  const time = fsrsDueTime(word)
-  if (word.fsrsState === 'Learning' || word.fsrsState === 'Relearning') return time <= now
-  const dueDay = new Date(time)
-  dueDay.setHours(0,0,0,0)
-  return dueDay.getTime() <= now
+export function validReviewDays(mask?: number): number {
+  return mask && Number.isInteger(mask) && mask > 0 && mask <= 127 ? mask : 127
+}
+
+export function plannedReviewTime(word: VocabWord, days=127): number {
+  const raw = fsrsDueTime(word)
+  if (!Number.isFinite(raw)) return raw
+  const date = new Date(raw)
+  const mask = validReviewDays(days)
+  if (word.fsrsState === 'Learning' || word.fsrsState === 'Relearning') {
+    if (mask & (1<<date.getDay()) || date.toDateString() === new Date(word.lastReviewedAt || '').toDateString()) return raw
+  }
+  date.setHours(0,0,0,0)
+  while (!(mask & (1<<date.getDay()))) date.setDate(date.getDate()+1)
+  return date.getTime()
+}
+
+export function isFsrsCardDue(word: VocabWord, now = Date.now(), days=127): boolean {
+  return Boolean(word.fsrsDueAt) && plannedReviewTime(word,days) <= now
 }
 
 // How many spaced reading encounters carry a word to "known" (Strong). The
@@ -149,21 +161,22 @@ export function isFsrsCardDueSoon(
   word: VocabWord,
   now = Date.now(),
   soon = now + 24 * 60 * 60 * 1000,
+  days=127,
 ): boolean {
   if (!word.fsrsDueAt) return false
-  const due = fsrsDueTime(word)
-  return !isFsrsCardDue(word,now) && due <= soon
+  const due = plannedReviewTime(word,days)
+  return due > now && due <= soon
 }
 
-export function fsrsQueueBucket(word: VocabWord, now = Date.now()): FsrsQueueBucket {
+export function fsrsQueueBucket(word: VocabWord, now = Date.now(), days=127): FsrsQueueBucket {
   if (isNewFsrsCard(word)) return 'new'
-  if (isFsrsCardDue(word, now)) return 'due'
+  if (isFsrsCardDue(word,now,days)) return 'due'
   if (word.fsrsState === 'Learning' || word.fsrsState === 'Relearning') return 'learning'
   return 'scheduled'
 }
 
-export function fsrsQueueLabel(word: VocabWord, now = Date.now()): string {
-  const bucket = fsrsQueueBucket(word, now)
+export function fsrsQueueLabel(word: VocabWord, now = Date.now(), days=127): string {
+  const bucket = fsrsQueueBucket(word,now,days)
   if (bucket === 'new') return 'New'
   if (bucket === 'due') return 'Due'
   if (bucket === 'learning') return word.fsrsState === 'Relearning' ? 'Relearning' : 'Learning'

@@ -1,4 +1,4 @@
-import {reviewBacklog, scheduledFlashcards} from './scheduledFlashcards'
+import {reviewBacklog, reviewSchedules, scheduledFlashcards} from './scheduledFlashcards'
 import GardenConnection from './GardenConnection'
 import SettingsWorkspace from './SettingsWorkspace'
 import {getAllListeningEvents} from './db'
@@ -1133,7 +1133,7 @@ function App() {
     () => activeWords.filter((word) => masteryForWord(word).level >= 3).length,
     [activeWords],
   )
-  const backlog = useMemo(() => reviewBacklog(selectedFlashcardWords,flashcardClock), [selectedFlashcardWords,flashcardClock])
+  const backlog = useMemo(() => reviewBacklog(selectedFlashcardWords,flashcardClock,userSettings.flashcardReviewDays), [selectedFlashcardWords,flashcardClock,userSettings.flashcardReviewDays])
   // Words closest to Known that an AI "finisher story" should weave in for
   // reading exposure (level 1-2, most reading progress first).
   const storyFocusCandidates = useMemo(
@@ -1302,8 +1302,8 @@ function App() {
   }, [stats, userSettings])
 
   const buildFlashcardQueue = useCallback((mode: FlashcardQueueMode = 'mixed') => {
-    return scheduledFlashcards(selectedFlashcardWords,mode,userSettings.flashcardsPerDay || 50,stats.ranges.today.cardsReviewed,Date.now())
-  }, [selectedFlashcardWords,userSettings.flashcardsPerDay,stats.ranges.today.cardsReviewed])
+    return scheduledFlashcards(selectedFlashcardWords,mode,userSettings.flashcardsPerDay || 50,stats.ranges.today.cardsReviewed,Date.now(),userSettings.flashcardReviewDays)
+  }, [selectedFlashcardWords,userSettings.flashcardsPerDay,stats.ranges.today.cardsReviewed,userSettings.flashcardReviewDays])
 
   const startFlashcards = useCallback((mode: FlashcardQueueMode = 'mixed', overrideWords?: VocabWord[]) => {
     const queue = overrideWords ?? buildFlashcardQueue(mode)
@@ -1351,8 +1351,8 @@ function App() {
   }, [initialDataReady, screen, startFlashcards, userSettings.flashcardQueueMode])
 
   const startQuickTenFlashcards = useCallback(() => {
-    startFlashcards('due',scheduledFlashcards(selectedFlashcardWords,'due',10,0,Date.now()))
-  }, [selectedFlashcardWords,startFlashcards])
+    startFlashcards('due',scheduledFlashcards(selectedFlashcardWords,'due',10,0,Date.now(),userSettings.flashcardReviewDays))
+  }, [selectedFlashcardWords,startFlashcards,userSettings.flashcardReviewDays])
 
   // Celebrate a daily goal ring closing, once per goal per session.
   // Goals already met when the app loads are treated as already celebrated.
@@ -3743,6 +3743,7 @@ function App() {
 
       {screen === 'words' && (
         <WordsManagerScreen
+          days={userSettings.flashcardReviewDays ?? 127}
           words={words}
           onBack={() => setScreen('settings')}
           onEdit={openCardEditor}
@@ -4316,6 +4317,16 @@ function App() {
                   />
                   <div className="hotkey-grid">
                     <label>
+                      <span>Review days per week</span>
+                      <select aria-label="Review days per week" value={userSettings.flashcardReviewDays ?? 127}
+                        onChange={event=>{
+                          const next={...userSettings,flashcardReviewDays:Number(event.target.value)}
+                          setUserSettings(next);void saveUserSettings(next).then(refresh)
+                        }}>
+                        {reviewSchedules.map(schedule=><option key={schedule.mask} value={schedule.mask}>{schedule.label}</option>)}
+                      </select>
+                    </label>
+                    <label>
                       <span>Flashcard queue</span>
                       <select
                         value={userSettings.flashcardQueueMode}
@@ -4641,13 +4652,14 @@ const WORDS_BUCKET_OPTIONS = [
 ] as const
 
 function WordsManagerScreen({
-  words,
+  days, words,
   onBack,
   onEdit,
   onArchive,
   onRestore,
   onDelete,
 }: {
+  days: number
   words: VocabWord[]
   onBack: () => void
   onEdit: (word: VocabWord) => void
@@ -4668,7 +4680,7 @@ function WordsManagerScreen({
     return words.filter((word) => {
       if (!showArchived && word.archivedAt) return false
       if (masteryFilter !== 'all' && masteryForWord(word).level !== Number(masteryFilter)) return false
-      if (bucketFilter !== 'all' && fsrsQueueBucket(word, now) !== bucketFilter) return false
+      if (bucketFilter !== 'all' && fsrsQueueBucket(word, now, days) !== bucketFilter) return false
       if (!query) return true
       return (
         word.word.includes(query) ||
@@ -4676,7 +4688,7 @@ function WordsManagerScreen({
         word.meaning.toLocaleLowerCase().includes(query)
       )
     })
-  }, [words, search, masteryFilter, bucketFilter, showArchived, now])
+  }, [words, search, masteryFilter, bucketFilter, showArchived, now, days])
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / WORDS_PAGE_SIZE))
   const clampedPage = Math.min(page, pageCount - 1)
@@ -4752,7 +4764,7 @@ function WordsManagerScreen({
               <span className="words-row-pinyin">{word.pinyin}</span>
               <span className="words-row-meaning">{word.meaning}</span>
               <MasteryMeter word={word} />
-              <span className="queue-pill">{word.archivedAt ? 'Archived' : fsrsQueueLabel(word, now)}</span>
+              <span className="queue-pill">{word.archivedAt ? 'Archived' : fsrsQueueLabel(word, now, days)}</span>
               <span className="words-row-actions">
                 <button type="button" className="ghost-answer" onClick={() => onEdit(word)}>
                   Edit

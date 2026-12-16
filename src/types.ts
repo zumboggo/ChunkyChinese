@@ -62,6 +62,7 @@ export interface UserSettings {
   listeningGoalHours: number
   lingqCreatedGoal: number
   lingqLearnedGoal: number
+  flashcardReviewDays?: number
   flashcardsPerDay: number
   listeningRepsGoal: number
   flashcardQueueMode: 'mixed' | 'due' | 'new'

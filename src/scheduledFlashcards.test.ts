@@ -13,6 +13,13 @@ describe('scheduled flashcards',()=>{
     expect(reviewBacklog(words,now)).toEqual({due:2,overdue:1})
     expect(reviewBacklog(words,at(20).getTime())).toEqual({due:3,overdue:3})
   })
+  it('defers off-day reviews until class day and retains missed class work',()=>{
+    const days=18 // Monday and Thursday
+    const tuesday=card('tuesday',15)
+    expect(scheduledFlashcards([newWord,tuesday],'mixed',10,0,at(16).getTime(),days)).toEqual([])
+    expect(reviewBacklog([tuesday],at(17,8).getTime(),days)).toEqual({due:1,overdue:0})
+    expect(reviewBacklog([tuesday],at(20,8).getTime(),days)).toEqual({due:1,overdue:1})
+  })
   it('limits new material across sets and keeps short learning steps on the clock',()=>{
     const now=at(16,8).getTime()
     const learning={...card('step',16),fsrsState:'Learning' as const}
