@@ -82,7 +82,7 @@ test('phone Flashcards removes Sentence Mode and keeps core front controls', asy
   await expect(page.locator('.flashcard-queue-counts')).toBeVisible()
   const bottomNav = page.getByRole('navigation', { name: 'Main navigation' })
   await expect(bottomNav.getByRole('button', { name: 'Flashcards' })).toHaveClass(/active/)
-  await expect(bottomNav.locator('button')).toHaveCount(5)
+  await expect(bottomNav.locator('button')).toHaveCount(6)
   for (const label of await bottomNav.locator('.nav-label').all()) {
     await expect(label).not.toBeVisible()
   }
@@ -131,6 +131,31 @@ test('Flashcards uses swipes and Choice A-D keys without rating buttons', async 
   }
 
   await page.screenshot({ path: testInfo.outputPath('flashcards-phone-answer.png'), fullPage: false })
+})
+
+test('cancelling keeps the revealed card and a short flick rates it', async ({page}) => {
+  await openFlashcards(page)
+  await page.keyboard.press('1')
+  const card = page.locator('.flashcard.answer-side')
+  await expect(card).toBeVisible()
+  const finger = (x: number) => ({identifier:7, clientX:x, clientY:350})
+  await card.dispatchEvent('touchstart', {touches:[finger(100)]})
+  await card.dispatchEvent('touchmove', {touches:[finger(180)]})
+  await card.dispatchEvent('touchcancel', {touches:[]})
+  await card.dispatchEvent('touchend', {touches:[]})
+  await expect(card).toBeVisible()
+  await expect(page.locator('.flashcard-undo-toast')).toHaveCount(0)
+  await card.evaluate(el => {
+    for (const [type, x] of [['touchstart',100],['touchmove',126],['touchend',126]] as const) {
+      const point = {identifier:1, clientX:x, clientY:350}
+      el.dispatchEvent(Object.assign(new Event(type,{bubbles:true,cancelable:true}), {
+        touches:type === 'touchend' ? [] : [point], changedTouches:[point],
+      }))
+    }
+  })
+  await expect(page.locator('.flashcard-undo-toast')).toContainText('Good')
+  await page.getByRole('button', {name:'Undo',exact:true}).click()
+  await expect(card).toBeVisible()
 })
 
 test('a repeated learning card resets its dismiss animation', async ({ page }) => {

@@ -6626,6 +6626,7 @@ function FlashcardReview({
 
   const swipe = useSwipeCard({
     enabled: answerShown && !selectedRating && !externalDismissDir,
+    shortFlicks: true,
     onSwipe: (dir) => {
       swipe.dismiss(dir)
       void onRate(FLASHCARD_SWIPE_RATING[dir])
