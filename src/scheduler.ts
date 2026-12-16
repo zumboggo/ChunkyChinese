@@ -86,7 +86,11 @@ export function fsrsDueTime(word: VocabWord): number {
 
 export function isFsrsCardDue(word: VocabWord, now = Date.now()): boolean {
   if (!word.fsrsDueAt) return false
-  return fsrsDueTime(word) <= now
+  const time = fsrsDueTime(word)
+  if (word.fsrsState === 'Learning' || word.fsrsState === 'Relearning') return time <= now
+  const dueDay = new Date(time)
+  dueDay.setHours(0,0,0,0)
+  return dueDay.getTime() <= now
 }
 
 // How many spaced reading encounters carry a word to "known" (Strong). The
@@ -148,7 +152,7 @@ export function isFsrsCardDueSoon(
 ): boolean {
   if (!word.fsrsDueAt) return false
   const due = fsrsDueTime(word)
-  return due > now && due <= soon
+  return !isFsrsCardDue(word,now) && due <= soon
 }
 
 export function fsrsQueueBucket(word: VocabWord, now = Date.now()): FsrsQueueBucket {

@@ -1,3 +1,4 @@
+import {reviewBacklog, scheduledFlashcards} from './scheduledFlashcards'
 import GardenConnection from './GardenConnection'
 import SettingsWorkspace from './SettingsWorkspace'
 import {getAllListeningEvents} from './db'
@@ -135,7 +136,6 @@ import {
   fsrsDueTime,
   isFsrsCardDue,
   isNewFsrsCard,
-  previewFsrsRatings,
   masteryForWord,
   fsrsQueueBucket,
   fsrsQueueLabel,
@@ -1133,14 +1133,7 @@ function App() {
     () => activeWords.filter((word) => masteryForWord(word).level >= 3).length,
     [activeWords],
   )
-  // Due words whose next 'good' rating crosses the 14-day Known threshold —
-  // the highest-value reviews for growing the words-known count.
-  const promotableDueWords = useMemo(() => {
-    const now = Date.now()
-    return activeWords.filter(
-      (word) => isFsrsCardDue(word, now) && canBecomeKnownWithGood(word, now),
-    )
-  }, [activeWords])
+  const backlog = useMemo(() => reviewBacklog(selectedFlashcardWords,flashcardClock), [selectedFlashcardWords,flashcardClock])
   // Words closest to Known that an AI "finisher story" should weave in for
   // reading exposure (level 1-2, most reading progress first).
   const storyFocusCandidates = useMemo(
@@ -1309,29 +1302,8 @@ function App() {
   }, [stats, userSettings])
 
   const buildFlashcardQueue = useCallback((mode: FlashcardQueueMode = 'mixed') => {
-    const source = selectedFlashcardWords
-    const limit = Math.max(1, userSettings.flashcardsPerDay || 50)
-    const now = Date.now()
-    // Promotable-first so words one good rating from Known survive the
-    // per-set limit slice below.
-    const due = sortPromotableFirst(
-      source.filter(
-        (word) =>
-          isFsrsCardDue(word, now) ||
-          (isFlashcardLearning(word) && fsrsDueTime(word) <= now + FLASHCARD_LEARN_AHEAD_MS),
-      ),
-      now,
-    )
-    const fresh = source
-      .filter(isNewFsrsCard)
-      .sort((a, b) => (a.lessonNumber ?? 9999) - (b.lessonNumber ?? 9999))
-    if (mode === 'due') return due.slice(0, limit)
-    if (mode === 'new') return fresh.slice(0, limit)
-    const mixed = [...due, ...fresh].filter(
-      (word, index, all) => all.findIndex((candidate) => candidate.id === word.id) === index,
-    )
-    return mixed.slice(0, limit)
-  }, [selectedFlashcardWords, userSettings.flashcardsPerDay])
+    return scheduledFlashcards(selectedFlashcardWords,mode,userSettings.flashcardsPerDay || 50,stats.ranges.today.cardsReviewed,Date.now())
+  }, [selectedFlashcardWords,userSettings.flashcardsPerDay,stats.ranges.today.cardsReviewed])
 
   const startFlashcards = useCallback((mode: FlashcardQueueMode = 'mixed', overrideWords?: VocabWord[]) => {
     const queue = overrideWords ?? buildFlashcardQueue(mode)
@@ -1378,17 +1350,9 @@ function App() {
     }
   }, [initialDataReady, screen, startFlashcards, userSettings.flashcardQueueMode])
 
-  // A bounded, high-value set: the 10 due words most able to level up.
-  // "New set" afterwards intentionally falls back to the full saved-mode
-  // queue via refreshFlashcardSession — Quick 10 is an on-ramp, not a mode.
   const startQuickTenFlashcards = useCallback(() => {
-    const now = Date.now()
-    const due = sortPromotableFirst(
-      selectedFlashcardWords.filter((word) => isFsrsCardDue(word, now)),
-      now,
-    )
-    startFlashcards('due', due.slice(0, 10))
-  }, [selectedFlashcardWords, startFlashcards])
+    startFlashcards('due',scheduledFlashcards(selectedFlashcardWords,'due',10,0,Date.now()))
+  }, [selectedFlashcardWords,startFlashcards])
 
   // Celebrate a daily goal ring closing, once per goal per session.
   // Goals already met when the app loads are treated as already celebrated.
@@ -1615,10 +1579,16 @@ function App() {
   }, [startSavedFlashcards])
 
   useEffect(() => {
-    if (screen !== 'flashcards') return
-    const interval = window.setInterval(() => setFlashcardClock(Date.now()), 15_000)
-    return () => window.clearInterval(interval)
-  }, [screen])
+    let day = new Date().toDateString()
+    const tick = () => {
+      const now = new Date()
+      setFlashcardClock(now.getTime())
+      if (day !== now.toDateString()) { day = now.toDateString(); void refresh() }
+    }
+    const interval = window.setInterval(tick,15_000)
+    window.addEventListener('focus',tick)
+    return () => { window.clearInterval(interval); window.removeEventListener('focus',tick) }
+  }, [refresh])
 
   useEffect(() => {
     if (screen !== 'flashcards' || !currentFlashcardWordId) return
@@ -3146,16 +3116,16 @@ function App() {
                 </span>
                 <kbd>{hotkeys.choiceA.toUpperCase()}</kbd>
                 <span className="mode-start-metric">
-                  <span>{promotableDueWords.length > 0 ? 'Can become Known' : 'Due now'}</span>
+                  <span>Reviews due</span>
                   <strong>
-                    <CountUpNumber value={promotableDueWords.length > 0 ? promotableDueWords.length : stats.dueNow} />
+                    <CountUpNumber value={backlog.due} />
                   </strong>
                 </span>
                 <span className="mode-start-arrow" aria-hidden="true">→</span>
               </button>
-              {stats.dueNow > 0 && (
+              {backlog.due > 0 && (
                 <button type="button" className="quick-ten-button" onClick={startQuickTenFlashcards}>
-                  Quick 10 · {Math.min(10, stats.dueNow)} high-value cards
+                  Quick 10 · {Math.min(10, backlog.due)} oldest due cards
                 </button>
               )}
             </div>
@@ -3468,7 +3438,7 @@ function App() {
           <div className="flashcard-session-header">
             <div>
               <h1>Flashcards</h1>
-              <p>{Math.max(0, flashcardSessionCounts.total - flashcardSessionCounts.done)} cards remaining</p>
+              <p>{Math.max(0, flashcardSessionCounts.total - flashcardSessionCounts.done)} cards in set · {backlog.due} due{backlog.overdue ? ` · ${backlog.overdue} overdue` : ''}</p>
             </div>
             <span className="flashcard-session-streak" aria-label={`${stats.currentStreak} day streak`}>
               <span aria-hidden="true">🔥</span> {stats.currentStreak}
@@ -3524,16 +3494,16 @@ function App() {
                     ? 'Set complete — nice work!'
                     : flashcardQueue.length > 0
                       ? 'Short-step cards are waiting.'
-                      : 'Choose a flashcard queue.'}
+                      : backlog.due ? 'Reviews are waiting.' : 'Caught up on reviews.'}
                 </strong>
                 <span>
                   {!initialDataReady
                     ? 'Your saved vocabulary is still loading.'
                     : flashcardSessionComplete
-                    ? 'Every card in this set is scheduled for tomorrow or later.'
+                    ? backlog.due ? `${backlog.due} reviews remain in your decks. Start another set when you’re ready.` : 'Your scheduled reviews are caught up.'
                     : flashcardQueue.length > 0
                       ? 'Learning cards will come back within the 5-minute learn-ahead window.'
-                      : 'Choose at least one flashcard deck and queue in Settings.'}
+                      : 'Missed reviews carry forward. New cards fit within your daily flashcard goal.'}
                 </span>
                 {flashcardSessionComplete && (
                   <>
@@ -4358,7 +4328,7 @@ function App() {
                           void saveUserSettings(next)
                         }}
                       >
-                        <option value="mixed">Mix</option>
+                        <option value="mixed">Scheduled · due first</option>
                         <option value="due">Due</option>
                         <option value="new">New</option>
                       </select>
@@ -6795,25 +6765,6 @@ const fsrsRatingsForUi: Array<{ value: FsrsRating; label: string }> = [
   { value: 'easy', label: 'Easy' },
 ]
 
-// One 'good' tap away from Known (mastery level 3 = interval >= 14 days).
-// previewFsrsRatings rounds intervals the same way applyFsrsRating does, so
-// this exactly predicts the post-rating mastery level.
-function canBecomeKnownWithGood(word: VocabWord, now = Date.now()): boolean {
-  if (masteryForWord(word).level >= 3) return false
-  return previewFsrsRatings(word, new Date(now)).good.intervalDays >= 14
-}
-
-function sortPromotableFirst(words: VocabWord[], now: number): VocabWord[] {
-  const promotable = new Set(
-    words.filter((word) => canBecomeKnownWithGood(word, now)).map((word) => word.id),
-  )
-  return [...words].sort(
-    (a, b) =>
-      Number(promotable.has(b.id)) - Number(promotable.has(a.id)) ||
-      sortFlashcardByDueThenLesson(a, b),
-  )
-}
-
 function selectNextFlashcardWord(
   words: VocabWord[],
   doneIds: Set<string>,
@@ -6825,14 +6776,7 @@ function selectNextFlashcardWord(
     pending
       .filter((word) => isFlashcardLearning(word) && fsrsDueTime(word) <= now)
       .sort(sortFlashcardByDueThenLesson),
-    // Review-due cards: words one good rating from Known come first — they are
-    // the reviews that directly grow the words-known count.
-    sortPromotableFirst(
-      pending.filter(
-        (word) => !isFlashcardLearning(word) && !isNewFsrsCard(word) && isFsrsCardDue(word, now),
-      ),
-      now,
-    ),
+    pending.filter(word => !isFlashcardLearning(word) && isFsrsCardDue(word,now)).sort(sortFlashcardByDueThenLesson),
     pending
       .filter(isNewFsrsCard)
       .sort(sortFlashcardByLesson),
