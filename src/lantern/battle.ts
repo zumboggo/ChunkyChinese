@@ -4,10 +4,13 @@ import {
   type Frame, type Move, type Piece, type Rival, type Side,
 } from './field'
 import { arrivals, cast, defeated, effects, fire, type Effects } from './effects'
+import { combos } from './factions'
 export * from './field'
 
 // A courier looks again before each step. A clash always ends its own move.
 export function targetFor(p: Piece, pieces: Piece[]) {
+  // At the far edge the gate is the forward target, even on a runner's later steps.
+  if (p.row===home(other(p.side))) return undefined
   const enemies=pieces.filter(q=>q.side!==p.side)
   return enemies.find(q=>q.lane===p.lane && q.row===p.row+direction(p.side)) ??
     enemies.filter(q=>q.row===p.row && Math.abs(q.lane-p.lane)===1)
@@ -24,7 +27,8 @@ function advancePiece(p: Piece, lane: number, row: number, fx: Effects) {
 }
 
 function march(field: Field,p: Piece,fx: Effects) {
-  for (let step=0;step<cards[p.card].speed;step++) {
+  const steps=cards[p.card].speed+Number(!!p.swift)
+  for (let step=0;step<steps;step++) {
     const target=targetFor(p,field.pieces)
     if (target) {
       const flank=target.row===p.row
@@ -68,7 +72,8 @@ export function resolve(b: Battle, moves: Move[], levels: Card[]): Frame[] {
   snap('Deploy')
   const record=(fx: Effects)=>{ if (fx.notes.length) snap(fx.notes.join(' · '),fx) }
   record(cast(field,b,moves,levels))
-  record(arrivals(field,incoming,b.turn))
+  const bonuses={you:combos(b,moves,'you'),rival:combos(b,b.intent,'rival')}
+  record(arrivals(field,incoming,b.turn,bonuses,sequence))
   record(fire(field,b.turn,first))
 
   // Snapshot each army's rows before it moves. A runner or a flank capture
@@ -85,7 +90,10 @@ export function resolve(b: Battle, moves: Move[], levels: Card[]): Frame[] {
   }
   if (frames.length===1) snap('Hold position')
   // Frozen couriers defend normally and thaw for the next round.
-  for (const p of frames.at(-1)!.pieces) delete p.frozen
+  for (const p of frames.at(-1)!.pieces) {
+    delete p.frozen
+    delete p.swift
+  }
   return frames
 }
 

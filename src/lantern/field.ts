@@ -69,7 +69,7 @@ export const nextPrice = (card: Card, levels: Card[]): number | undefined => upg
 export type Side = 'you' | 'rival'
 export type Tile = { lane: number; row: number }
 export type Move = Tile & { card: Card }
-export type Piece = Move & { side: Side; power: number; id: string; status?: 'poison' | 'growth'; frozen?: boolean }
+export type Piece = Move & { side: Side; power: number; id: string; status?: 'poison' | 'growth'; frozen?: boolean; swift?: boolean }
 export type Field = { pieces: Piece[]; you: number; rival: number }
 export interface Battle extends Field {
   turn: number

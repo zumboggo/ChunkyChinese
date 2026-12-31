@@ -1,5 +1,6 @@
 import { baseHealth, cards, isBuilding, isSpell, rank, skill, stats, type Card, type Piece } from './battle'
-import { Emblem } from './Emblem'
+import { factions, factionOf } from './factions'
+import { Crest, Emblem } from './Emblem'
 
 const short = (c: Card) => c === 'tower' ? 'Tower' : cards[c].name.split(' ').at(-1)
 export function Mark({ kind }: { kind: 'cost' | 'health' | 'speed' }) {
@@ -10,16 +11,18 @@ export function Mark({ kind }: { kind: 'cost' | 'health' | 'speed' }) {
   </svg>
 }
 
-export function CardFace({card,levels,selected,placed,blocked,choose,disabled}: {
+export function CardFace({card,levels,selected,placed,blocked,choose,disabled,linked}: {
   card: Card; levels: Card[]; selected: boolean; placed: boolean; blocked: boolean
-  choose: () => void; disabled: boolean
+  choose: () => void; disabled: boolean; linked: boolean
 }) {
   const c = cards[card], hp = baseHealth(card,levels)
-  return <button aria-label={c.name+', '+stats(card,levels)+
+  const faction=factionOf[card]
+  return <button aria-label={c.name+', '+stats(card,levels)+', '+factions[faction].name+(linked?', combo ready':'')+
     (placed?', placed':blocked?', unavailable':'')} aria-pressed={selected}
     className={'lp-card'+(isSpell(card)?' lp-spell':'')+(placed?' placed':blocked?' blocked':'')} onClick={choose} disabled={disabled}>
     <b className="lp-price">{c.cost}</b>
     <span className="lp-portrait"><Emblem card={card}/></span>
+    <span className={'lp-seal'+(linked?' ready':'')}><Crest id={faction}/></span>
     <strong>{short(card)}{levels.includes(card) && ' '+rank(card,levels)}</strong>
     <span className="lp-card-stats">
       {isSpell(card)?<span>✦ {card==='spring'?'+':'−'}{hp}</span>:
@@ -44,6 +47,7 @@ export function Details({card,levels,hp,status,close}: { card: Card; levels: Car
       <p>{isSpell(card)?'Tap a highlighted piece already on the board.':isBuilding(card) ? 'Stays put and blocks '+health+' damage.' :
         'Moves '+c.speed+(c.speed===1?' space':' spaces')+' per turn. Hits for '+health+' and can block '+health+'.'}</p>
       <p>{skill(card,levels)}</p>
+      <div className="lp-ability"><Crest id={factionOf[card]} label/> {factions[factionOf[card]].effect}</div>
       <small>{isSpell(card)?'Resolves before movement and returns to the deck.':isBuilding(card)?'One of each building can stand per side.':'Damage reduces health, attack and blocking together.'}</small>
       <button autoFocus className="lp-primary" onClick={close}>Close</button>
     </section>

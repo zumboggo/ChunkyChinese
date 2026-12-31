@@ -28,6 +28,23 @@ describe('Initiative and flanks',()=>{
     expect(advance({...p,battle:{...next,turn:9}},{type:'rematch'}).save.battle.first).toBe('you')
   })
 
+  it('always hits the gate instead of flanking on the final row, on both sides',()=>{
+    for (const side of ['you','rival'] as const) {
+      const enemy=side==='you'?'rival':'you'
+      const edge=side==='you'?3:0
+      for (const [card,row] of [['panda',edge],['hare',side==='you'?2:1]] as const) {
+        const courier=unit(card,2,row,4,side)
+        const wall=unit('wall',1,edge,5,enemy)
+        const guard=unit('wall',3,edge,3,enemy)
+        const b=fieldOf(courier,wall,guard)
+        const out=finish(b)
+        expect(out[enemy]).toBe(10)
+        expect(out.pieces).toEqual([wall,guard])
+        expect(targetFor({...courier,row:edge},[wall,guard])).toBeUndefined()
+      }
+    }
+  })
+
   it('prefers forward to either flank, then weaker enemies and finally the left',()=>{
     const p=unit('fox',2,1,5), a=foe(1,1,2), c=foe(2,2,7), d=foe(3,1,1)
     expect(targetFor(p,[a,d,c])).toBe(c)

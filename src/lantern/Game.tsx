@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { nextPrice, roster, type Frame, type Move } from './battle'
 import { Board } from './Board'
-import { Emblem } from './Emblem'
+import { factionIds, factionRule, factions } from './factions'
+import { Crest, Emblem, Icon } from './Emblem'
 import { canTrain, ink, missing, owns, packPrice, turns, type Action, type Progress } from './session'
 import { Campaign } from './Campaign'
 import { Collection } from './Collection'
@@ -123,10 +124,10 @@ export default function Game(props: GameProps) {
       <header className="lp-title">
         {!props.onExit && page==='battle' && !attempt ? <small>Practice</small> :
           <button onClick={attempt ? leaveReview : page==='battle' ? props.onExit : () => navigate('battle')} disabled={busy}>
-            ‹ {attempt || page!=='battle' ? 'Battle' : 'Home'}
+            {attempt || page!=='battle' ? '‹ Battle' : <><Icon kind="home"/> Home</>}
           </button>}
         <h1>Lantern Pass</h1>
-        <button onClick={() => navigate(page==='rules' ? 'battle' : 'rules')} disabled={!!replay || !!attempt || busy}>{page==='rules' ? 'Close' : 'Rules'}</button>
+        <button onClick={() => navigate(page==='rules' ? 'battle' : 'rules')} disabled={!!replay || !!attempt || busy}>{page==='rules' ? 'Close' : <><Icon kind="book"/> Rules</>}</button>
       </header>
       <div className="lp-wallet">
         <div aria-label={progress.reviews%3 + ' of 3 lights'}>
@@ -134,7 +135,7 @@ export default function Game(props: GameProps) {
           <small>{progress.reviews%3}/3</small>
         </div>
         <strong>{balance} {balance === 1 ? 'turn' : 'turns'}</strong>
-        <span>{ink(progress)} Ink</span>
+        <span><Icon kind="ink"/> {ink(progress)} Ink</span>
       </div>
       <div className="lp-goal">
         <span>{todayCount>=dailyGoal?'✓ Daily bonus · +'+dailyPrize+' Ink':'Today · '+todayCount+'/'+dailyGoal+' for +'+dailyPrize+' Ink'}</span>
@@ -176,6 +177,11 @@ export default function Game(props: GameProps) {
           <p>A 5 HP courier hitting a 3 HP enemy survives with 2 HP and stops for the turn. Ties remove both. Stepping past the last row deals remaining health as gate damage.</p>
           <p>Gold marks the lit lane. Tap the gold lantern to see its bonus. Tea House boosts new couriers in neighboring lanes starting next turn. Golden Monkey gets an extra boost beside any friendly building already standing.</p>
           <p>You can have one of each building in play. The Watchtower stays put. It fires for 1 before movement at an enemy courier up to one space away, including diagonals. It favors its own row, then its column, then A through E.</p>
+          <p>On the last row, the enemy gate is directly ahead. Couriers with a step left hit the gate, even with enemies beside them.</p>
+          <h3>Factions</h3>
+          <p>Mix cards freely. {factionRule} A gold halo around a faction badge means it has a partner. Check Preview for the exact result.</p>
+          {factionIds.map(id=><p key={id}><Crest id={id} label/> {factions[id].effect}</p>)}
+          <p>New marks apply before Mist Gecko strikes. Targets at the same distance are chosen from A to E. A new Frog needs an empty square beside a Reedkin.</p>
           <h3>Spells and combinations</h3>
           <p>Cast a spell on a highlighted piece already on the field, even beyond your front. You can target each piece once per side per round. Spells use Supply and cycle back into the deck. A star on a piece marks a pending spell.</p>
           <p>Frost stops movement and attacks for one round. Frozen pieces can still defend. Poison takes 1 HP each round and growth adds 1 HP. The newer mark replaces the older one. Pair frost or poison with Mist Gecko to strike every affected enemy.</p>
@@ -188,15 +194,15 @@ export default function Game(props: GameProps) {
         </section>}
       {!attempt && !replay && <footer>
         <button onClick={() => navigate(page === 'battle' ? 'deck' : 'battle')} disabled={busy}>
-          {page === 'battle' ? canUpgrade ? 'My deck ↑' : 'My deck' : 'Back to battle'}
+          <Icon kind="deck"/> {page === 'battle' ? canUpgrade ? 'My deck ↑' : 'My deck' : 'Back to battle'}
         </button>
         {page==='battle' && <button className="lp-packs" disabled={busy} onClick={()=>navigate('packs')}>
-          {progress.offer?.length?'Pick a card':packReady?'Packs •':'Packs'}
+          <Icon kind="pack"/> {progress.offer?.length?'Pick a card':packReady?'Packs •':'Packs'}
         </button>}
         {last && page === 'battle' ? <button disabled={busy} onClick={() => {
           setError('')
           setQueue([{ ...last, correcting: true }])
-        }}>Change last rating</button> : <small>{progress.wins} wins · {progress.matches} played</small>}
+        }}>Change last rating</button> : <small><Icon kind="trophy"/> {progress.wins} wins · {progress.matches} played</small>}
       </footer>}
     </section>
   </main>

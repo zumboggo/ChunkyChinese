@@ -1137,7 +1137,7 @@ textarea {
   padding: 10px 12px;
 }
 
-:root[data-theme='dark'] button,
+:root[data-theme='dark'] button:where(:not(.lp-app *)),
 :root[data-theme='dark'] .file-button,
 :root[data-theme='dark'] .ghost-link {
   background: rgba(15, 23, 42, 0.82);
