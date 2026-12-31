@@ -104,7 +104,7 @@ describe('Lantern Pass and the shared schedule', () => {
     }
     const next = (await lanternProgress({version:p.version,action:{type:'rematch'}})).progress
     expect(next).toMatchObject({matches:1,levels:['tower'],spent:p.spent,battle:{turn:1,pieces:[]}})
-    expect(ink(next)).toBe(24)
+    expect(ink(next)).toBe(p.bounty?30:24)
   })
 
   it('keeps a legal hand and saves swaps without charging permanent Ink or rerolling the rival', async () => {

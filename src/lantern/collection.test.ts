@@ -33,9 +33,10 @@ describe('Lantern Pass collection',()=>{
     expect(()=>advance({...p,reviews:17},{type:'pack'})).toThrow()
     expect(()=>advance(p,{type:'level',card:'wall'})).toThrow()
     expect(()=>advance(p,{type:'swap',out:p.battle.deck[0],into:'wall'})).toThrow()
-    for (let i=0;i<6;i++) {
+    p.reviews=18*recruits.length+36
+    for (let i=0;i<recruits.length;i++) {
       Object.assign(p,advance(p,{type:'pack'}).save)
-      expect(new Set(p.offer).size).toBe(Math.min(3,6-i))
+      expect(new Set(p.offer).size).toBe(Math.min(3,recruits.length-i))
       expect(p.offer!.every(c=>missing(p).includes(c))).toBe(true)
       expect(()=>advance(p,{type:'pack'})).toThrow()
       expect(()=>advance(p,{type:'claim',card:'panda'})).toThrow()

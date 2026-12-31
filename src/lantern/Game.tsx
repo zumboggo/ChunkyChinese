@@ -3,6 +3,7 @@ import { nextPrice, roster, type Frame, type Move } from './battle'
 import { Board } from './Board'
 import { Emblem } from './Emblem'
 import { canTrain, ink, missing, owns, packPrice, turns, type Action, type Progress } from './session'
+import { Campaign } from './Campaign'
 import { Collection } from './Collection'
 import { dailyGoal, dailyPrize } from './reviews'
 import { Review } from './Review'
@@ -10,7 +11,7 @@ import type { GameProps } from './study'
 import type { Attempt } from './reviews'
 import './lantern.css'
 
-type Page = 'battle' | 'deck' | 'packs' | 'rules'
+type Page = 'battle' | 'trail' | 'deck' | 'packs' | 'rules'
 interface Replay { frames: Frame[]; next: Progress }
 
 export default function Game(props: GameProps) {
@@ -75,7 +76,7 @@ export default function Game(props: GameProps) {
         if (!batch.length) setError('Caught up for now. Your board and lights are saved. Return when more cards are due.')
       } else {
         const { progress: next, frames } = await store({ version: progress.version, action })
-        if (!['play','rematch','loadTeam','swap'].includes(action.type)) {
+        if (!['play','rematch','challenge','loadTeam','swap'].includes(action.type)) {
           setDraft(d=>d?.version===progress.version?{...d,version:next.version}:undefined)
         }
         if (frames.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -141,10 +142,15 @@ export default function Game(props: GameProps) {
       </div>
       {error && <p className="lp-alert" role="status">{error}</p>}
       {attempt ? <Review key={attempt.id + String(attempt.correcting)} {...props} attempt={attempt} onBack={leaveReview} onSaved={saved}/>
+        : page==='trail' ? <Campaign p={progress} busy={busy} queued={!!orders.length}
+          challenge={rival=>{
+            void act({type:progress.battle.turn===1?'challenge':'rematch',rival})
+            navigate('battle')
+          }}/>
         : page === 'battle' ? <Board key={progress.version} progress={progress} frame={replay?.frames[0]}
           busy={busy} hotkeys={props.hotkeys} orders={orders} stage={moves=>setDraft({version:progress.version,orders:moves})}
           play={() => void act({ type:'play', orders })}
-          discard={card=>void act({type:'discard',card,orders})}
+          trail={()=>navigate('trail')} discard={card=>void act({type:'discard',card,orders})}
           skip={finishReplay} study={() => void act()} rematch={rival => void act({ type:'rematch',rival })}/>
         : page === 'deck' || page==='packs' ? <Collection p={progress} busy={busy}
           openPacks={page==='packs'} act={action=>void act(action)}/>
@@ -159,16 +165,24 @@ export default function Game(props: GameProps) {
           <h3>Plan your purchases</h3>
           <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again for details.</p>
           <p>Jade is yours. Coral belongs to your rival. Dashed pieces are orders. The rival reserves its spaces first. Tap a glowing space to place a card. Tap the planned piece to take it back. You can place several different cards before you march.</p>
-          <p>Once per turn, select an unplaced card and tap Discard to replace it with the named draw. The discarded card goes to the bottom. It costs nothing and cannot be undone. Tap Preview after placing an order to see how the march will end.</p>
+          <p>Once per turn, select an unplaced card and tap Discard to replace it with the named draw. The discarded card goes to the bottom. It costs nothing and cannot be undone. Tap Preview after placing an order to see the result or step through the march by row.</p>
           <h3>Push the front line</h3>
           <p>Your furthest surviving piece opens the entire row and all rows behind it. Buildings hold ground too. If the leader falls or exits, your front can retreat. Both sides must leave the last row before the opposing gate clear of deployments.</p>
           <p>A new courier in the lit column gains 1 health. The lantern moves from A to E and repeats. Survive a step across the river to gain 2 more.</p>
           <h3>Attack and defend</h3>
-          <p>Couriers move immediately. An ally blocks movement. A 5 HP courier hitting a 3 HP enemy survives with 2 HP and stops for the turn. Ties remove both. Stepping past the last row deals remaining health as gate damage.</p>
+          <p>The starting army moves first every round. You open the first battle and the starter alternates on rematches. Both sides deploy, resolve spells and arrival skills, then fire buildings before anyone marches.</p>
+          <p>Each army moves from the front row back toward its own gate, A through E in each row. Each courier finishes all its steps before the next one moves. Both armies finish even if a gate falls.</p>
+          <p>Each step attacks the enemy straight ahead first, otherwise the weaker enemy immediately left or right. Ties favor A. A survivor takes the defeated enemy’s square. If there is no enemy, advance unless an ally blocks the way.</p>
+          <p>A 5 HP courier hitting a 3 HP enemy survives with 2 HP and stops for the turn. Ties remove both. Stepping past the last row deals remaining health as gate damage.</p>
           <p>Gold marks the lit lane. Tap the gold lantern to see its bonus. Tea House boosts new couriers in neighboring lanes starting next turn. Golden Monkey gets an extra boost beside any friendly building already standing.</p>
           <p>You can have one of each building in play. The Watchtower stays put. It fires for 1 before movement at an enemy courier up to one space away, including diagonals. It favors its own row, then its column, then A through E.</p>
-          <p>Finish both steps before checking gates. A fallen gate loses. After eight turns, highest health wins. Two fallen gates or a tie at the limit are draws.</p>
-          <p>Choose a rival after each battle. One win opens Firefly Market. Three wins open Goose Summit. Earlier rivals stay available.</p>
+          <h3>Spells and combinations</h3>
+          <p>Cast a spell on a highlighted piece already on the field, even beyond your front. You can target each piece once per side per round. Spells use Supply and cycle back into the deck. A star on a piece marks a pending spell.</p>
+          <p>Frost stops movement and attacks for one round. Frozen pieces can still defend. Poison takes 1 HP each round and growth adds 1 HP. The newer mark replaces the older one. Pair frost or poison with Mist Gecko to strike every affected enemy.</p>
+          <p>Bordering means one square up, down, left or right. Sweeps strike three squares ahead, including the diagonals. A defeated Cinder Beetle can trigger another explosion.</p>
+          <h3>Challenge trail</h3>
+          <p>Finish both armies’ moves before checking gates. A fallen gate loses. After eight turns, highest health wins. Two fallen gates or a tie at the limit are draws.</p>
+          <p>Tap Challenges to scout all eight decks. One win opens Firefly Market, three open Goose Summit, then each win opens one more rival through Sky Citadel. Earn 6 bonus Ink the first time you defeat each rival. You can switch before your first placement or discard, or after the battle.</p>
           <h3>Controller</h3>
           <p>Choice A reveals. Choices A–D rate or select a card. Use the arrows to aim and Play/Pause to place, then press it again to march. Choice E undoes your last order or discards the selected card if no orders are queued. D discards and V previews. Choice F starts reviews or repeats audio.</p>
         </section>}

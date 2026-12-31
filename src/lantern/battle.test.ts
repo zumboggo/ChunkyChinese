@@ -19,12 +19,13 @@ describe('the five bridges', () => {
     expect(b.pieces).toHaveLength(0)
   })
 
-  it('stops after a collision and never skips an ally or an adjacent enemy', () => {
+  it('stops after a clash and follows an ally that has moved ahead', () => {
     const fox = piece('fox', 0, 'you', 0, 4)
     const target = piece('frog', 0, 'rival', 1, 2)
     expect(end(board(fox,target)).pieces).toEqual([{ ...fox, power: 2, row: 1 }])
-    expect(end(board(fox,{ ...target, row: 2 })).pieces).toEqual([{ ...fox, power: 2, row: 1 }])
-    expect(end(board(fox,{ ...target, side: 'you' })).pieces[0]).toEqual(fox)
+    expect(end(board(fox,{ ...target, row: 2 })).pieces).toEqual([{ ...fox, power: 4, row: 2 }])
+    expect(end(board(fox,{ ...target, side: 'you' })).pieces[0]).toEqual({...fox,row:1})
+    expect(end(board(fox,piece('wall',0,'you',1,4))).pieces[0]).toEqual(fox)
     expect(end(board(fox,{ ...target, power: 4 })).pieces).toEqual([])
   })
 
@@ -38,8 +39,9 @@ describe('the five bridges', () => {
     expect(defended.pieces).toContainEqual(tower)
     expect(defended.pieces.find(p => p.card === 'panda')).toMatchObject({ side:'you',row:1,power:1 })
     const race = end(b,play('hare',4))
-    expect(race.you).toBe(1)
-    expect(race.pieces.map(p => [p.card,p.row,p.power])).toEqual([['tower',0,3],['ox',3,2],['hare',2,6]])
+    // The Fox now flanks the Watchtower on its second step, sparing the gate.
+    expect(race.you).toBe(4)
+    expect(race.pieces.map(p => [p.card,p.row,p.power])).toEqual([['ox',3,2],['hare',2,6]])
     expect(end({ ...b, ...race, intent:[] }).rival).toBe(0)
     expect(b.pieces[2].power).toBe(4)
   })

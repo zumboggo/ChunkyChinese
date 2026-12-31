@@ -1,4 +1,4 @@
-import { baseHealth, cards, isBuilding, rank, skill, type Card } from './battle'
+import { baseHealth, cards, isBuilding, isSpell, rank, skill, stats, type Card, type Piece } from './battle'
 import { Emblem } from './Emblem'
 
 const short = (c: Card) => c === 'tower' ? 'Tower' : cards[c].name.split(' ').at(-1)
@@ -15,20 +15,21 @@ export function CardFace({card,levels,selected,placed,blocked,choose,disabled}: 
   choose: () => void; disabled: boolean
 }) {
   const c = cards[card], hp = baseHealth(card,levels)
-  return <button aria-label={c.name+', '+c.cost+' Supply, '+hp+' health, move '+c.speed+
+  return <button aria-label={c.name+', '+stats(card,levels)+
     (placed?', placed':blocked?', unavailable':'')} aria-pressed={selected}
-    className={'lp-card'+(placed?' placed':blocked?' blocked':'')} onClick={choose} disabled={disabled}>
+    className={'lp-card'+(isSpell(card)?' lp-spell':'')+(placed?' placed':blocked?' blocked':'')} onClick={choose} disabled={disabled}>
     <b className="lp-price">{c.cost}</b>
     <span className="lp-portrait"><Emblem card={card}/></span>
     <strong>{short(card)}{levels.includes(card) && ' '+rank(card,levels)}</strong>
     <span className="lp-card-stats">
-      <span><Mark kind="health"/>{hp}</span><span><Mark kind="speed"/>{c.speed}</span>
+      {isSpell(card)?<span>✦ {card==='spring'?'+':'−'}{hp}</span>:
+        <><span><Mark kind="health"/>{hp}</span><span><Mark kind="speed"/>{c.speed}</span></>}
     </span>
     {placed && <small>Placed</small>}
   </button>
 }
 
-export function Details({card,levels,hp,close}: { card: Card; levels: Card[]; hp?: number; close: () => void }) {
+export function Details({card,levels,hp,status,close}: { card: Card; levels: Card[]; hp?: number; status?: Piece['status']; close: () => void }) {
   const c = cards[card], health = hp ?? baseHealth(card,levels)
   return <div className="lp-shade" onClick={close}>
     <section className="lp-details" role="dialog" aria-modal="true" aria-label={c.name} onClick={e=>e.stopPropagation()}>
@@ -36,13 +37,14 @@ export function Details({card,levels,hp,close}: { card: Card; levels: Card[]; hp
       <h2>{c.name} · {rank(card,levels)}</h2>
       <div className="lp-attributes">
         <div><b><Mark kind="cost"/>{c.cost}</b>Supply cost</div>
-        <div><b><Mark kind="health"/>{health}</b>Health</div>
-        <div><b><Mark kind="speed"/>{c.speed}</b>Move</div>
+        {isSpell(card)?<><div><b>{health}</b>{card==='spring'?'HP boost':'Damage'}</div><div><b>✦</b>Spell</div></>:
+          <><div><b><Mark kind="health"/>{health}</b>Health</div><div><b><Mark kind="speed"/>{c.speed}</b>Move</div></>}
       </div>
-      <p>{isBuilding(card) ? 'Stays put and blocks '+health+' damage.' :
+      {status && <strong>{status==='poison'?'Poison · −1 HP each round':'Growth · +1 HP each round'}</strong>}
+      <p>{isSpell(card)?'Tap a highlighted piece already on the board.':isBuilding(card) ? 'Stays put and blocks '+health+' damage.' :
         'Moves '+c.speed+(c.speed===1?' space':' spaces')+' per turn. Hits for '+health+' and can block '+health+'.'}</p>
       <p>{skill(card,levels)}</p>
-      <small>{isBuilding(card)?'One of each building can stand per side.':'Damage reduces health, attack and blocking together.'}</small>
+      <small>{isSpell(card)?'Resolves before movement and returns to the deck.':isBuilding(card)?'One of each building can stand per side.':'Damage reduces health, attack and blocking together.'}</small>
       <button autoFocus className="lp-primary" onClick={close}>Close</button>
     </section>
   </div>

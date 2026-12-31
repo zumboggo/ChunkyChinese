@@ -223,3 +223,44 @@
   .lp-card strong { font-size:12px }
   .lp-deck article { gap:6px }
 }
+
+/* Initiative, spell targets and the challenge trail */
+.lp-initiative,.lp-scrub,.lp-filters { display:flex; align-items:center; justify-content:space-between; gap:5px }
+.lp-initiative { color:var(--jade); font-size:12px; line-height:1.25; margin:-3px 0 4px }
+.lp-app .lp-initiative button { min-height:32px; font-size:12px; padding:4px 8px; color:var(--gold); background:#e2b05211 }
+.lp-token { transition:top .4s ease-in-out,left .4s ease-in-out }
+.lp-token .lp-mark { position:absolute; top:-5px; left:-7px; padding:2px 4px; font:bold 11px/1 system-ui; color:#fff; background:#3d3560; border:1px solid #dcb3fd; border-radius:6px }
+.lp-hand .lp-card.lp-spell { background:linear-gradient(155deg,#fff1ea,#cbc1e6); border-color:#a49ac9 }
+.lp-spell .lp-portrait { background:linear-gradient(150deg,#2d445d,#837ca7); border-radius:7px }
+.lp-spell .lp-card-stats span:first-child { color:#372b68 }
+.lp-tiles .spell-target.open,.lp-tiles .spell-target.open.sunlit { background:#584777; box-shadow:inset 0 0 0 2px #ecceff }
+.lp-tiles .spell-target.aim { outline:2px solid var(--gold) }
+.lp-tiles .lp-struck:disabled { background:#8a5035; box-shadow:inset 0 0 0 2px #ffde9f }
+.lp-cast { display:flex; position:absolute; top:-3px; right:1px; z-index:3; background:#14273b; border-radius:7px; font-size:17px; padding:0 3px; pointer-events:none }
+.lp-result .lp-bounty,.lp-deck p.lp-gifts { color:var(--gold) }
+.lp-scrub button { font-size:22px; min-width:44px }
+.lp-scrub span { font-size:13px; color:var(--gold) }
+.lp-route { display:grid; gap:12px; padding:16px 0 }
+.lp-route p { color:#d4e8e2; font-size:13px; line-height:1.45 }
+.lp-route h2 { color:var(--gold) }
+.lp-steps { display:grid; gap:5px }
+.lp-steps button { display:grid; grid-template-columns:30px minmax(0,1fr) auto; text-align:left; padding:7px; gap:9px }
+.lp-steps b { font:700 16px/30px Georgia,serif; text-align:center; border-radius:50%; background:#0c2831; color:var(--gold) }
+.lp-steps small { display:block; font-size:12px; color:var(--muted); font-weight:500 }
+.lp-steps span small { margin-top:2px }
+.lp-steps button[aria-pressed=true],.lp-filters button[aria-pressed=true] { color:var(--jade); background:#78d1a718; border-color:var(--jade) }
+.lp-route .lp-slot .lp-emblem { background:var(--paper); border-radius:50% }
+.lp-deck .lp-filters button { flex:1; font-size:12px; min-height:36px; padding:4px }
+.lp-deck .lp-filters button[aria-pressed=true] { color:var(--jade) }
+.lp-app .lp-forecast { padding:12px 0; gap:10px }
+.lp-plan>span,.lp-plan>small { min-width:0; overflow-wrap:anywhere }
+.lp-plan button { flex:none }
+@media (max-width:365px) {
+  .lp-initiative { font-size:11px }
+  .lp-initiative button { padding:3px 5px }
+  .lp-steps button { gap:6px }
+  .lp-gate { font-size:11px; gap:5px }
+  .lp-card strong { font-size:11px }
+  .lp-gate div { gap:2px }
+}
+@media (prefers-reduced-motion:reduce) { .lp-app .lp-token { transition:none } }

@@ -5,7 +5,88 @@ export function Emblem({ card }: { card: Card | 'light' }) {
   const fur = card === 'panda' ? '#cf5c34' : card === 'fox' ? '#ee872e' : card === 'ox' ? '#946443' : '#f5e8ce'
   const ivory = '#fff1cf', dark = '#222c32', rose = '#ee9973', gold = '#ffcb68'
   return <svg aria-hidden="true" viewBox="0 0 64 64" className="lp-emblem" fill={dark}>
-    {card === 'light' ? <>
+    {card === 'mantis' ? <>
+      <path fill="#286455" d="M1 14 20 30 13 40 24 58 13 54 4 40 12 30ZM63 14 44 30 51 40 40 58 51 54 60 40 52 30Z"/>
+      <path fill="#4e965e" d="M11 13 32 20 53 13 46 34 32 45 18 34ZM23 41 32 46 41 41 37 61H27Z"/>
+      <path d="m25 22-6-16m20 16 6-16" stroke="#275440" strokeWidth="3"/>
+      {[19,45].map(x=><g key={x}><circle fill="#d6dc61" r="8" cx={x} cy="22"/><circle r="4" cx={x} cy="22"/></g>)}
+    </> : card === 'badger' ? <>
+      <path d="M4 42 10 25Q1 10 17 8L24 13 40 13 47 8Q63 10 54 25L60 42 43 52 32 60 21 52Z" fill="#494259"/>
+      <path d="M6 38 14 19 27 47 18 44ZM58 38 50 19 37 47 46 44ZM27 12H37L35 30 44 47 32 56 20 47 29 30Z" fill={ivory}/>
+      <path d="M14 26 25 32 20 34ZM50 26 39 32 44 34Z" fill={gold}/><path d="M24 43H40L32 51Z"/>
+      <path d="M3 54Q29 67 62 34Q44 65 3 54Z" fill="#d67b3f"/>
+    </> : card === 'quail' ? <>
+      <path d="M30 20Q21 1 42 5Q55 6 44 16L38 11Q28 9 34 20Z"/>
+      <path fill="#8c5043" d="M6 47 17 23 32 16 47 23 58 47 32 60Z"/>
+      <path fill="#e7a558" d="M10 42 12 28 26 38 32 34 38 38 52 28 54 42 32 56Z"/>
+      <path d="M16 25 28 32 18 32ZM48 25 36 32 46 32Z" fill={ivory}/><path d="M25 37H39L32 53Z"/>
+    </> : card === 'ram' ? <>
+      <path d="M18 21Q32 7 46 21L47 43 32 60 17 43Z" fill="#74524d"/>
+      {[0,1].map(i=><g key={i} transform={i?'translate(64) scale(-1 1)':undefined}>
+        <path fill="#bd7436" d="M31 17Q4 -4 2 25Q3 51 20 42L15 30 11 33Q5 21 16 19L24 27Z"/>
+        <path fill={gold} d="M5 26Q7 4 28 17L25 21Q10 11 5 26Z"/>
+        <path fill={ivory} d="M18 28 29 33 22 35Z"/>
+      </g>)}
+      <path fill="#dda16e" d="M24 42H40L32 52Z"/>
+    </> : card === 'viper' ? <>
+      <path fill="#347954" d="M5 21Q32 -8 59 21L49 45 32 49 15 45Z"/><path fill="#87b454" d="M11 20 32 9 53 20 42 36H22Z"/>
+      <path d="M11 19 27 27 17 29ZM53 19 37 27 47 29Z"/><path fill={ivory} d="M18 36H46L41 49 38 39H26L23 49Z"/>
+      <path fill="#c73c3e" d="M30 40H34V54L41 62 32 58 23 62 30 54Z"/>
+    </> : card === 'owl' ? <>
+      <path fill="#41649a" d="M6 6 23 14H41L58 6 53 24 57 43 32 60 7 43 11 24Z"/>
+      {[20,44].map(x=><g key={x}><circle fill="#b2eff2" cx={x} cy="31" r="12"/><circle cx={x} cy="31" r="6"/><circle fill="white" cx={x+2} cy="29" r="2"/></g>)}
+      <path fill={gold} d="M27 39H37L32 47Z"/><path fill={ivory} d="M7 13 32 22 57 13 32 28Z"/>
+    </> : card === 'deer' ? <>
+      <path d="M25 28 11 15 10 3M11 16 2 12M20 23 21 8M39 28 53 15 54 3M53 16 62 12M44 23 43 8" stroke="#734747" strokeWidth="4" fill="none"/>
+      <path fill="#b36448" d="M17 37 2 23 22 26Q32 16 42 26L62 23 47 37 41 54 32 60 23 54Z"/>
+      <path fill="#ffa8b7" d="M32 23 38 31 32 40 26 31Z"/>
+      <circle cx="21" cy="37" r="3"/><circle cx="43" cy="37" r="3"/><path d="M26 48H38L32 54Z"/>
+    </> : card === 'beetle' ? <>
+      <path d="M21 24 13 8 25 17H39L51 8 43 24M18 26 4 21 15 35 3 42 18 43 11 57H53L46 43 61 42 49 35 60 21 46 26Z"/>
+      <ellipse fill="#b44338" cx="32" cy="38" rx="19" ry="22"/>
+      <path fill={gold} d="M30 17H34V58H30ZM14 31 27 40 21 42ZM50 31 37 40 43 42Z"/><ellipse cx="32" cy="19" rx="12" ry="8"/>
+    </> : card === 'gecko' ? <>
+      <path d="M7 26Q32 0 57 26L55 46 32 54 9 46Z" fill="#257c79"/>
+      {[16,48].map(x=><g key={x}><circle cx={x} cy="26" r="12" fill="#70bd97"/><circle cx={x} cy="26" r="8" fill={gold}/><ellipse cx={x} cy="26" rx="3" ry="7"/></g>)}
+      <path d="M13 40Q32 52 51 40Q32 58 13 40Z"/><circle fill={ivory} cx="32" cy="24" r="3"/>
+    </> : card === 'carp' ? <>
+      <path d="M7 36Q12 11 43 16L61 4 57 26 62 44 45 36Q14 62 7 36Z" fill="#dc633a"/>
+      <path d="M20 19Q33 33 24 46L39 39Q44 26 33 16Z" fill={ivory}/>
+      <circle cx="15" cy="31" r="4"/><path d="M26 35 45 31 34 45Z" fill={gold}/>
+      <path d="M3 46Q28 62 58 41Q44 66 3 52Z" fill="#408881"/>
+    </> : card === 'wolf' ? <>
+      <path d="M4 3 24 15H40L60 3 55 30 62 43 44 47 32 61 20 47 2 43 9 30Z" fill="#485769"/>
+      <path fill="#a7bec8" d="M10 14 24 22 32 44 40 22 54 14 46 36 53 40 32 54 11 40 18 36Z"/>
+      <path fill="#98452c" d="M12 25 27 31 19 33ZM52 25 37 31 45 33Z"/><path d="M25 44H39L32 52Z"/>
+    </> : card === 'yak' ? <>
+      <path fill="#603d37" d="M7 26 24 14 40 14 57 26 53 54 46 49 44 61 32 53 20 61 18 49 11 54Z"/>
+      <path d="M20 20Q9 20 2 4Q0 27 19 30ZM44 20Q55 20 62 4Q64 27 45 30Z" fill="#a56e43"/>
+      <ellipse cx="32" cy="43" rx="15" ry="10" fill="#cc946e"/>
+      <path fill={gold} d="M15 28 26 31 17 34ZM49 28 38 31 47 34ZM29 51H35L40 60H24Z"/><circle cx="26" cy="41" r="3"/><circle cx="38" cy="41" r="3"/>
+    </> : card === 'kite' ? <>
+      <path fill="#9b3e65" d="M32 2 61 21 32 51 3 21Z"/><path fill="#dd6952" d="M32 2V21H3ZM61 21H32V51Z"/>
+      <path d="M32 50Q45 51 45 58T28 60" stroke="#8d3860" strokeWidth="3" fill="none"/>
+      <path fill={gold} d="M32 9 42 22 32 36 22 22Z"/>
+    </> : card === 'monk' ? <>
+      <circle cx="32" cy="25" r="21" fill="#df9656"/><circle cx="32" cy="25" r="16" fill="#ffdfac"/>
+      <path d="M20 24Q24 28 28 24M36 24Q40 28 44 24" stroke={dark} strokeWidth="3" fill="none"/>
+      <path fill="#b6405d" d="M32 60Q10 61 3 37L22 44 32 32 42 44 61 37Q54 61 32 60Z"/>
+      <path fill="#f99791" d="M32 32 43 46 32 58 21 46Z"/>
+    </> : card === 'mortar' ? <>
+      <path d="M5 51H58V60H5Z" fill="#764334"/><path d="M13 39 41 8 58 25 27 51Z" fill="#405368"/>
+      <path d="M35 11 41 4 62 25 55 32Z" fill="#a24937"/><circle cx="22" cy="45" r="13" fill="#b17c4a"/><circle cx="22" cy="45" r="6"/>
+      <circle cx="18" cy="14" r="7"/>
+    </> : card === 'shrine' || card === 'lodge' ? <>
+      <path fill="#92543d" d="M9 55H55V60H9ZM15 54V26H49V54H41V33H23V54Z"/>
+      <path fill={card==='lodge'?'#347667':'#b64b35'} d="M2 26 32 4 62 26 56 31H8ZM6 42 32 26 58 42H49L32 34 15 42Z"/>
+      {card==='shrine'?<><circle cx="32" cy="22" r="8" fill={gold}/><path d="M28 38H36L40 50H24Z" fill="#cc8032"/></>:
+        <path fill="#63a254" d="M3 56 1 17 11 38 18 30 11 56ZM53 56 46 28 56 40 63 19 60 56Z"/>}
+    </> : card === 'bolt' || card === 'flurry' || card === 'spring' ? <>
+      <path d="M32 1 58 15 61 44 32 63 3 44 6 15Z" fill={card==='bolt'?'#37385d':card==='spring'?'#176c58':'#376699'}/>
+      {card==='bolt'?<path fill={gold} d="M34 6 13 36 29 34 23 57 51 25 34 27 43 6Z"/>:
+        card==='spring'?<path fill="#88e9b8" d="M29 54V38Q11 38 10 19Q26 17 32 31Q34 14 54 12Q52 34 36 38V54Z"/>:
+        <g stroke="#b6f4ff" strokeWidth="4">{[0,60,120].map(angle=><path key={angle} transform={'rotate('+angle+' 32 32)'} d="M32 9V55M24 15 32 22 40 15M24 49 32 42 40 49" fill="none"/>)}</g>}
+    </> : card === 'light' ? <>
       <path fill={gold} d="M30 1h4v12h-4zm-1 43h6l3 15-6 4-6-4z"/>
       <ellipse cx="32" cy="28" rx="23" ry="20" fill="#eb6543"/>
       <ellipse cx="32" cy="28" rx="13" ry="20" fill="#ffa246"/>
