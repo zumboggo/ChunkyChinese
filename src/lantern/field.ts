@@ -129,7 +129,7 @@ export function legal(b: Battle, side: Side, staged: Move[] = []): Move[] {
       if (!held.some(p => p.row === row && p.lane === lane)) free.push({row,lane})
     }
   }
-  return hand.flatMap(card => {
+  return hand.flatMap<Move>(card => {
     if (cards[card].cost > left || staged.some(m => m.card === card)) return []
     // Spells target a piece already on the field, never a pending deployment.
     if (isSpell(card)) return b.pieces.filter(p=>

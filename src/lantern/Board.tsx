@@ -66,7 +66,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
   const needed = 3 - progress.reviews%3
   const timeline = forecast && !frame && !end ? resolve(b,orders,levels) : []
   const index = step ?? timeline.length-1
-  const future = timeline[index]
+  const future = timeline.at(index)
   const final = timeline.at(-1)
   const marks = (frame??future)?.hits??[]
   const shown = frame ?? future ?? b

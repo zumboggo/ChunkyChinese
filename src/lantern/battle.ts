@@ -62,7 +62,7 @@ export function resolve(b: Battle, moves: Move[], levels: Card[]): Frame[] {
   }
   const first=b.first??'you'
   const orders={you:moves,rival:b.intent}
-  const sequence=[first,other(first)]
+  const sequence: Side[]=[first,other(first)]
   const incoming=sequence.flatMap(side=>orders[side].filter(m=>!isSpell(m.card)).map(m=>deployment(b,m,side,levels)))
   field.pieces.push(...incoming)
   snap('Deploy')
