@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
-  isSpell, stats, isBuilding, opponent, rank, resolve, rivalLevels, type Rival, cards, coordinate, deployment, front, gateHealth, lanes, legal, lit, maxTurns, remaining, result,
+  isSpell, isBuilding, opponent, rank, resolve, rivalLevels, type Rival, cards, coordinate, deployment, front, gateHealth, lanes, legal, lit, maxTurns, remaining, result,
   sameTile, skill, supply, type Card, type Frame, type Move, type Piece, type Tile,
 } from './battle'
 import { CardFace, Details, Mark } from './CardFace'
-import { Emblem } from './Emblem'
+import { factionOf, factions, linked } from './factions'
+import { Crest, Emblem, Icon } from './Emblem'
 import { firstWinPrize, turns, type Progress } from './session'
 import { keys } from './study'
 import type { HotkeySettings } from '../types'
@@ -22,8 +23,8 @@ function Token({ piece, preview }: { piece: Piece; preview: boolean }) {
   return <span aria-hidden="true" className={['lp-token','lp-'+side,preview?'is-order':'',isBuilding(card)?'is-fixed':''].join(' ')}
     style={{ left: (10 + 20*lane)+'%', top: (12.5 + (3-row)*25)+'%' }}>
     <Emblem card={card}/><b>{power}</b>
-    {(piece.frozen || piece.status) && <small className="lp-mark">
-      {piece.frozen?'❄':''}{piece.status==='growth'?'+1':piece.status==='poison'?'−1':''}
+    {(piece.frozen || piece.status || piece.swift) && <small className="lp-mark">
+      {piece.swift?'»':''}{piece.frozen?'❄':''}{piece.status==='growth'?'+1':piece.status==='poison'?'−1':''}
     </small>}
   </span>
 }
@@ -75,6 +76,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
     ...orders.filter(m=>!isSpell(m.card)).map(m => deployment(b,m,'you',levels)),
   ]
   const pieces = [...shown.pieces,...plans]
+  const paired=linked(card,b,orders,'you')
   const placed = orders.find(m => m.card===card)
   const preview = placed && !isSpell(card) ? deployment(b,placed,'you',levels) : undefined
   const forced = !orders.length && !options.length
@@ -174,6 +176,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
       </div>
       {explainLight && <p className="lp-light-note">A courier placed in {lanes[light]} gains 1 HP. Buildings get no bonus. {turn<maxTurns?'Next lane · '+lanes[lit(turn+1)]:''}</p>}
       <div className="lp-river" aria-label="Five bridges">
+        <div className="lp-ranks" aria-hidden="true">{[4,3,2,1].map(r=><b key={r}>{r}</b>)}</div>
         <div className="lp-stream" aria-hidden="true">{lanes.map(l=><i key={l}/>)}</div>
         <div className="lp-tiles">
           {tiles.map(t=>{
@@ -197,7 +200,6 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
                 else if (target) place(target)
                 else if (piece) inspect({card:piece.card,hp:piece.power,rival:piece.side==='rival',status:piece.status})
               }}>
-              {t.lane===0 && <small>{t.row+1}</small>}
               {target && !isSpell(card) && <i/>}
               {(enemySpell || cast) && <span className="lp-cast" aria-hidden="true">
                 {enemySpell && <b className="lp-rival">✦</b>}{cast && <b className="lp-you">✦</b>}
@@ -228,37 +230,40 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
         <button onClick={()=>rematch(rival)} disabled={busy}>Replay {opponent(b).name}</button>
       </section> : <>
         <div className="lp-lamp-line">
-          <span>Lit lane {lanes[light]} · +1 HP to new couriers</span>
-          {turn<maxTurns && <small>Next · {lanes[lit(turn+1)]}</small>}
+          <span><Emblem card="light"/> Lit {lanes[light]} · +1 HP to couriers</span>
+          {turn<maxTurns && <small>Next {lanes[lit(turn+1)]}</small>}
+          <small className="lp-intent">{b.intent.length?'Rival · '+b.intent.map(coordinate).join(' + '):'Rival passes'}</small>
         </div>
         <div className="lp-plan">
           <span>{orders.length ? orders.map(coordinate).join(' · ')+' queued' :
             !options.length?'March without placing a card':free.length?isSpell(card)?'Tap a marked piece':'Tap a glowing space':isSpell(card)?'No spell target':'Choose an affordable card'}</span>
           {(orders.length>0 || forced) && <button onClick={startForecast} disabled={busy}>Preview</button>}
           {orders.length>0 && <button disabled={busy} onClick={()=>undo(orders.at(-1)!)}>↶ Undo</button>}
-          {!orders.length && !forced && <small>{b.intent.length?'Rival · '+b.intent.map(m=>(isSpell(m.card)?cards[m.card].name+' ':'')+coordinate(m)).join(' + '):'Rival passes'}</small>}
+          {!orders.length && b.intent.some(m=>isSpell(m.card)) && <small>
+            {b.intent.filter(m=>isSpell(m.card)).map(m=>cards[m.card].name+' '+coordinate(m)).join(' · ')}
+          </small>}
         </div>
         <div className="lp-hand" role="group" aria-label="Your hand">
           {hand.map(c=><CardFace key={c} card={c} levels={levels} disabled={busy}
-            selected={c===card} placed={orders.some(m=>m.card===c)} blocked={!options.some(m=>m.card===c)}
+            linked={linked(c,b,orders,'you')} selected={c===card} placed={orders.some(m=>m.card===c)} blocked={!options.some(m=>m.card===c)}
             choose={()=>{ if (selected===c) inspect({card:c}); else choose(c) }}/>)}
         </div>
-        <div className="lp-draw">
-          <button disabled={!canDiscard} onClick={()=>discard(card)} aria-label={b.discarded?'Discard used':'Discard '+cards[card].name+', draw '+cards[b.deck[4]].name+' for free'}>
-            {b.discarded?'✓ Discard used':'↻ Discard '+short(card)}
+        <div className="lp-selection">
+          <button className="lp-hint" onClick={()=>inspect({card})} aria-label={'Inspect '+cards[card].name}>
+            <strong>{cards[card].name} {rank(card,levels)} · <Crest id={factionOf[card]} label/></strong>
+            <small>{hint}</small>
+            {paired && <small className="lp-linked">{placed?'Paired':'Pair ready'} · {factions[factionOf[card]].effect}</small>}
           </button>
-          <small aria-live="polite">{b.discarded?'Drew '+cards[b.discarded.into].name:
-            placed?'Undo placement first':'Draw '+cards[b.deck[4]].name+' · Free'}</small>
+          <button className="lp-draw" disabled={!canDiscard} onClick={()=>discard(card)} aria-label={b.discarded?'Discard used':'Discard '+cards[card].name+', draw '+cards[b.deck[4]].name+' for free'}>
+            <span><Icon kind="draw"/> {b.discarded?'Discard used':'Discard '+short(card)}</span>
+            <small aria-live="polite">{b.discarded?'Drew '+short(b.discarded.into):
+              placed?'Undo first':'Draw '+short(b.deck[4])+' · Free'}</small>
+          </button>
         </div>
-        <button className="lp-hint" onClick={()=>inspect({card})} aria-label={'Inspect '+cards[card].name}>
-          <span><strong>{cards[card].name} {rank(card,levels)} · {stats(card,levels)}</strong>
-            <small>{hint}</small></span>
-          <b aria-hidden="true">ⓘ</b>
-        </button>
         <div className="lp-actions">
           <button className="lp-primary" onClick={confirm} disabled={busy || (!!available && !orders.length && !forced)}>
-            {!available?'Review '+needed+(needed===1?' word':' words')+' to play':forced?'March only':
-              !orders.length?'Place a card above':'March · '+orders.length+(orders.length===1?' card':' cards')}
+            <Icon kind="pin"/> {!available?'Review '+needed+(needed===1?' word':' words')+' to play':forced?'March only':
+              !orders.length?'Place a card':'March · '+orders.length+(orders.length===1?' card':' cards')}
           </button>
           {!!available && <button disabled={busy} onClick={study}>Review more</button>}
         </div>

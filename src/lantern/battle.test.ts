@@ -39,9 +39,9 @@ describe('the five bridges', () => {
     expect(defended.pieces).toContainEqual(tower)
     expect(defended.pieces.find(p => p.card === 'panda')).toMatchObject({ side:'you',row:1,power:1 })
     const race = end(b,play('hare',4))
-    // The Fox now flanks the Watchtower on its second step, sparing the gate.
-    expect(race.you).toBe(4)
-    expect(race.pieces.map(p => [p.card,p.row,p.power])).toEqual([['ox',3,2],['hare',2,6]])
+    // The gate is directly ahead on step two. The Fox leaves the tower alone.
+    expect(race.you).toBe(1)
+    expect(race.pieces.map(p => [p.card,p.row,p.power])).toEqual([['tower',0,3],['ox',3,2],['hare',2,6]])
     expect(end({ ...b, ...race, intent:[] }).rival).toBe(0)
     expect(b.pieces[2].power).toBe(4)
   })

@@ -5,10 +5,10 @@
   --gold: #ffcf78;
   --paper: #fff4d9;
   --muted: #aed0c9;
-  --line: #ffffff23;
+  --line: #daa95a62;
   min-height: 100dvh;
   color: var(--paper);
-  background: radial-gradient(ellipse at 50% 12%, #205457, #113138 55%, #0a202b);
+  background: #031626;
   font: 15px/1.32 system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -27,86 +27,150 @@
   background: linear-gradient(#ffdc91,#ffbe5c); border: none; color: #3f3019;
   font-size: 16px; min-height: 48px; font-weight: 760; flex: 1; box-shadow: inset 0 -3px #ba6e383d;
 }
-.lp-app .lp-primary:disabled { background: #2b5156; color: #d0e5df; opacity: 1; box-shadow: none }
-.lp-shell { width: min(100%, 508px); margin: 0 auto; padding: max(8px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom)); }
+
+.lp-app .lp-primary:disabled { opacity:1; color:#543918; background:linear-gradient(#ffe19c,#e7aa4f); box-shadow:inset 0 0 0 2px #ffdd9c }
+.lp-shell {
+  width:min(100%,500px); min-height:100dvh; margin:auto; padding:0 11px max(40px,env(safe-area-inset-bottom));
+  background:url('./art/river.webp') top center / 100% 100% no-repeat #031b2c;
+  container-type:inline-size; position:relative;
+}
+.lp-shell:has(.lp-deck,.lp-rules,.lp-route) { background-size:100% auto; padding-bottom:56px }
+.lp-shell:has(.lp-deck,.lp-rules,.lp-route)::before { content:''; position:absolute; pointer-events:none; inset:140cqw 0 0; background:linear-gradient(transparent,#021c2d 35cqw) }
+.lp-deck,.lp-route,.lp-rules,.lp-shell footer { position:relative }
+.lp-icon { width:1.18em; height:1.18em; flex:none; vertical-align:-.19em }
+.lp-crest { font-weight:750; display:inline-flex; gap:4px; align-items:center; color:var(--badge-light); vertical-align:middle }
+.lp-gear { --badge:#875310; --badge-light:#ffcc73 }
+.lp-neutral { --badge:#9b4331; --badge-light:#ffdcb5 }
+.lp-frost { --badge:#1d5983; --badge-light:#a4dbff }
+.lp-wind { --badge:#0b7159; --badge-light:#8deadd }
+.lp-reed { --badge:#467021; --badge-light:#c6ed8d }
+.lp-emblem { display:block; width:23px; flex:none; pointer-events:none }
+.lp-painting { position:relative; overflow:hidden; aspect-ratio:1; border-radius:inherit }
+.lp-atlas { position:absolute; inset:-2%; background-size:400% 300%; background-repeat:no-repeat }
+.lp-atlas.a0 { background-image:url('./art/dawn.webp') }
+.lp-atlas.a1 { background-image:url('./art/wild.webp') }
+.lp-atlas.a2 { background-image:url('./art/spirit.webp') }
+
+/* The painted gate stays proportional to the width of the play area. */
 .lp-title,.lp-wallet,.lp-caption,.lp-gate,.lp-actions,.lp-app footer,.lp-wallet div,.lp-budget {
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
 }
-.lp-title { padding-bottom: 4px }
-.lp-title button,.lp-app footer button { padding: 6px; border: 0; background: none; color: var(--muted) }
-.lp-title button { min-width: 56px }
-.lp-title small { color:var(--jade); font-weight:650; font-size:12px; min-width:56px }
-.lp-wallet { min-height: 36px; padding: 2px 13px; background: #061d294d; border-radius: 12px; font-size: 14px; font-variant-numeric: tabular-nums }
-.lp-wallet strong { color: var(--jade) }
-.lp-wallet > span,.lp-budget { color: var(--gold); font-weight: 700 }
-.lp-wallet div { gap: 0 }
-.lp-wallet small { margin-left: 5px; color: var(--muted) }
-.lp-wallet span:not(.on) .lp-emblem { opacity: .47; filter: grayscale(1) }
-.lp-emblem { display: block; width: 23px; height: auto; flex-shrink: 0; overflow: visible; pointer-events: none }
-.lp-caption { min-height: 36px; font-size: 12px; color: var(--muted); font-weight: 600 }
-.lp-caption strong { color: var(--coral); text-align: center }
-.lp-budget { gap: 4px; white-space: nowrap; color: #9bd6ff }
-.lp-field { padding: 0 9px; border-radius: 19px; border: 1px solid #8cc7b344; background: #0b2831; box-shadow: 0 7px 20px #00101738 }
-.lp-gate { min-height: 29px; font-weight: 700; font-size: 12px; gap: 9px; padding: 0 5px }
+
+.lp-title { position:relative; height:21.7cqw; padding:4cqw 0 0 }
+.lp-title h1 { font:bold 6.45cqw/1 Georgia,serif; color:#ffcf76; text-shadow:0 2px 3px #000; position:absolute; width:56%; left:22%; text-align:center; white-space:nowrap; letter-spacing:-.035em }
+.lp-title button,.lp-title>small { border:1px solid #dfbd7e94; padding:4px 7px; min-height:34px; font-size:clamp(11px,3.25cqw,15px); border-radius:24px; background:#071e2ce8; color:var(--paper); box-shadow:inset 0 0 0 1.5px #f8cc7525; gap:4px }
+.lp-title button:enabled:hover { background:#224658 }
+.lp-wallet,.lp-goal { margin:0 5px; padding:0 14px; border:1px solid #e4ba7470; background:#041a27ed; font-weight:650; font-variant-numeric:tabular-nums }
+.lp-wallet { height:36px; border-bottom:0; border-radius:15px 15px 0 0; font-size:15px }
+.lp-wallet strong { color:var(--jade); flex:1; text-align:center; border-inline:1px solid #ffe3a373 }
+.lp-wallet>span { color:var(--gold); text-align:right }
+.lp-wallet>div,.lp-wallet>span { width:30% }
+.lp-wallet div { gap:2px; justify-content:flex-start }
+.lp-wallet small { margin-left:3px; font-size:13px }
+.lp-wallet span:not(.on) .lp-emblem { filter:grayscale(1); opacity:.42 }
+.lp-wallet .on { filter:drop-shadow(0 0 4px #eb8a25a6) }
+.lp-wallet .lp-emblem { width:min(5.3cqw,21px) }
+.lp-goal,.lp-lamp-line { display:flex; align-items:center; gap:6px; justify-content:space-between }
+.lp-goal { border-radius:0 0 15px 15px; border-top:1px solid #fff3; min-height:25px; color:#f3ead5; font-size:12px }
+.lp-goal progress { flex:1; width:0; max-width:120px; height:6px; accent-color:var(--jade); appearance:none; border:0; background:#112b32; border-radius:6px; overflow:hidden }
+.lp-goal progress::-webkit-progress-bar { background:#112b32 }
+.lp-goal progress::-webkit-progress-value { background:var(--jade) }
+.lp-goal progress::-moz-progress-bar { background:var(--jade) }
+
+.lp-caption,.lp-initiative { font-weight:650; font-size:13px; min-height:30px }
+.lp-caption { margin-top:3px; padding-right:7px }
+.lp-caption>span:first-child { border:1px solid #fde5ae5c; background:#0b2737; padding:4px 13px; border-radius:20px; font:700 15px Georgia,serif }
+.lp-budget { color:#a1dafa; white-space:nowrap }
+.lp-initiative { margin:1px 0 4px; color:#e6f5e1; font-size:12px }
+.lp-app .lp-initiative button { border-radius:24px; color:#ffdb89; border-color:#e1ad58; min-height:32px; padding:4px 12px; font-size:13px; box-shadow:inset 0 0 0 2px #db9d4b38; background:#0c2835 }
+
+/* Five lanes, four rows. Leave room for coordinates outside the tap targets. */
+.lp-field { padding:0 10px 0 21px; margin-inline:-6px; position:relative; border-radius:19px; background:linear-gradient(135deg,#0b2434,#021725 60%,#0b2130); border:1.5px solid #e9b760; box-shadow:inset 0 0 0 2px #08212f,inset 0 0 0 3px #b0803f8c,0 4px 9px #00111a70 }
+.lp-gate { min-height:32px; font-weight:700; font-size:13px; gap:9px; padding-inline:2px }
+.lp-gate span { font:bold clamp(13px,4cqw,18px) Georgia,serif; white-space:nowrap }
 .lp-rival { --team: var(--coral); color: var(--team) }
 .lp-you { --team: var(--jade); color: var(--team) }
 .lp-gate div { display: flex; gap: 3px; flex: 1; max-width: 230px }
 .lp-gate i { height: 7px; flex: 1; background: #ffffff20; border-radius: 2px }
 .lp-gate i.full { background: var(--team) }
 .lp-columns,.lp-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px }
-.lp-columns { padding-bottom:4px; font-size:12px; font-weight:750; color:var(--muted) }
-.lp-columns span { display:flex; gap:2px; height:23px; align-items:center; justify-content:center }
-.lp-columns .is-lit { background:#ffce7340; color:var(--gold); border-radius:6px }
-.lp-columns .lp-emblem { width:16px }
-.lp-river { height:clamp(202px,29svh,274px); position:relative; isolation:isolate }
-.lp-tiles { position:absolute; inset:0; grid-template-rows:1fr 1fr 6px 1fr 1fr }
-.lp-tiles button { position:relative; min-height:0; padding:0; border-radius:7px; border:none; box-shadow:inset 0 -2px #001c2638 }
-.lp-tiles .far { background:linear-gradient(155deg,#484d4f,#353e43) }
-.lp-tiles .near { background:linear-gradient(155deg,#254c50,#1c4044) }
+
+.lp-gate i.full { box-shadow:inset 0 1px 1px #fffa,0 0 4px #ffffff1a }
+.lp-columns { font:bold 16px Georgia,serif; color:#ffecc9; padding-bottom:4px }
+.lp-columns span { display:grid; place-items:center }
+.lp-columns .lp-emblem,.lp-lamp-line .lp-emblem { width:16px; filter:drop-shadow(0 0 4px #ff992176) }
+.lp-columns button.is-lit { padding:0; min-height:26px; font-size:13px; border:1px solid #ffce73; background:linear-gradient(140deg,#805421,#493818); box-shadow:0 0 10px #ffc25438; color:#ffe690; border-radius:7px }
+.lp-river { height:clamp(196px,27svh,283px); position:relative; isolation:isolate }
+.lp-ranks { position:absolute; inset:0 auto 0 -17px; display:grid; width:15px; grid-template-rows:repeat(4,1fr); place-items:center; font:bold 15px Georgia,serif }
+.lp-tiles { position:absolute; inset:0; grid-template-rows:1fr 1fr 10px 1fr 1fr }
+.lp-tiles button { position:relative; min-height:0; padding:0; border-radius:7px; border:1px solid #dbefff33; box-shadow:inset 0 1px 1px #fff2,inset 0 -2px #091b2b67,0 2px 4px #0007 }
+.lp-tiles .far { background:linear-gradient(150deg,#37495c,#243549) }
+.lp-tiles .near { background:linear-gradient(150deg,#22544e,#133a39) }
 .lp-tiles button:disabled { opacity:1; cursor:default }
 .lp-tiles button:nth-child(n+11):nth-child(-n+15) { grid-row:4 }
 .lp-tiles button:nth-child(n+16) { grid-row:5 }
-.lp-tiles button.open { box-shadow:inset 0 0 0 1.5px #91e3bc99; background:linear-gradient(130deg,#295e58,#28605a) }
-.lp-tiles button.open:enabled:hover,.lp-tiles button.aim { box-shadow:inset 0 0 0 2px var(--gold); background:#447963 }
-.lp-tiles button i { width:8px; height:8px; border-radius:50%; background:var(--jade); box-shadow:0 0 14px #67f3b9 }
-.lp-tiles button small { position:absolute; top:2px; left:4px; font-size:10px; color:#adc7bf }
-.lp-stream { position:absolute; top:calc(50% - 7px); width:100%; height:14px; display:flex; justify-content:space-around; background:repeating-radial-gradient(ellipse 24px 10px at 60% 130%,#235561 0 3px,#39717a 4px,#235561 5px 8px) }
-.lp-stream i { width:11%; background:repeating-linear-gradient(#926743 0 3px,#684a34 3px 5px); box-shadow:inset 3px 0 #c19968,inset -3px 0 #c19968 }
-.lp-token {
-  position: absolute; height: min(17%,51px); pointer-events:none; aspect-ratio: 1; transform: translate(-50%,-50%);
-  border: 2px solid var(--team); background: #fce9c7; box-shadow: 0 3px 5px #041d2599;
-  border-radius: 50%; z-index: 1; transition: top .42s ease-in-out;
-}
-.lp-token.is-order { outline: 1.5px dashed var(--team); outline-offset: 2px }
-.lp-token.is-fixed { border-radius: 8px }
-.lp-token .lp-emblem { width: 100%; height: 100% }
-.lp-token b { position: absolute; bottom: -3px; right: -6px; width: 20px; text-align: center; border-radius: 50%; font: 800 13px/20px system-ui; color: #132c2f; background: var(--team); box-shadow: 0 1px 3px #0004 }
+
+.lp-tiles button.open { border-color:#8be2b890; background:radial-gradient(ellipse,#266653,#134639); box-shadow:inset 0 1px 1px #fff3,0 2px 3px #0005 }
+.lp-tiles button.open:enabled:hover,.lp-tiles button.aim { box-shadow:inset 0 0 0 2px var(--gold); background-color:#447963 }
+.lp-tiles button i { width:9px; height:9px; border-radius:50%; background:#afffbc; box-shadow:0 0 4px #aaff97,0 0 12px #95ff72 }
+.lp-stream { position:absolute; top:calc(50% - 9px); width:100%; height:18px; display:flex; justify-content:space-around; align-items:center; background:repeating-radial-gradient(ellipse 15px 4px at 52% 130%,#14627d 0 2px,#239caa 3px,#043853 4px 7px); box-shadow:inset 0 3px 5px #020c25ab,inset 0 -3px 4px #01192e99 }
+.lp-stream i { width:45%; max-width:10%; height:15px; background:repeating-linear-gradient(0deg,#e5b782 0 1px,#945427 2px 3px,#55361d 4px 5px); border-inline:4px ridge #f1ad57; box-shadow:0 2px 3px #000 }
+.lp-token { position:absolute; height:min(19%,55px,14cqw); pointer-events:none; aspect-ratio:1; transform:translate(-50%,-50%); border:2px solid var(--team); background:#fff5d5; box-shadow:0 0 0 1px #ffc767,0 3px 6px #0009; border-radius:50%; z-index:1 }
+.lp-token.is-order { outline:1.5px dashed var(--team); outline-offset:2px }
+.lp-token.is-fixed { border-radius:27% }
+.lp-token .lp-emblem { width:100%; height:100% }
+.lp-token b { position:absolute; bottom:-3px; right:-6px; width:21px; text-align:center; border-radius:50%; font:800 14px/20px system-ui; color:#162025; background:var(--team); box-shadow:0 0 0 1.5px #2d1d15,0 2px 3px #0004 }
+/* A gold column is the deployment bonus. Green dots show legal spaces. */
+.lp-tiles button.sunlit { background-image:linear-gradient(140deg,#ffbf5040,#ffca6121) }
+.lp-tiles button.sunlit.open { background:#455c45; box-shadow:inset 0 0 0 1.5px var(--gold) }
+.lp-tiles .sunlit i { background:var(--gold); box-shadow:0 0 12px #ffc764 }
+.lp-app .lp-light-note { margin:3px 0 8px; color:var(--gold); font-size:12px; text-align:center }
+
+.lp-lamp-line { min-height:33px; font-size:clamp(11px,3.15cqw,14px); font-weight:700; color:var(--gold); border-bottom:1px solid #ffc86b6b }
+.lp-lamp-line span { display:flex; align-items:center; gap:4px }
+.lp-lamp-line small { color:var(--paper); font-size:inherit }
+.lp-lamp-line .lp-intent { color:var(--coral); text-align:right }
 .lp-plan { display:flex; align-items:center; justify-content:space-between; min-height:37px; color:var(--jade); font-size:13px; font-weight:650; margin-bottom:3px }
 .lp-plan small { color:var(--coral); font-size:12px; text-align:right }
 .lp-plan button { color:var(--gold); font-size:13px; min-height:34px; padding:5px 9px; background:none; border:0 }
-.lp-app .lp-hint { margin-top:6px; display:flex; justify-content:space-between; width:100%; min-height:52px; padding:4px 6px; text-align:left; line-height:1.4; border:none; background:transparent }
-.lp-hint strong { color:var(--paper); font-size:13px }
-.lp-hint small,.lp-app footer small { display:block; font-size:12px; color:var(--muted); font-weight:450 }
-.lp-hint b { font-size:20px; color:var(--jade) }
-.lp-hand { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px }
+
+.lp-plan { color:#e5f4dc; font-size:15px }
+.lp-hand { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:5px }
 .lp-hand .lp-card {
-  position:relative; flex-direction:column; padding:4px 3px 5px; gap:1px; isolation:isolate;
-  background:linear-gradient(132deg,#fff6da,#e1bd8d); color:#3d3229;
-  border:2px solid #ba905b; box-shadow:0 3px 0 #081f2a,inset 0 0 0 1px #fff3cf; border-radius:10px;
+  position:relative; display:flex; flex-direction:column; padding:2px 2px 4px; gap:1px;
+  background:linear-gradient(130deg,#fff9de,#ffeac7 80%,#ecc381); color:#241c16;
+  border:2px solid #cb994d; box-shadow:0 3px 5px #001620,inset 0 0 0 1px #fff9c1; border-radius:11px;
 }
-.lp-card[aria-pressed=true] { outline:2px solid var(--jade); outline-offset:1px; transform:translateY(-3px) }
-.lp-card.blocked { filter:saturate(.54); background:linear-gradient(125deg,#dddccc,#c4b396); border-color:#a29684 }
-.lp-card.placed .lp-portrait { opacity:.6 }
+.lp-card[aria-pressed=true] { outline:2px solid #ffec9a; outline-offset:1px; transform:translateY(-2px); box-shadow:0 0 16px #ffb42f,0 0 3px 2px #ffb822!important }
+.lp-card.blocked { filter:saturate(.42); background:#eadac6; border-color:#b39a7a }
+.lp-card.placed .lp-portrait { opacity:.55 }
 .lp-card small { position:absolute; top:30%; background:#175443; width:100%; color:white; font-size:11px; padding:4px }
-.lp-portrait { display:grid; place-items:center; width:100%; border-radius:5px 5px 48% 48%; background:radial-gradient(circle,#ffebbb 25%,transparent 26%),linear-gradient(160deg,#588e82,#c7bd86); overflow:hidden }
-.lp-card .lp-emblem { height:clamp(42px,6.7svh,66px); width:78%; margin-left:9%; filter:drop-shadow(0 2px 1px #3b242041) }
-.lp-price { position:absolute; top:-4px; left:-4px; z-index:1; border-radius:50%; border:2px solid #bdeaff; width:24px; height:24px; font:800 14px/20px system-ui; background:linear-gradient(#2874a7,#124867); color:white; box-shadow:0 2px 3px #09283955 }
-.lp-card strong { font:bold 15px/1.25 Georgia,serif; white-space:nowrap }
-.lp-card-stats { display:flex; width:100%; justify-content:space-around; font-size:14px; font-weight:800 }
+.lp-portrait { display:grid; place-items:center; width:100%; height:min(16cqw,7.8svh); border-radius:7px; overflow:hidden; position:relative; border-bottom:1px solid #a88048 }
+.lp-card .lp-emblem { position:absolute; top:50%; transform:translateY(-49%); width:100%; border-radius:0 }
+.lp-price { position:absolute; top:-5px; left:-4px; z-index:1; border-radius:50%; border:2px solid #fff1c6; width:25px; height:25px; font:800 15px/21px system-ui; background:linear-gradient(#3879bd,#11406f); color:white; box-shadow:0 0 0 1px #795323,0 1px 3px #0006 }
+.lp-seal { position:absolute; right:0; top:calc(min(16cqw,7.8svh) - 14px); border:1px solid #a16a29; border-radius:50%; background:#fff0cc; width:19px; height:19px; display:grid; place-items:center; font-size:11px; box-shadow:0 1px 2px #0005 }
+.lp-seal .lp-crest,.lp-ability .lp-crest { color:var(--badge) }
+.lp-seal.ready { box-shadow:0 0 0 2px #ffcf63,0 0 10px 3px #ffb937 }
+.lp-card strong { font:bold min(4cqw,17px)/1.22 Georgia,serif; white-space:nowrap }
+.lp-card-stats { display:flex; width:100%; justify-content:space-around; font-size:15px; font-weight:800 }
 .lp-card-stats span,.lp-attributes b { display:flex; align-items:center; justify-content:center; gap:2px }
 .lp-card-stats span:first-child { color:#9b321e }
 .lp-card-stats span:last-child { color:#18564e }
-.lp-actions { margin-top:4px; gap:8px }
+
+.lp-selection { display:grid; grid-template-columns:minmax(0,1fr) 33%; gap:7px; margin:10px 0 8px }
+.lp-selection button { border-color:#c9964b; box-shadow:inset 0 0 0 2px #ebc0621b; border-radius:11px; background:#102838; color:#fff5e5; flex-direction:column; font-size:13px; line-height:1.24 }
+.lp-selection .lp-hint { padding:6px 9px; align-items:start; text-align:left }
+.lp-selection small { font-weight:500; font-size:12px }
+.lp-selection small.lp-linked { color:var(--gold) }
+.lp-selection .lp-draw { padding:5px 1px; color:#c3f3c0 }
+.lp-selection .lp-draw small { color:#f2e4bd; font-size:11px }
+.lp-actions { gap:8px }
+.lp-actions button { min-height:46px; background:#122d3e; border-color:#d29f52; color:#fff2dd }
+.lp-actions .lp-primary { font:bold clamp(18px,5cqw,23px) Georgia,serif; gap:6px }
+.lp-app footer { border-top:1px solid #fdd67888; margin-top:10px; min-height:46px; gap:2px; padding:0 4px }
+.lp-app footer button,.lp-app footer small { color:var(--paper); background:none; border:none; padding:3px; font-size:13px; font-weight:650 }
+.lp-app footer small { font-size:12px }
+.lp-app footer .lp-icon { color:var(--gold); width:19px; height:19px; margin-right:2px }
 .lp-shade { position:fixed; z-index:20; inset:0; display:grid; place-items:center; background:#051b23bd; padding:18px; overflow:auto }
 .lp-details { padding:20px; display:grid; gap:13px; width:min(100%,328px); border-radius:22px; border:2px solid #ffe3a6; box-shadow:0 16px 40px #00131788; background:linear-gradient(145deg,#fff3d0,#e7cca5); color:#203533; text-align:center; line-height:1.4 }
 .lp-art { background:radial-gradient(circle,#ffe4a2 26%,transparent 27%),linear-gradient(160deg,#49827c,#bcb983); display:grid; place-items:center; border-radius:12px }
@@ -121,8 +185,6 @@
 .lp-edit button:disabled { cursor:default }
 .lp-deck article.is-out { border-color:var(--jade) }
 .lp-deck article.is-out strong { color:var(--jade) }
-.lp-app footer { margin-top: 5px; border-top: 1px solid var(--line); min-height: 43px }
-.lp-app footer button { font-size: 13px; color: var(--jade) }
 .lp-result { display: grid; gap: 14px; text-align: center; padding: 24px 0 }
 .lp-result h2,.lp-deck h2,.lp-rules h2 { color: var(--gold) }
 .lp-rules,.lp-deck,.lp-review { padding: 20px 2px; display: grid; gap: 13px; line-height: 1.5 }
@@ -152,47 +214,6 @@
 .lp-directions { display: flex; justify-content: space-around; font-weight: 600; font-size: 14px }
 .lp-directions small { display: block; color: var(--muted) }
 .lp-review .lp-actions button { flex: 1 }
-@media (max-height: 740px), (max-width: 360px) {
-  .lp-shell { padding: 4px 9px 6px }
-  .lp-title { padding: 0 }
-  .lp-wallet,.lp-caption { min-height: 34px }
-  .lp-river { height: max(192px,29svh) }
-  .lp-gate { min-height: 28px }
-  .lp-app .lp-primary { font-size: 14px }
-  .lp-caption { font-size: 11px }
-  .lp-card .lp-emblem { height: 37px }
-  .lp-card strong { font-size: 13px }
-  .lp-plan { font-size:12px; min-height:32px }
-  .lp-app .lp-hint { min-height:44px }
-  .lp-hint strong { font-size:12px }
-  .lp-plan small { font-size:11px }
-  .lp-hand { gap: 5px }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lp-app * { transition: none }
-}
-
-/* A gold column is the deployment bonus. Green dots show legal spaces. */
-.lp-tiles button.sunlit { background-image:linear-gradient(140deg,#ffbf5040,#ffca6121) }
-.lp-tiles button.sunlit.open { background:#455c45; box-shadow:inset 0 0 0 1.5px var(--gold) }
-.lp-tiles .sunlit i { background:var(--gold); box-shadow:0 0 12px #ffc764 }
-.lp-columns button.is-lit { padding:0; min-height:27px; gap:1px; font-size:12px; border:1px solid #ffce7366 }
-.lp-columns span { height:27px }
-.lp-columns .lp-emblem { width:15px }
-.lp-app .lp-light-note { margin:3px 0 8px; color:var(--gold); font-size:12px; text-align:center }
-.lp-lamp-line,.lp-draw,.lp-goal { display:flex; align-items:center; gap:6px; justify-content:space-between; font-size:12px }
-.lp-lamp-line { color:var(--gold); margin-top:6px; font-weight:620 }
-.lp-lamp-line small,.lp-draw small { color:var(--muted); font-size:12px }
-.lp-draw { margin-top:8px }
-.lp-draw button { min-height:36px; padding:5px 9px; font-size:13px; color:var(--jade); border-color:#96dec344 }
-.lp-goal { padding:6px 10px 0; color:var(--muted) }
-.lp-goal progress { flex:1; width:0; max-width:120px; height:6px; accent-color:var(--jade); appearance:none; border:0; background:#112b32; border-radius:6px; overflow:hidden }
-.lp-goal progress::-webkit-progress-bar { background:#112b32 }
-.lp-goal progress::-webkit-progress-value { background:var(--jade) }
-.lp-goal progress::-moz-progress-bar { background:var(--jade) }
-.lp-app footer .lp-packs { color:var(--gold) }
-.lp-app .lp-rival-pick { justify-content:space-between; text-align:left; font-size:14px; min-height:49px }
-.lp-rival-pick small { font-size:12px; color:var(--muted); text-align:right }
 .lp-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
 .lp-app .lp-tabs button { color:var(--muted) }
 .lp-tabs button[aria-pressed=true],.lp-rival-pick[aria-pressed=true] { color:var(--jade); background:#78d1a718; border-color:var(--jade) }
@@ -211,23 +232,8 @@
 .lp-deck article { grid-template-columns:40px minmax(0,1fr) auto }
 .lp-deck .lp-edit button { min-width:72px }
 .lp-deck .lp-primary { background:var(--gold); color:#392c17 }
-.lp-card strong { font-size:clamp(12px,3.55vw,15px) }
-@media (max-width:370px),(max-height:760px) {
-  .lp-app .lp-river { height:190px }
-  .lp-app .lp-hint { margin-top:1px }
-  .lp-wallet,.lp-caption { min-height:31px }
-  .lp-title { padding:0 }
-  .lp-lamp-line,.lp-lamp-line small,.lp-draw small,.lp-goal { font-size:11px }
-  .lp-plan button { padding:4px 6px }
-  .lp-app footer button { font-size:12px; padding:4px }
-  .lp-card strong { font-size:12px }
-  .lp-deck article { gap:6px }
-}
-
 /* Initiative, spell targets and the challenge trail */
 .lp-initiative,.lp-scrub,.lp-filters { display:flex; align-items:center; justify-content:space-between; gap:5px }
-.lp-initiative { color:var(--jade); font-size:12px; line-height:1.25; margin:-3px 0 4px }
-.lp-app .lp-initiative button { min-height:32px; font-size:12px; padding:4px 8px; color:var(--gold); background:#e2b05211 }
 .lp-token { transition:top .4s ease-in-out,left .4s ease-in-out }
 .lp-token .lp-mark { position:absolute; top:-5px; left:-7px; padding:2px 4px; font:bold 11px/1 system-ui; color:#fff; background:#3d3560; border:1px solid #dcb3fd; border-radius:6px }
 .lp-hand .lp-card.lp-spell { background:linear-gradient(155deg,#fff1ea,#cbc1e6); border-color:#a49ac9 }
@@ -255,12 +261,64 @@
 .lp-app .lp-forecast { padding:12px 0; gap:10px }
 .lp-plan>span,.lp-plan>small { min-width:0; overflow-wrap:anywhere }
 .lp-plan button { flex:none }
-@media (max-width:365px) {
-  .lp-initiative { font-size:11px }
-  .lp-initiative button { padding:3px 5px }
-  .lp-steps button { gap:6px }
-  .lp-gate { font-size:11px; gap:5px }
-  .lp-card strong { font-size:11px }
+
+/* Roster, faction badges and the smaller screens. */
+.lp-deck .lp-faction-guide { padding:11px 8px; display:grid; gap:8px; border:1px solid var(--line); background:#102c3bee; border-radius:15px }
+.lp-faction-guide>div { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px }
+.lp-deck .lp-faction-guide button { display:flex; flex-direction:column; font-size:clamp(9px,2.78cqw,13px); padding:6px 0; letter-spacing:-.035em; color:var(--paper); min-height:50px }
+.lp-deck .lp-faction-guide button span { font-size:15px }
+.lp-faction-guide button[aria-pressed=true] { background:#78542477; border-color:var(--gold) }
+.lp-deck .lp-faction-guide .lp-clear { min-height:36px; font-size:13px; color:var(--gold) }
+.lp-deck .lp-faction-guide p,.lp-deck details { font-size:13px; line-height:1.4 }
+.lp-deck summary { color:var(--gold); cursor:pointer }
+.lp-deck article { grid-template-columns:min(15cqw,62px) minmax(0,1fr) auto; align-items:start }
+.lp-deck article .lp-painting,.lp-art .lp-painting { border-radius:10px; box-shadow:0 0 0 2px #b4874b }
+.lp-deck article .lp-partners { margin-block:3px }
+.lp-deck article>div strong { font:700 17px Georgia,serif }
+.lp-deck small { line-height:1.36 }
+.lp-deck .lp-edit button { min-width:68px }
+.lp-details .lp-ability { border-top:1px solid #8b684955; padding-top:8px; font-size:14px }
+.lp-shade .lp-details { max-height:94dvh; overflow:auto; gap:10px }
+.lp-art { background:none }
+.lp-details .lp-primary { flex:none }
+.lp-route,.lp-deck,.lp-rules,.lp-review { background:#041d2ed9; padding:14px 8px; border-radius:16px; margin-top:12px }
+@media (max-width:375px), (max-height:810px) {
+  .lp-shell { padding:0 8px 26px }
+  .lp-hand { gap:6px }
+  .lp-river { height:clamp(175px,25svh,211px) }
+  .lp-gate { min-height:25px; gap:5px; font-size:12px }
   .lp-gate div { gap:2px }
+  .lp-gate i { height:6px }
+  .lp-caption,.lp-initiative { margin-block:1px; font-size:12px }
+  .lp-app .lp-initiative button { min-height:29px }
+  .lp-wallet,.lp-goal { padding-inline:9px; margin-inline:2px }
+  .lp-wallet { height:31px; font-size:14px }
+  .lp-goal { min-height:22px; font-size:11px }
+  .lp-title button { padding:3px 6px }
+  .lp-plan,.lp-lamp-line { min-height:28px }
+  .lp-plan { font-size:13px; margin:0 }
+  .lp-plan button { min-height:29px }
+  .lp-lamp-line { font-size:11px }
+  .lp-lamp-line .lp-emblem { width:13px }
+  .lp-hand { margin-top:4px }
+  .lp-selection { margin:7px 0 5px; gap:4px }
+  .lp-selection button { font-size:12px }
+  .lp-selection .lp-hint { padding:4px 6px }
+  .lp-selection small,.lp-selection .lp-draw small { font-size:11px }
+  .lp-actions button,.lp-actions .lp-primary { min-height:42px }
+  .lp-app footer { margin-top:4px; padding:0 }
+  .lp-app footer button,.lp-app footer small { font-size:12px }
+  .lp-deck article { gap:6px }
+  .lp-card-stats { font-size:14px }
+  .lp-steps button { gap:6px }
 }
-@media (prefers-reduced-motion:reduce) { .lp-app .lp-token { transition:none } }
+@media (max-width:350px) {
+  .lp-title button .lp-icon,.lp-app footer small .lp-icon { display:none }
+  .lp-field { padding-left:18px; padding-right:6px }
+  .lp-card strong { font-size:11px }
+  .lp-caption,.lp-initiative { font-size:11px }
+  .lp-lamp-line { flex-wrap:wrap }
+  .lp-deck .lp-faction-guide button { font-size:9px }
+  .lp-selection .lp-draw span { font-size:11px }
+}
+@media (prefers-reduced-motion:reduce) { .lp-app * { transition:none } }

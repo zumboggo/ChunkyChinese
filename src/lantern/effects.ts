@@ -3,6 +3,8 @@ import {
   rivalLevels, sameTile, type Battle, type Card, type Field, type Move, type Piece, type Side, type Tile,
 } from './field'
 
+import { applyCombos, type Faction } from './factions'
+
 const across = (p: Tile,q: Tile) => Math.abs(p.lane-q.lane)
 const bordering = (p: Tile,q: Tile) => across(p,q)+Math.abs(p.row-q.row)===1
 const weakest = (a: Piece,b: Piece) => a.power-b.power || a.lane-b.lane
@@ -65,7 +67,7 @@ function spawn(field: Field, p: Piece, lane: number, row: number, card: 'frog'|'
   return true
 }
 
-export function arrivals(field: Field, incoming: Piece[], turn: number) {
+export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses: Record<Side,Set<Faction>>, sequence: Side[]) {
   const fx=effects()
   const fresh=incoming.filter(p=>field.pieces.includes(p))
   for (const p of fresh) {
@@ -146,6 +148,7 @@ export function arrivals(field: Field, incoming: Piece[], turn: number) {
       fx.notes.push(cards[p.card].name+' −'+n+' at '+targets.map(coordinate).join(', '))
     }
   }
+  for (const side of sequence) applyCombos(field,side,bonuses[side],turn,fx)
   // Resolve combinations independent of the order the player tapped the cards.
   for (const p of fresh.filter(p=>p.card==='gecko')) {
     for (const q of field.pieces.filter(q=>q.side!==p.side && (q.status==='poison' || q.frozen))) {
