@@ -56,8 +56,10 @@
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
 }
 
-.lp-title { position:relative; height:21.7cqw; padding:4cqw 0 0 }
-.lp-title h1 { font:bold 6.45cqw/1 Georgia,serif; color:#ffcf76; text-shadow:0 2px 3px #000; position:absolute; width:56%; left:22%; text-align:center; white-space:nowrap; letter-spacing:-.035em }
+.lp-title { position:relative; height:21.7cqw; padding:4cqw 0 0; isolation:isolate }
+/* Keep the roof behind the lettering as hints expand or the screen gets shorter. */
+.lp-title::before { content:''; position:absolute; inset:0 -11px -10cqw; z-index:-1; background:url('./art/river.webp') top center / 100% auto no-repeat; mask-image:linear-gradient(black 72%,transparent); pointer-events:none }
+.lp-title h1 { font:bold 6.95cqw/1 Georgia,serif; color:#ffcf76; text-shadow:0 2px 3px #000; position:absolute; width:56%; left:22%; text-align:center; white-space:nowrap; letter-spacing:-.035em }
 .lp-title button,.lp-title>small { border:1px solid #dfbd7e94; padding:4px 7px; min-height:34px; font-size:clamp(11px,3.25cqw,15px); border-radius:24px; background:#071e2ce8; color:var(--paper); box-shadow:inset 0 0 0 1.5px #f8cc7525; gap:4px }
 .lp-title button:enabled:hover { background:#224658 }
 .lp-wallet,.lp-goal { margin:0 5px; padding:0 14px; border:1px solid #e4ba7470; background:#041a27ed; font-weight:650; font-variant-numeric:tabular-nums }
@@ -78,7 +80,7 @@
 .lp-goal progress::-moz-progress-bar { background:var(--jade) }
 
 .lp-caption,.lp-initiative { font-weight:650; font-size:13px; min-height:30px }
-.lp-caption { margin-top:3px; padding-right:7px }
+.lp-caption { margin-top:1px; padding-right:7px }
 .lp-caption>span:first-child { border:1px solid #fde5ae5c; background:#0b2737; padding:4px 13px; border-radius:20px; font:700 15px Georgia,serif }
 .lp-budget { color:#a1dafa; white-space:nowrap }
 .lp-initiative { margin:1px 0 4px; color:#e6f5e1; font-size:12px }
@@ -86,7 +88,7 @@
 
 /* Five lanes, four rows. Leave room for coordinates outside the tap targets. */
 .lp-field { padding:0 10px 0 21px; margin-inline:-6px; position:relative; border-radius:19px; background:linear-gradient(135deg,#0b2434,#021725 60%,#0b2130); border:1.5px solid #e9b760; box-shadow:inset 0 0 0 2px #08212f,inset 0 0 0 3px #b0803f8c,0 4px 9px #00111a70 }
-.lp-gate { min-height:32px; font-weight:700; font-size:13px; gap:9px; padding-inline:2px }
+.lp-gate { min-height:29px; font-weight:700; font-size:13px; gap:9px; padding-inline:2px }
 .lp-gate span { font:bold clamp(13px,4cqw,18px) Georgia,serif; white-space:nowrap }
 .lp-rival { --team: var(--coral); color: var(--team) }
 .lp-you { --team: var(--jade); color: var(--team) }
@@ -100,7 +102,7 @@
 .lp-columns span { display:grid; place-items:center }
 .lp-columns .lp-emblem,.lp-lamp-line .lp-emblem { width:16px; filter:drop-shadow(0 0 4px #ff992176) }
 .lp-columns button.is-lit { padding:0; min-height:26px; font-size:13px; border:1px solid #ffce73; background:linear-gradient(140deg,#805421,#493818); box-shadow:0 0 10px #ffc25438; color:#ffe690; border-radius:7px }
-.lp-river { height:clamp(196px,27svh,283px); position:relative; isolation:isolate }
+.lp-river { height:clamp(196px,26.5svh,283px); position:relative; isolation:isolate }
 .lp-ranks { position:absolute; inset:0 auto 0 -17px; display:grid; width:15px; grid-template-rows:repeat(4,1fr); place-items:center; font:bold 15px Georgia,serif }
 .lp-tiles { position:absolute; inset:0; grid-template-rows:1fr 1fr 10px 1fr 1fr }
 .lp-tiles button { position:relative; min-height:0; padding:0; border-radius:7px; border:1px solid #dbefff33; box-shadow:inset 0 1px 1px #fff2,inset 0 -2px #091b2b67,0 2px 4px #0007 }
@@ -126,15 +128,14 @@
 .lp-tiles .sunlit i { background:var(--gold); box-shadow:0 0 12px #ffc764 }
 .lp-app .lp-light-note { margin:3px 0 8px; color:var(--gold); font-size:12px; text-align:center }
 
-.lp-lamp-line { min-height:33px; font-size:clamp(11px,3.15cqw,14px); font-weight:700; color:var(--gold); border-bottom:1px solid #ffc86b6b }
+.lp-lamp-line { min-height:30px; font-size:clamp(11px,3.15cqw,14px); font-weight:700; color:var(--gold); border-bottom:1px solid #ffc86b6b }
 .lp-lamp-line span { display:flex; align-items:center; gap:4px }
 .lp-lamp-line small { color:var(--paper); font-size:inherit }
 .lp-lamp-line .lp-intent { color:var(--coral); text-align:right }
-.lp-plan { display:flex; align-items:center; justify-content:space-between; min-height:37px; color:var(--jade); font-size:13px; font-weight:650; margin-bottom:3px }
+.lp-plan { display:flex; align-items:center; justify-content:space-between; min-height:31px; color:#e5f4dc; font-size:15px; font-weight:650 }
 .lp-plan small { color:var(--coral); font-size:12px; text-align:right }
 .lp-plan button { color:var(--gold); font-size:13px; min-height:34px; padding:5px 9px; background:none; border:0 }
 
-.lp-plan { color:#e5f4dc; font-size:15px }
 .lp-hand { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:5px }
 .lp-hand .lp-card {
   position:relative; display:flex; flex-direction:column; padding:2px 2px 4px; gap:1px;
@@ -157,19 +158,21 @@
 .lp-card-stats span:first-child { color:#9b321e }
 .lp-card-stats span:last-child { color:#18564e }
 
-.lp-selection { display:grid; grid-template-columns:minmax(0,1fr) 33%; gap:7px; margin:10px 0 8px }
+.lp-selection { display:grid; grid-template-columns:minmax(0,1fr) 34%; gap:7px; margin:9px 0 7px }
 .lp-selection button { border-color:#c9964b; box-shadow:inset 0 0 0 2px #ebc0621b; border-radius:11px; background:#102838; color:#fff5e5; flex-direction:column; font-size:13px; line-height:1.24 }
 .lp-selection .lp-hint { padding:6px 9px; align-items:start; text-align:left }
 .lp-selection small { font-weight:500; font-size:12px }
 .lp-selection small.lp-linked { color:var(--gold) }
-.lp-selection .lp-draw { padding:5px 1px; color:#c3f3c0 }
+.lp-selection .lp-draw { padding:4px 1px; color:#c3f3c0; background:linear-gradient(135deg,#163f39,#102838) }
+.lp-selection .lp-draw span { font:bold clamp(12px,3.65cqw,17px)/1.1 Georgia,serif }
 .lp-selection .lp-draw small { color:#f2e4bd; font-size:11px }
 .lp-actions { gap:8px }
 .lp-actions button { min-height:46px; background:#122d3e; border-color:#d29f52; color:#fff2dd }
 .lp-actions .lp-primary { font:bold clamp(18px,5cqw,23px) Georgia,serif; gap:6px }
-.lp-app footer { border-top:1px solid #fdd67888; margin-top:10px; min-height:46px; gap:2px; padding:0 4px }
+.lp-app footer { border-top:1px solid #fdd67888; margin-top:6px; min-height:44px; gap:2px; padding:0 4px }
 .lp-app footer button,.lp-app footer small { color:var(--paper); background:none; border:none; padding:3px; font-size:13px; font-weight:650 }
 .lp-app footer small { font-size:12px }
+.lp-app footer .lp-packs { color:var(--gold) }
 .lp-app footer .lp-icon { color:var(--gold); width:19px; height:19px; margin-right:2px }
 .lp-shade { position:fixed; z-index:20; inset:0; display:grid; place-items:center; background:#051b23bd; padding:18px; overflow:auto }
 .lp-details { padding:20px; display:grid; gap:13px; width:min(100%,328px); border-radius:22px; border:2px solid #ffe3a6; box-shadow:0 16px 40px #00131788; background:linear-gradient(145deg,#fff3d0,#e7cca5); color:#203533; text-align:center; line-height:1.4 }
@@ -283,19 +286,22 @@
 .lp-details .lp-primary { flex:none }
 .lp-route,.lp-deck,.lp-rules,.lp-review { background:#041d2ed9; padding:14px 8px; border-radius:16px; margin-top:12px }
 @media (max-width:375px), (max-height:810px) {
-  .lp-shell { padding:0 8px 26px }
+  .lp-shell { padding:0 8px max(26px,env(safe-area-inset-bottom)) }
+  .lp-title::before { inset-inline:-8px }
   .lp-hand { gap:6px }
-  .lp-river { height:clamp(175px,25svh,211px) }
+  .lp-river { height:clamp(175px,24.4svh,211px) }
   .lp-gate { min-height:25px; gap:5px; font-size:12px }
   .lp-gate div { gap:2px }
   .lp-gate i { height:6px }
-  .lp-caption,.lp-initiative { margin-block:1px; font-size:12px }
+  .lp-caption,.lp-initiative { margin-block:0; font-size:12px; min-height:28px }
+  .lp-columns { padding-bottom:2px }
+  .lp-caption>span:first-child { padding:3px 11px }
   .lp-app .lp-initiative button { min-height:29px }
   .lp-wallet,.lp-goal { padding-inline:9px; margin-inline:2px }
   .lp-wallet { height:31px; font-size:14px }
   .lp-goal { min-height:22px; font-size:11px }
   .lp-title button { padding:3px 6px }
-  .lp-plan,.lp-lamp-line { min-height:28px }
+  .lp-plan,.lp-lamp-line { min-height:25px }
   .lp-plan { font-size:13px; margin:0 }
   .lp-plan button { min-height:29px }
   .lp-lamp-line { font-size:11px }
@@ -306,7 +312,8 @@
   .lp-selection .lp-hint { padding:4px 6px }
   .lp-selection small,.lp-selection .lp-draw small { font-size:11px }
   .lp-actions button,.lp-actions .lp-primary { min-height:42px }
-  .lp-app footer { margin-top:4px; padding:0 }
+  .lp-app footer { margin-top:3px; padding:0; min-height:39px }
+  .lp-app footer button { min-height:39px }
   .lp-app footer button,.lp-app footer small { font-size:12px }
   .lp-deck article { gap:6px }
   .lp-card-stats { font-size:14px }
@@ -319,6 +326,6 @@
   .lp-caption,.lp-initiative { font-size:11px }
   .lp-lamp-line { flex-wrap:wrap }
   .lp-deck .lp-faction-guide button { font-size:9px }
-  .lp-selection .lp-draw span { font-size:11px }
+  .lp-selection .lp-draw span { font-size:12px }
 }
 @media (prefers-reduced-motion:reduce) { .lp-app * { transition:none } }

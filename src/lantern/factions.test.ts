@@ -58,7 +58,8 @@ describe('Factions',()=>{
     const b=game(token('tower',0,0),token('tea',1,0),token('wall',3,0),token('mortar',2,3,'rival'))
     const out=resolve(b,[play('mantis',2),play('ram',4)],[])[1]
     expect(out.pieces.slice(0,4).map(p=>p.power)).toEqual([6,6,5,5])
-    expect(out.pieces[4].power).toBe(3)
+    // Tea House and Clockwork stack on the new Mantis.
+    expect(out.pieces[4].power).toBe(4)
     expect(resolve(b,[],[]).at(-1)!.pieces[0].power).toBe(5)
   })
 

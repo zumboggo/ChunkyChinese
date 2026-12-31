@@ -21,7 +21,7 @@ function Gate({ health, rival }: { health: number; rival?: string }) {
 function Token({ piece, preview }: { piece: Piece; preview: boolean }) {
   const { side, row, lane, card, power } = piece
   return <span aria-hidden="true" className={['lp-token','lp-'+side,preview?'is-order':'',isBuilding(card)?'is-fixed':''].join(' ')}
-    style={{ left: (10 + 20*lane)+'%', top: (12.5 + (3-row)*25)+'%' }}>
+    style={{ left: (10 + 20*lane)+'%', top: 'calc('+(12.5 + (3-row)*25)+'% '+(row>=2?'-':'+')+' 3px)' }}>
     <Emblem card={card}/><b>{power}</b>
     {(piece.frozen || piece.status || piece.swift) && <small className="lp-mark">
       {piece.swift?'»':''}{piece.frozen?'❄':''}{piece.status==='growth'?'+1':piece.status==='poison'?'−1':''}

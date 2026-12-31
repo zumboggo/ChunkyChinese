@@ -27,3 +27,5 @@ jobs:
           retention-days: 7
       - run: npm test -- src/lantern
         if: always()
+      - run: npx tsc -b
+        if: always()
