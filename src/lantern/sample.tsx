@@ -1,4 +1,5 @@
 // Isolated entry for the private practice match. No database, account, or sync.
+import '../index.css'
 import { createRoot } from 'react-dom/client'
 import type { VocabWord } from '../types'
 import { deal } from './battle'
