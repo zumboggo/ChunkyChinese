@@ -1,3 +1,4 @@
+import { reviewCounter, type Attempt } from './lantern/reviews'
 import {validReviewDays} from './scheduler'
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import JSZip from 'jszip'
@@ -979,6 +980,7 @@ export async function importCsvTtsPack(
 }
 
 export interface RatingContext {
+  lantern?: Attempt
   source?: ListeningEvent['source']
   sessionId?: string
   seconds?: number
@@ -1020,26 +1022,45 @@ export async function rateWordFsrs(
   context: RatingContext = {},
 ): Promise<VocabWord | undefined> {
   const db = await getDB()
-  const tx = db.transaction(['vocabWords', 'listeningEvents'], 'readwrite')
+  const attempt = context.lantern
+  const tx = db.transaction(attempt ? ['vocabWords', 'listeningEvents', 'settings'] : ['vocabWords', 'listeningEvents'], 'readwrite')
   const word = await tx.objectStore('vocabWords').get(wordId)
   if (!word) {
     await tx.done
     return
   }
 
-  const now = new Date()
+  const id = attempt?.id ?? `event:${crypto.randomUUID()}`
+  const events = tx.objectStore('listeningEvents')
+  const previous = attempt && await events.get(id)
+  if (attempt) {
+    if (context.source !== 'flashcards' || word.archivedAt || attempt.before.id !== wordId ||
+        (previous && (previous.itemId !== wordId || previous.sessionId !== context.sessionId))) {
+      throw new Error('This review is no longer available.')
+    }
+    if (previous && !attempt.correcting) return word
+    if (attempt.correcting ? !previous || previous.timestamp !== word.lastReviewedAt
+      : attempt.before.lastReviewedAt !== word.lastReviewedAt) {
+      throw new Error('This card changed. Return to the board and start a fresh review.')
+    }
+  }
+  const now = previous ? new Date(previous.timestamp) : new Date()
   const nowIso = now.toISOString()
-  const next = applyFsrsRating(word, rating, now)
+  const next = applyFsrsRating(attempt?.correcting ? attempt.before : word, rating, now)
+  if (attempt && !previous) {
+    const store = tx.objectStore('settings')
+    await store.put(Number(await store.get(reviewCounter) ?? 0) + 1, reviewCounter)
+  }
   const updatedWord = {
     ...word,
     ...next,
     lastReviewedAt: nowIso,
-    updatedAt: nowIso,
+    updatedAt: previous ? new Date().toISOString() : nowIso,
   }
 
   await tx.objectStore('vocabWords').put(updatedWord)
-  await tx.objectStore('listeningEvents').put({
-    id: `event:${crypto.randomUUID()}`,
+  await events.put({
+    id,
     timestamp: nowIso,
     type: 'fsrs_rating',
     itemType: 'word',
@@ -1048,7 +1069,7 @@ export async function rateWordFsrs(
     rating,
     source: context.source,
     sessionId: context.sessionId,
-    seconds: context.seconds,
+    seconds: previous?.seconds ?? context.seconds,
   })
   await tx.done
 

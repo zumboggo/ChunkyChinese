@@ -1,0 +1,169 @@
+import { useEffect, useRef, useState } from 'react'
+import { result, roster, upgradeCost, type Frame, type Move } from './battle'
+import { Board } from './Board'
+import { Emblem } from './Emblem'
+import { ink, turns, type Action, type Progress } from './session'
+import { Deck } from './CardFace'
+import { Review } from './Review'
+import type { GameProps } from './study'
+import type { Attempt } from './reviews'
+import './lantern.css'
+
+type Page = 'battle' | 'deck' | 'rules'
+interface Replay { frames: Frame[]; next: Progress }
+
+export default function Game(props: GameProps) {
+  const { store } = props
+  const [draft,setDraft] = useState<{version:number; orders:Move[]}>()
+  const [progress, setProgress] = useState<Progress>()
+  const [page, setPage] = useState<Page>('battle')
+  const [replay, setReplay] = useState<Replay>()
+  const [queue, setQueue] = useState<Attempt[]>([])
+  const [last, setLast] = useState<Attempt>()
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const locked = useRef(false)
+  const attempt = queue[0]
+  const report = (e: unknown) => setError(e instanceof Error ? e.message : 'Could not access local game storage.')
+
+  useEffect(() => {
+    let current = true
+    const load = () => {
+      void store().then(({progress}) => {
+        if (current && !locked.current) setProgress(progress)
+      }).catch(report)
+    }
+    load()
+    window.addEventListener('focus', load)
+    return () => {
+      current = false
+      window.removeEventListener('focus', load)
+    }
+  }, [store])
+
+  const studying = !!attempt
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [page, studying])
+
+  function finishReplay() {
+    if (replay) setProgress(replay.next)
+    setReplay(undefined)
+  }
+  useEffect(() => {
+    if (!replay) return
+    const timer = window.setTimeout(() => {
+      if (replay.frames.length > 1) setReplay({ ...replay, frames: replay.frames.slice(1) })
+      else {
+        setProgress(replay.next)
+        setReplay(undefined)
+      }
+    }, 720)
+    return () => window.clearTimeout(timer)
+  }, [replay])
+
+  async function act(action?: Action) {
+    if (locked.current || !progress || replay) return
+    locked.current = true
+    setBusy(true)
+    setError('')
+    try {
+      if (!action) {
+        const batch = await props.loadReviews(3 - progress.reviews % 3)
+        setQueue(batch)
+        if (!batch.length) setError('Caught up for now. Your board and lights are saved. Return when more cards are due.')
+      } else {
+        const { progress: next, frames } = await store({ version: progress.version, action })
+        if (frames.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setReplay({ frames, next })
+        } else setProgress(next)
+      }
+    } catch (e) {
+      report(e)
+      await store().then(data => setProgress(data.progress)).catch(report)
+    } finally {
+      setBusy(false)
+      locked.current = false
+    }
+  }
+
+  async function saved(review: Attempt) {
+    const {progress: next} = await store()
+    setLast(review)
+    setProgress(next)
+    setQueue(q => q.slice(1))
+  }
+
+  function leaveReview() {
+    setQueue([])
+    setError('')
+  }
+  function navigate(to: Page) {
+    setError('')
+    setPage(to)
+  }
+
+  if (!progress) return <main className="lp-app"><section className="lp-shell">
+    <p role="status">{error || 'Preparing the bridges…'}</p>{props.onExit && <button onClick={props.onExit}>Home</button>}
+  </section></main>
+
+  const orders = draft?.version===progress.version ? draft.orders : []
+  const balance = turns(progress)
+  const train = !!result(progress.battle) || progress.battle.turn === 1
+  const canUpgrade = train && ink(progress) >= upgradeCost && progress.levels.length < roster.length
+  return <main className="lp-app">
+    <section className="lp-shell" aria-label="Lantern Pass">
+      <header className="lp-title">
+        {!props.onExit && page==='battle' && !attempt ? <small>Practice</small> :
+          <button onClick={attempt ? leaveReview : page==='battle' ? props.onExit : () => navigate('battle')} disabled={busy}>
+            ‹ {attempt || page!=='battle' ? 'Battle' : 'Home'}
+          </button>}
+        <h1>Lantern Pass</h1>
+        <button onClick={() => navigate(page==='rules' ? 'battle' : 'rules')} disabled={!!replay || !!attempt || busy}>{page==='rules' ? 'Close' : 'Rules'}</button>
+      </header>
+      <div className="lp-wallet">
+        <div aria-label={progress.reviews%3 + ' of 3 lights'}>
+          {[0,1,2].map(i => <span key={i} className={i<progress.reviews%3 ? 'on' : ''}><Emblem card="light"/></span>)}
+          <small>{progress.reviews%3}/3</small>
+        </div>
+        <strong>{balance} {balance === 1 ? 'turn' : 'turns'}</strong>
+        <span>{ink(progress)} Ink</span>
+      </div>
+      {error && <p className="lp-alert" role="status">{error}</p>}
+      {attempt ? <Review key={attempt.id + String(attempt.correcting)} {...props} attempt={attempt} onBack={leaveReview} onSaved={saved}/>
+        : page === 'battle' ? <Board key={progress.version} progress={progress} frame={replay?.frames[0]}
+          busy={busy} hotkeys={props.hotkeys} orders={orders} stage={moves=>setDraft({version:progress.version,orders:moves})}
+          play={() => void act({ type:'play', orders })}
+          skip={finishReplay} study={() => void act()} rematch={() => void act({ type: 'rematch' })}/>
+        : page === 'deck' ? <Deck p={progress} busy={busy} train={train} act={action=>void act(action)}/>
+        : <section className="lp-rules">
+          <h2>Race to the gate</h2>
+          <p>The losing village carries the mayor up the mountain. The mayor is a goose. He can fly.</p>
+          <h3>Earn a turn</h3>
+          <p>Every review earns a light and one Ink. Three lights become a turn. Even Again counts. Spend 12 Ink to upgrade a card between battles.</p>
+          <p>{props.onExit?'Your reviews use your selected flashcards and regular schedule. Your game saves on this device.':'This playtest uses sample words. Reloading resets the practice match.'}</p>
+          <h3>Plan your purchases</h3>
+          <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again for details.</p>
+          <p>Jade is yours. Coral belongs to Tea Wharf. Dashed pieces are orders. The rival reserves its spaces first. Tap a glowing space to place a card. Tap the planned piece to take it back. You can place several different cards before you march.</p>
+          <h3>Push the front line</h3>
+          <p>Your furthest surviving piece opens the entire row and all rows behind it. Buildings hold ground too. If the leader falls or exits, your front can retreat. Both sides must leave the last row before the opposing gate clear of deployments.</p>
+          <p>A new courier in the lit column gains 1 health. The lantern moves from A to E and repeats. Survive a step across the river to gain 2 more.</p>
+          <h3>Attack and defend</h3>
+          <p>Couriers move immediately. An ally blocks movement. A 5 HP courier hitting a 3 HP enemy survives with 2 HP and stops for the turn. Ties remove both. Stepping past the last row deals remaining health as gate damage.</p>
+          <p>One Watchtower can stand per side. It fires for 1 before movement at an enemy courier up to one space away, including diagonals. It favors its own row, then its column, then A through E.</p>
+          <p>Finish both steps before checking gates. A fallen gate loses. After eight turns, highest health wins. Two fallen gates or a tie at the limit are draws.</p>
+          <h3>Controller</h3>
+          <p>Choice A reveals. Choices A–D rate or select a card. Use the arrows to aim and Play/Pause to place, then press it again to march. Choice E undoes an order. Choice F starts reviews or repeats audio.</p>
+        </section>}
+      {!attempt && !replay && <footer>
+        <button onClick={() => navigate(page === 'battle' ? 'deck' : 'battle')} disabled={busy}>
+          {page === 'battle' ? canUpgrade ? 'My deck · Upgrade ready' : 'My deck' : 'Back to battle'}
+        </button>
+        {last && page === 'battle' ? <button disabled={busy} onClick={() => {
+          setError('')
+          setQueue([{ ...last, correcting: true }])
+        }}>Change last rating</button> : <small>{progress.wins} wins · {progress.matches} played</small>}
+      </footer>}
+    </section>
+  </main>
+}

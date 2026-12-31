@@ -235,10 +235,11 @@ import {
 
 const UniversalImporter = lazy(() => import('./UniversalImporter').then((module) => ({ default: module.UniversalImporter })))
 const ListeningCourse = lazy(() => import('./ListeningCourse'))
+const LanternPass = lazy(() => import('./lantern/LanternPass'))
 const GamePage = lazy(() => import('./game/GamePage'))
 const EpisodeUpload = lazy(() => import('./game/EpisodeUpload'))
 
-type Screen = 'game' | 'listeningCourse' | 'dashboard' | 'reader' | 'settings' | 'lesson' | 'flashcards' | 'readingTexts' | 'words'
+type Screen = 'lantern' | 'game' | 'listeningCourse' | 'dashboard' | 'reader' | 'settings' | 'lesson' | 'flashcards' | 'readingTexts' | 'words'
 type FlashcardQueueMode = 'mixed' | 'due' | 'new'
 type FlashcardFrontMode = 'text' | 'audio' | 'reverse'
 type ReaderTheme = UserSettings['readerTheme']
@@ -546,7 +547,7 @@ function MilestoneJourney({
 
 function App() {
   const startupResume = useMemo(() => loadStartupResumeState(), [])
-  const [screen, setScreen] = useState<Screen>('game')
+  const [screen, setScreen] = useState<Screen>(() => window.location.hash === '#lantern-pass' ? 'lantern' : 'game')
   const [words, setWords] = useState<VocabWord[]>([])
   const [, setSentences] = useState<Sentence[]>([])
   const [, setAudioClips] = useState<AudioClip[]>([])
@@ -711,6 +712,25 @@ function App() {
     window.speechSynthesis?.cancel()
     setIsPlaying(false)
   }, [])
+
+  const leaveLantern = useCallback(() => {
+    history.replaceState(history.state, '', location.pathname + location.search)
+    setScreen('dashboard')
+  }, [])
+
+  useEffect(() => {
+    function handleRoute() {
+      if (location.hash === '#lantern-pass') setScreen('lantern')
+      else setScreen(current => current === 'lantern' ? 'dashboard' : current)
+    }
+    window.addEventListener('hashchange', handleRoute)
+    return () => window.removeEventListener('hashchange', handleRoute)
+  }, [])
+
+  const stopLanternAudio = useCallback(() => {
+    runToken.current++
+    stopAudioOutputs()
+  }, [stopAudioOutputs])
 
   /** Raw seed files keyed by path — topic pools are filtered views of one file. */
   const sentenceSeedCache = useRef<Record<string, LmsSeedSentence[]>>({})
@@ -3054,6 +3074,20 @@ function App() {
     }
   }, [historicalStudyMinutesDraft, screen, stats.ranges.allTime.studyMinutes])
 
+  if (screen === 'lantern') {
+    const loading = <section className="screen-loading" role="status">Opening Lantern Pass…</section>
+    return <Suspense fallback={loading}>
+      {initialDataReady ? <LanternPass
+        words={selectedFlashcardWords} settings={userSettings} hotkeys={hotkeys}
+        onExit={leaveLantern} playAudio={playFlashcardWordTwice} stopAudio={stopLanternAudio}
+        onReview={updated => {
+          setWords(current => current.map(w => w.id === updated.id ? updated : w))
+          queueCloudSync()
+        }}
+      /> : loading}
+    </Suspense>
+  }
+
   return (
     <main className={`app-shell app-screen-${screen}`}>
       <Suspense fallback={<section className="screen-loading" aria-live="polite">Loading this feature…</section>}>
@@ -3160,6 +3194,12 @@ function App() {
               <span className="mode-start-arrow" aria-hidden="true">→</span>
             </button>
           </div>
+
+          <a className="lantern-entry" href="#lantern-pass">
+            <span aria-hidden="true">🏮</span>
+            <span><strong>Lantern Pass</strong><small>Review three words to play a turn.</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
 
           <section className="dashboard-today-panel" aria-label="Today">
             <div className="dashboard-today-heading">

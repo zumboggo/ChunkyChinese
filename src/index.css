@@ -11771,3 +11771,18 @@ main.app-shell {
 .episode-time-history table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .episode-time-history th, .episode-time-history td { text-align: left; padding: 10px 6px; border-bottom: 1px solid #cbd5e144; }
 .episode-time-history small { display: block; opacity: .7; margin-top: 4px; }
+
+.lantern-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  text-decoration: none;
+  background: linear-gradient(105deg, #112f37, #155049);
+  color: #ffe1a3;
+  font-size: 1.25rem;
+  font-family: Georgia, serif;
+}
+.lantern-entry small { display: block; color: #d5e8e1; font: 0.82rem/1.5 system-ui, sans-serif; }
+.lantern-entry span:last-child { margin-left: auto; }
