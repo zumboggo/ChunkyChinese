@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  baseHealth, cards, coordinate, deployment, front, gateHealth, lanes, legal, lit, maxTurns, remaining, result,
+  baseHealth, isBuilding, opponent, rank, resolve, rivalLevels, rivals, type Rival, cards, coordinate, deployment, front, gateHealth, lanes, legal, lit, maxTurns, remaining, result,
   sameTile, skill, supply, type Card, type Frame, type Move, type Piece, type Tile,
 } from './battle'
 import { CardFace, Details, Mark } from './CardFace'
@@ -9,9 +9,9 @@ import { turns, type Progress } from './session'
 import { keys } from './study'
 import type { HotkeySettings } from '../types'
 
-function Gate({ health, rival = false }: { health: number; rival?: boolean }) {
+function Gate({ health, rival }: { health: number; rival?: string }) {
   return <div className={'lp-gate ' + (rival ? 'lp-rival' : 'lp-you')}>
-    <span>{rival ? 'Tea Wharf' : 'Your gate'}</span>
+    <span>{rival ?? 'Your gate'}</span>
     <div aria-hidden="true">{Array.from({length: gateHealth}, (_,i) => <i key={i} className={health > i ? 'full' : ''}/>)}</div>
     <strong>{health} / {gateHealth}</strong>
   </div>
@@ -19,7 +19,7 @@ function Gate({ health, rival = false }: { health: number; rival?: boolean }) {
 
 function Token({ piece, preview }: { piece: Piece; preview: boolean }) {
   const { side, row, lane, card, power } = piece
-  return <span aria-hidden="true" className={['lp-token','lp-'+side,preview?'is-order':'',card==='tower'?'is-fixed':''].join(' ')}
+  return <span aria-hidden="true" className={['lp-token','lp-'+side,preview?'is-order':'',isBuilding(card)?'is-fixed':''].join(' ')}
     style={{ left: (10 + 20*lane)+'%', top: (12.5 + (3-row)*25)+'%' }}>
     <Emblem card={card}/><b>{power}</b>
   </span>
@@ -35,27 +35,32 @@ interface BoardProps {
   play: () => void
   study: () => void
   skip: () => void
-  rematch: () => void
+  rematch: (rival?: Rival) => void
+  discard: (card: Card) => void
 }
 
 const tiles = [3,2,1,0].flatMap(row => lanes.map((_,lane) => ({row,lane})))
 type Inspection = {card: Card; hp?: number; rival?: boolean}
 
-export function Board({ progress, frame, busy, hotkeys, orders, stage, play, study, skip, rematch }: BoardProps) {
+export function Board({ progress, frame, busy, hotkeys, orders, stage, play, study, skip, rematch, discard }: BoardProps) {
   const { battle:b, levels } = progress
   const hand = b.deck.slice(0,4)
   const options = legal(b,'you',orders)
-  const [selected, select] = useState<Card>()
+  const [selected, select] = useState<Card>(b.discarded?.into ?? legal(b,'you',orders)[0]?.card ?? hand[0])
+  const [forecast, showForecast] = useState(false)
+  const [explainLight, explain] = useState(false)
+  const [rival, setRival] = useState<Rival>(b.rivalId ?? 'wharf')
   const [cursor, point] = useState<Tile>()
   const [detail, inspect] = useState<Inspection>()
-  const card = selected ?? options[0]?.card ?? orders.at(-1)?.card ?? hand[0]
+  const card = selected
   const free = options.filter(m => m.card===card)
   const end = result(b), available = turns(progress)
   const turn = Math.min(b.turn-Number(!!end),maxTurns)
   const budget = supply(turn), left = remaining(turn,orders)
   const needed = 3 - progress.reviews%3
-  const shown = frame ?? b
-  const plans = frame || end ? [] : [
+  const future = forecast && !frame && !end ? resolve(b,orders,levels).at(-1) : undefined
+  const shown = frame ?? future ?? b
+  const plans = frame || future || end ? [] : [
     ...b.intent.map(m => deployment(b,m,'rival',[])),
     ...orders.map(m => deployment(b,m,'you',levels)),
   ]
@@ -64,9 +69,12 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
   const preview = placed && deployment(b,placed,'you',levels)
   const forced = !orders.length && !options.length
   const price = cards[card].cost
+  const canDiscard = !placed && !b.discarded && !busy && !end && !frame && !future
+  const light = lit(turn)
+  const short = (c: Card) => c==='tower'?'Tower':cards[c].name.split(' ').at(-1)
   const hint = placed ? 'Placed on '+coordinate(placed)+' · '+preview!.power+' health. Tap the piece to undo.' :
     price>left ? 'Needs '+(price-left)+' more Supply. '+skill(card,levels) :
-    !free.length ? card==='tower' && b.pieces.some(p=>p.side==='you'&&p.card==='tower') ? 'Your Watchtower is already standing.' : 'No open space for this card.' :
+    !free.length ? isBuilding(card) && b.pieces.some(p=>p.side==='you'&&p.card===card) ? 'Your '+cards[card].name+' is already standing.' : 'No open space for this card.' :
     skill(card,levels)
   const choose = (c: Card) => {
     point(undefined)
@@ -82,7 +90,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
   }
   const confirm = () => {
     if (frame) skip()
-    else if (end) rematch()
+    else if (end) rematch(rival)
     else if (!available) study()
     else if (orders.length || forced) play()
   }
@@ -95,10 +103,16 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
         if (['escape','enter',' ',hotkeys.playPause].includes(k)) { inspect(undefined); e.preventDefault() }
         return
       }
+      if (future) {
+        if (['escape','enter',' ',hotkeys.playPause,'v'].includes(k)) { showForecast(false); e.preventDefault() }
+        return
+      }
       if (frame || end) {
         if (k!==hotkeys.playPause && k!=='enter' && k!==' ') return
         confirm()
       } else if (index>=0) choose(hand[index])
+      else if (k==='d' && canDiscard) discard(card)
+      else if (k==='v' && (orders.length || forced)) showForecast(true)
       else if (k.startsWith('arrow')) {
         const vertical = k==='arrowup'||k==='arrowdown'
         const sign = k==='arrowup'||k==='arrowright'?1:-1
@@ -116,6 +130,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
       else if (k===hotkeys.choiceE || k==='backspace') {
         const last = orders.at(-1)
         if (last) undo(last)
+        else if (canDiscard && k===hotkeys.choiceE) discard(card)
       } else if (k===hotkeys.playPause || k===' ' || (k==='enter' && !(e.target instanceof HTMLButtonElement))) {
         const tile = cursor && free.find(m=>sameTile(m,cursor))
         if (tile) place(tile)
@@ -135,27 +150,29 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
         <span className="lp-budget" aria-live="polite"><Mark kind="cost"/>{left}/{budget} Supply</span>}
     </div>
     <div className="lp-field">
-      <Gate health={shown.rival} rival/>
+      <Gate health={shown.rival} rival={opponent(b).name}/>
       <div className="lp-columns" aria-label="Lanes">
-        {lanes.map((l,i) => <span key={l} className={i===lit(turn)?'is-lit':''}>
-          {l}{i===lit(turn) && <><Emblem card="light"/>+1</>}
-        </span>)}
+        {lanes.map((l,i) => i===light ? <button key={l} className="is-lit"
+          aria-expanded={explainLight} aria-label={'Lit lane '+l+', explain bonus'} onClick={()=>explain(!explainLight)}>
+          {l}<Emblem card="light"/>+1
+        </button> : <span key={l}>{l}</span>)}
       </div>
+      {explainLight && <p className="lp-light-note">A courier placed in {lanes[light]} gains 1 HP. Buildings get no bonus. {turn<maxTurns?'Next lane · '+lanes[lit(turn+1)]:''}</p>}
       <div className="lp-river" aria-label="Five bridges">
         <div className="lp-stream" aria-hidden="true">{lanes.map(l=><i key={l}/>)}</div>
         <div className="lp-tiles">
           {tiles.map(t=>{
-            const order = orders.find(m=>sameTile(t,m))
+            const order = !future && !frame && orders.find(m=>sameTile(t,m))
             const piece = pieces.find(p=>sameTile(t,p))
             const match = free.find(m=>sameTile(m,t))
-            const target = !frame && !end && match
+            const target = !frame && !future && !end && match
             const desc = piece ? (piece.side==='you'?'Your ':'Rival ')+cards[piece.card].name+
               ', '+piece.power+' HP'+(plans.includes(piece)?', planned':'') : ''
             const label = coordinate(t)+(desc?', '+desc:'')+
               (order?', undo':target?', place '+cards[card].name:'')
             return <button key={coordinate(t)} aria-label={label} title={label}
-              className={[t.row>=2?'far':'near',target?'open':'',cursor && sameTile(cursor,t)?'aim':''].join(' ')}
-              disabled={busy || !!frame || (!piece && !target)}
+              className={[t.lane===light && !end?'sunlit':'',t.row>=2?'far':'near',target?'open':'',cursor && sameTile(cursor,t)?'aim':''].join(' ')}
+              disabled={busy || !!frame || !!future || (!piece && !target)}
               onClick={()=>{
                 if (order) undo(order)
                 else if (piece) inspect({card:piece.card,hp:piece.power,rival:piece.side==='rival'})
@@ -170,25 +187,50 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
       </div>
       <Gate health={shown.you}/>
     </div>
-    {frame ? <div className="lp-result"><p role="status">{frame.label}</p><button onClick={skip}>Skip replay</button></div>
+    {future ? <section className="lp-result lp-forecast">
+        <h2>Turn preview</h2>
+        <p>{opponent(b).name} takes {b.rival-future.rival} damage. Your gate takes {b.you-future.you}.</p>
+        <p>{future.pieces.filter(p=>p.side==='you').length} friendly pieces remain. No turn spent.</p>
+        <button className="lp-primary" autoFocus onClick={()=>showForecast(false)}>Back to orders</button>
+      </section> : frame ? <div className="lp-result"><p role="status">{frame.label}</p><button onClick={skip}>Skip replay</button></div>
       : end ? <section className="lp-result">
         <h2>{end}</h2>
-        <p>{end==='Victory'?'Tea Wharf carries the mayor home.':end==='Draw'?'The mayor may have to fly.':'Your team carries the mayor uphill.'} You keep all earned Ink.</p>
-        <button className="lp-primary" onClick={rematch} disabled={busy}>New battle</button>
+        <p>{end==='Victory'?opponent(b).name+' carries the mayor home.':end==='Draw'?'The mayor may have to fly.':'Your team carries the mayor uphill.'} You keep all earned Ink.</p>
+        <h3>Next rival</h3>
+        {(Object.keys(rivals) as Rival[]).map(id=>{
+          const r=rivals[id], locked=progress.wins<r.wins
+          return <button key={id} className="lp-rival-pick" disabled={busy || locked}
+            aria-pressed={rival===id} onClick={()=>setRival(id)}>
+            {r.name}<small>{locked?'Unlock at '+r.wins+(r.wins===1?' win':' wins'):r.style}</small>
+          </button>
+        })}
+        <button className="lp-primary" onClick={()=>rematch(rival)} disabled={busy}>New battle</button>
       </section> : <>
+        <div className="lp-lamp-line">
+          <span>Lit lane {lanes[light]} · +1 HP to new couriers</span>
+          {turn<maxTurns && <small>Next · {lanes[lit(turn+1)]}</small>}
+        </div>
         <div className="lp-plan">
           <span>{orders.length ? orders.map(coordinate).join(' · ')+' queued' :
             !options.length?'March without placing a card':free.length?'Tap a glowing space':'Choose an affordable card'}</span>
+          {(orders.length>0 || forced) && <button onClick={()=>showForecast(true)} disabled={busy}>Preview</button>}
           {orders.length>0 && <button disabled={busy} onClick={()=>undo(orders.at(-1)!)}>↶ Undo</button>}
-          {!orders.length && <small>{b.intent.length?'Rival · '+b.intent.map(coordinate).join(' + '):'Rival passes'}</small>}
+          {!orders.length && !forced && <small>{b.intent.length?'Rival · '+b.intent.map(coordinate).join(' + '):'Rival passes'}</small>}
         </div>
         <div className="lp-hand" role="group" aria-label="Your hand">
           {hand.map(c=><CardFace key={c} card={c} levels={levels} disabled={busy}
             selected={c===card} placed={orders.some(m=>m.card===c)} blocked={!options.some(m=>m.card===c)}
             choose={()=>{ if (selected===c) inspect({card:c}); else choose(c) }}/>)}
         </div>
+        <div className="lp-draw">
+          <button disabled={!canDiscard} onClick={()=>discard(card)} aria-label={b.discarded?'Discard used':'Discard '+cards[card].name+', draw '+cards[b.deck[4]].name+' for free'}>
+            {b.discarded?'✓ Discard used':'↻ Discard '+short(card)}
+          </button>
+          <small aria-live="polite">{b.discarded?'Drew '+cards[b.discarded.into].name:
+            placed?'Undo placement first':'Draw '+cards[b.deck[4]].name+' · Free'}</small>
+        </div>
         <button className="lp-hint" onClick={()=>inspect({card})} aria-label={'Inspect '+cards[card].name}>
-          <span><strong>{cards[card].name} · {price} Supply · {baseHealth(card,levels)+' HP'} · Move {cards[card].speed}</strong>
+          <span><strong>{cards[card].name} {rank(card,levels)} · {price} Supply · {baseHealth(card,levels)+' HP'} · Move {cards[card].speed}</strong>
             <small>{hint}</small></span>
           <b aria-hidden="true">ⓘ</b>
         </button>
@@ -200,6 +242,6 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
           {!!available && <button disabled={busy} onClick={study}>Review more</button>}
         </div>
       </>}
-    {detail && <Details card={detail.card} levels={detail.rival?[]:levels} hp={detail.hp} close={()=>inspect(undefined)}/>}
+    {detail && <Details card={detail.card} levels={detail.rival?rivalLevels(b):levels} hp={detail.hp} close={()=>inspect(undefined)}/>}
   </>
 }

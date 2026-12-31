@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import type { VocabWord } from '../types'
 import { deal } from './battle'
 import Game from './Game'
+import { earnReview, today } from './reviews'
 import { advance, type GameStore, type Save } from './session'
 import type { GameProps } from './study'
 
@@ -29,13 +30,14 @@ battle.enemyDeck = ['heron','ox','panda','tower','hare','frog','lynx','moth']
 battle.intent = [{card:'heron',lane:3,row:3}]
 let save: Save = {version:0,spent:0,levels:[],wins:0,matches:0,battle}
 let reviews = 0
+let daily = today()
 let lastEvent = ''
 let serial = 0
 const store: GameStore = async change => {
-  if (!change) return {progress:{...save,reviews},frames:[]}
-  const update = advance({...save,reviews},change.action)
+  if (!change) return {progress:{...save,reviews,daily},frames:[]}
+  const update = advance({...save,reviews,daily},change.action)
   save = update.save
-  return {progress:{...save,reviews},frames:update.frames}
+  return {progress:{...save,reviews,daily},frames:update.frames}
 }
 
 const props: GameProps = {
@@ -44,7 +46,7 @@ const props: GameProps = {
   rateReview: async (attempt,rating) => {
     const i = queue.indexOf(attempt.before)
     if (i===-1 || (attempt.correcting && lastEvent!==attempt.id)) return
-    if (attempt.id!==lastEvent) reviews++
+    if (attempt.id!==lastEvent) { reviews++; daily=earnReview(daily) }
     lastEvent = attempt.id
     queue.splice(i,1)
     queue.splice({again:4,hard:8,good:19,easy:29}[rating],0,attempt.before)

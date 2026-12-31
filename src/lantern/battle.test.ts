@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cards, front, remaining, sameTile, starter, supply, deal, deployment, legal, maxTurns, resolve, result, roster, takeTurn, type Battle, type Card, type Move, type Piece, type Side } from './battle'
+import { cards, discard, front, remaining, sameTile, starter, supply, deal, deployment, legal, maxTurns, resolve, result, roster, takeTurn, type Battle, type Card, type Move, type Piece, type Side } from './battle'
 
 const play = (card: Card, lane: number, row=0) => ({ card, lane, row })
 const piece = (card: Card, lane: number, side: Side, row: number, power: number): Piece =>
@@ -140,7 +140,7 @@ describe('the five bridges', () => {
   })
 
   it('offers two opening choices even with all six costly cards in the deck', () => {
-    const team = [...roster.filter(c=>cards[c].cost>2),'tower','frog'] as Card[]
+    const team = [...roster.filter(c=>cards[c].cost>2).slice(0,6),'tower','frog'] as Card[]
     for (let i=0;i<50;i++) {
       const b = deal(Math.random,team)
       expect(new Set(legal(b,'you').map(m=>m.card)).size).toBe(2)
@@ -155,6 +155,48 @@ describe('the five bridges', () => {
     expect(deployment(b,play('heron',2,2),'you',[]).power).toBe(2)
     expect(deployment(b,play('panda',0,2),'you',[]).power).toBe(2)
     expect(end(b,play('hare',3,2)).rival).toBe(6)
+  })
+
+  it('replaces one unplaced card and preserves every other order until marching',()=>{
+    const b = board()
+    const orders = [play('panda',1)]
+    const redrawn = discard(b,'hare',orders)
+    expect(redrawn.deck.slice(0,4)).toEqual(['panda','frog','tower',b.deck[4]])
+    expect(redrawn.deck.at(-1)).toBe('hare')
+    expect(redrawn.intent).toEqual(b.intent)
+    expect(()=>discard(redrawn,'frog',orders)).toThrow()
+    expect(()=>discard(b,'panda',orders)).toThrow()
+    expect(()=>discard(b,'lynx',[])).toThrow()
+    expect(takeTurn(redrawn,orders,[]).next.discarded).toBeUndefined()
+  })
+
+  it('stacks the Tea House with Monkey and light only on later arrivals',()=>{
+    const b = board(piece('tea',3,'you',0,2))
+    expect(deployment(b,play('monkey',4),'you',[]).power).toBe(5)
+    expect(deployment(b,play('wall',4),'you',[]).power).toBe(6)
+    const both = resolve(board(),[play('tea',3),play('monkey',4)],[])[0]
+    expect(both.pieces[1].power).toBe(2)
+    expect(end(b).pieces[0].row).toBe(0)
+  })
+
+  it('applies special abilities before movement and respects blocked slides',()=>{
+    const wall = piece('wall',1,'rival',1,6)
+    expect(end(board(wall),play('boar',1)).pieces).toEqual([])
+    expect(end(board({...wall,power:3}),play('boar',1)).pieces[0]).toMatchObject({row:1,power:3})
+    const foe = piece('hare',0,'rival',2,2)
+    expect(end(board(foe),play('crane',0)).pieces.map(p=>p.card)).toEqual(['crane'])
+    const ally = piece('ox',0,'you',1,3)
+    expect(end(board(ally),play('otter',3)).pieces[0].lane).toBe(1)
+    expect(end(board(ally,{...wall,side:'you'}),play('otter',3)).pieces[0].lane).toBe(0)
+  })
+
+  it('matches the preview to the last frame without changing the position',()=>{
+    const b=deal()
+    const before=JSON.stringify(b)
+    const orders=legal(b,'you').slice(0,1)
+    const preview=resolve(b,orders,[]).at(-1)!
+    expect(takeTurn(b,orders,[]).next.pieces).toEqual(preview.pieces)
+    expect(JSON.stringify(b)).toBe(before)
   })
 
   it('plays complete seeded matches without overlapping pieces or invalid board states', () => {

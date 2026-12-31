@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { result, roster, upgradeCost, type Frame, type Move } from './battle'
+import { nextPrice, roster, type Frame, type Move } from './battle'
 import { Board } from './Board'
 import { Emblem } from './Emblem'
-import { ink, turns, type Action, type Progress } from './session'
-import { Deck } from './CardFace'
+import { canTrain, ink, missing, owns, packPrice, turns, type Action, type Progress } from './session'
+import { Collection } from './Collection'
+import { dailyGoal, dailyPrize } from './reviews'
 import { Review } from './Review'
 import type { GameProps } from './study'
 import type { Attempt } from './reviews'
 import './lantern.css'
 
-type Page = 'battle' | 'deck' | 'rules'
+type Page = 'battle' | 'deck' | 'packs' | 'rules'
 interface Replay { frames: Frame[]; next: Progress }
 
 export default function Game(props: GameProps) {
@@ -74,6 +75,9 @@ export default function Game(props: GameProps) {
         if (!batch.length) setError('Caught up for now. Your board and lights are saved. Return when more cards are due.')
       } else {
         const { progress: next, frames } = await store({ version: progress.version, action })
+        if (!['play','rematch','loadTeam','swap'].includes(action.type)) {
+          setDraft(d=>d?.version===progress.version?{...d,version:next.version}:undefined)
+        }
         if (frames.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           setReplay({ frames, next })
         } else setProgress(next)
@@ -109,8 +113,10 @@ export default function Game(props: GameProps) {
 
   const orders = draft?.version===progress.version ? draft.orders : []
   const balance = turns(progress)
-  const train = !!result(progress.battle) || progress.battle.turn === 1
-  const canUpgrade = train && ink(progress) >= upgradeCost && progress.levels.length < roster.length
+  const canUpgrade = canTrain(progress.battle) && roster.some(c=>owns(progress,c) &&
+    (nextPrice(c,progress.levels) ?? Infinity)<=ink(progress))
+  const todayCount = progress.daily?.count ?? 0
+  const packReady = !!missing(progress).length && ink(progress)>=packPrice
   return <main className="lp-app">
     <section className="lp-shell" aria-label="Lantern Pass">
       <header className="lp-title">
@@ -129,36 +135,50 @@ export default function Game(props: GameProps) {
         <strong>{balance} {balance === 1 ? 'turn' : 'turns'}</strong>
         <span>{ink(progress)} Ink</span>
       </div>
+      <div className="lp-goal">
+        <span>{todayCount>=dailyGoal?'✓ Daily bonus · +'+dailyPrize+' Ink':'Today · '+todayCount+'/'+dailyGoal+' for +'+dailyPrize+' Ink'}</span>
+        <progress max={dailyGoal} value={Math.min(dailyGoal,todayCount)} aria-label="Daily review goal"/>
+      </div>
       {error && <p className="lp-alert" role="status">{error}</p>}
       {attempt ? <Review key={attempt.id + String(attempt.correcting)} {...props} attempt={attempt} onBack={leaveReview} onSaved={saved}/>
         : page === 'battle' ? <Board key={progress.version} progress={progress} frame={replay?.frames[0]}
           busy={busy} hotkeys={props.hotkeys} orders={orders} stage={moves=>setDraft({version:progress.version,orders:moves})}
           play={() => void act({ type:'play', orders })}
-          skip={finishReplay} study={() => void act()} rematch={() => void act({ type: 'rematch' })}/>
-        : page === 'deck' ? <Deck p={progress} busy={busy} train={train} act={action=>void act(action)}/>
+          discard={card=>void act({type:'discard',card,orders})}
+          skip={finishReplay} study={() => void act()} rematch={rival => void act({ type:'rematch',rival })}/>
+        : page === 'deck' || page==='packs' ? <Collection p={progress} busy={busy}
+          openPacks={page==='packs'} act={action=>void act(action)}/>
         : <section className="lp-rules">
           <h2>Race to the gate</h2>
           <p>The losing village carries the mayor up the mountain. The mayor is a goose. He can fly.</p>
           <h3>Earn a turn</h3>
-          <p>Every review earns a light and one Ink. Three lights become a turn. Even Again counts. Spend 12 Ink to upgrade a card between battles.</p>
+          <p>Every review earns a light and one Ink. Three lights become a turn. Even Again counts. Your 12th in-game review each day earns 6 extra Ink. All ratings count equally.</p>
+          <h3>Recruit and train</h3>
+          <p>Open a booster for 18 Ink and keep one of up to three unowned cards. Go to My deck to swap it in. Each card starts at I. Train it to II, III and IV for 12, 36 and 96 Ink. Save up to three lineups and switch between battles before your first discard.</p>
           <p>{props.onExit?'Your reviews use your selected flashcards and regular schedule. Your game saves on this device.':'This playtest uses sample words. Reloading resets the practice match.'}</p>
           <h3>Plan your purchases</h3>
           <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again for details.</p>
-          <p>Jade is yours. Coral belongs to Tea Wharf. Dashed pieces are orders. The rival reserves its spaces first. Tap a glowing space to place a card. Tap the planned piece to take it back. You can place several different cards before you march.</p>
+          <p>Jade is yours. Coral belongs to your rival. Dashed pieces are orders. The rival reserves its spaces first. Tap a glowing space to place a card. Tap the planned piece to take it back. You can place several different cards before you march.</p>
+          <p>Once per turn, select an unplaced card and tap Discard to replace it with the named draw. The discarded card goes to the bottom. It costs nothing and cannot be undone. Tap Preview after placing an order to see how the march will end.</p>
           <h3>Push the front line</h3>
           <p>Your furthest surviving piece opens the entire row and all rows behind it. Buildings hold ground too. If the leader falls or exits, your front can retreat. Both sides must leave the last row before the opposing gate clear of deployments.</p>
           <p>A new courier in the lit column gains 1 health. The lantern moves from A to E and repeats. Survive a step across the river to gain 2 more.</p>
           <h3>Attack and defend</h3>
           <p>Couriers move immediately. An ally blocks movement. A 5 HP courier hitting a 3 HP enemy survives with 2 HP and stops for the turn. Ties remove both. Stepping past the last row deals remaining health as gate damage.</p>
-          <p>One Watchtower can stand per side. It fires for 1 before movement at an enemy courier up to one space away, including diagonals. It favors its own row, then its column, then A through E.</p>
+          <p>Gold marks the lit lane. Tap the gold lantern to see its bonus. Tea House boosts new couriers in neighboring lanes starting next turn. Golden Monkey gets an extra boost beside any friendly building already standing.</p>
+          <p>You can have one of each building in play. The Watchtower stays put. It fires for 1 before movement at an enemy courier up to one space away, including diagonals. It favors its own row, then its column, then A through E.</p>
           <p>Finish both steps before checking gates. A fallen gate loses. After eight turns, highest health wins. Two fallen gates or a tie at the limit are draws.</p>
+          <p>Choose a rival after each battle. One win opens Firefly Market. Three wins open Goose Summit. Earlier rivals stay available.</p>
           <h3>Controller</h3>
-          <p>Choice A reveals. Choices A–D rate or select a card. Use the arrows to aim and Play/Pause to place, then press it again to march. Choice E undoes an order. Choice F starts reviews or repeats audio.</p>
+          <p>Choice A reveals. Choices A–D rate or select a card. Use the arrows to aim and Play/Pause to place, then press it again to march. Choice E undoes your last order or discards the selected card if no orders are queued. D discards and V previews. Choice F starts reviews or repeats audio.</p>
         </section>}
       {!attempt && !replay && <footer>
         <button onClick={() => navigate(page === 'battle' ? 'deck' : 'battle')} disabled={busy}>
-          {page === 'battle' ? canUpgrade ? 'My deck · Upgrade ready' : 'My deck' : 'Back to battle'}
+          {page === 'battle' ? canUpgrade ? 'My deck ↑' : 'My deck' : 'Back to battle'}
         </button>
+        {page==='battle' && <button className="lp-packs" disabled={busy} onClick={()=>navigate('packs')}>
+          {progress.offer?.length?'Pick a card':packReady?'Packs •':'Packs'}
+        </button>}
         {last && page === 'battle' ? <button disabled={busy} onClick={() => {
           setError('')
           setQueue([{ ...last, correcting: true }])

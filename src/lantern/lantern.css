@@ -171,3 +171,55 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-app * { transition: none }
 }
+
+/* A gold column is the deployment bonus. Green dots show legal spaces. */
+.lp-tiles button.sunlit { background-image:linear-gradient(140deg,#ffbf5040,#ffca6121) }
+.lp-tiles button.sunlit.open { background:#455c45; box-shadow:inset 0 0 0 1.5px var(--gold) }
+.lp-tiles .sunlit i { background:var(--gold); box-shadow:0 0 12px #ffc764 }
+.lp-columns button.is-lit { padding:0; min-height:27px; gap:1px; font-size:12px; border:1px solid #ffce7366 }
+.lp-columns span { height:27px }
+.lp-columns .lp-emblem { width:15px }
+.lp-app .lp-light-note { margin:3px 0 8px; color:var(--gold); font-size:12px; text-align:center }
+.lp-lamp-line,.lp-draw,.lp-goal { display:flex; align-items:center; gap:6px; justify-content:space-between; font-size:12px }
+.lp-lamp-line { color:var(--gold); margin-top:6px; font-weight:620 }
+.lp-lamp-line small,.lp-draw small { color:var(--muted); font-size:12px }
+.lp-draw { margin-top:8px }
+.lp-draw button { min-height:36px; padding:5px 9px; font-size:13px; color:var(--jade); border-color:#96dec344 }
+.lp-goal { padding:6px 10px 0; color:var(--muted) }
+.lp-goal progress { flex:1; width:0; max-width:120px; height:6px; accent-color:var(--jade); appearance:none; border:0; background:#112b32; border-radius:6px; overflow:hidden }
+.lp-goal progress::-webkit-progress-bar { background:#112b32 }
+.lp-goal progress::-webkit-progress-value { background:var(--jade) }
+.lp-goal progress::-moz-progress-bar { background:var(--jade) }
+.lp-app footer .lp-packs { color:var(--gold) }
+.lp-app .lp-rival-pick { justify-content:space-between; text-align:left; font-size:14px; min-height:49px }
+.lp-rival-pick small { font-size:12px; color:var(--muted); text-align:right }
+.lp-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
+.lp-app .lp-tabs button { color:var(--muted) }
+.lp-tabs button[aria-pressed=true],.lp-rival-pick[aria-pressed=true] { color:var(--jade); background:#78d1a718; border-color:var(--jade) }
+.lp-pack,.lp-slot { padding:14px; border-radius:16px; display:grid; gap:10px; border:1px solid var(--line); background:#0d2935a1 }
+.lp-pack { text-align:center; background:radial-gradient(ellipse at top,#366961,#163943 70%) }
+.lp-pack .lp-fan { display:flex; align-items:center; justify-content:center; padding:10px 0 4px }
+.lp-fan .lp-emblem { width:64px; border-radius:9px; padding:6px 2px; border:2px solid #c69e56; box-shadow:0 4px 8px #082a35a1; transform:rotate(-10deg) }
+.lp-fan .lp-emblem:nth-child(2) { z-index:1; margin:-15px -6px 0; transform:rotate(0) }
+.lp-fan .lp-emblem:nth-child(3) { transform:rotate(10deg) }
+.lp-slot>div { display:flex; gap:5px; align-items:center; justify-content:space-between }
+.lp-slot .lp-emblem { width:calc((100% - 35px)/8) }
+.lp-slot button { flex:1 }
+.lp-deck .lp-details .lp-cancel { background:transparent; color:#193a35; border-color:#193a3555 }
+.lp-deck .lp-details h2,.lp-deck .lp-details p { color:#193a35 }
+.lp-deck .lp-art .lp-emblem { background:none; width:min(130px,21svh) }
+.lp-deck article { grid-template-columns:40px minmax(0,1fr) auto }
+.lp-deck .lp-edit button { min-width:72px }
+.lp-deck .lp-primary { background:var(--gold); color:#392c17 }
+.lp-card strong { font-size:clamp(12px,3.55vw,15px) }
+@media (max-width:370px),(max-height:760px) {
+  .lp-app .lp-river { height:190px }
+  .lp-app .lp-hint { margin-top:1px }
+  .lp-wallet,.lp-caption { min-height:31px }
+  .lp-title { padding:0 }
+  .lp-lamp-line,.lp-lamp-line small,.lp-draw small,.lp-goal { font-size:11px }
+  .lp-plan button { padding:4px 6px }
+  .lp-app footer button { font-size:12px; padding:4px }
+  .lp-card strong { font-size:12px }
+  .lp-deck article { gap:6px }
+}

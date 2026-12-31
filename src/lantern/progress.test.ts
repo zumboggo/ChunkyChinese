@@ -94,7 +94,7 @@ describe('Lantern Pass and the shared schedule', () => {
     const train = {type:'level',card:'tower'} as const
     let p = (await lanternProgress({version:0,action:train})).progress
     expect([turns(p),ink(p)]).toEqual([12,24])
-    await expect(lanternProgress({version:p.version,action:train})).rejects.toThrow('level 1')
+    await expect(lanternProgress({version:p.version,action:train})).rejects.toThrow('36 Ink')
     while (!result(p.battle)) {
       const move = legal(p.battle,'you')[0] ?? null
       p = (await lanternProgress({version:p.version,action:{type:'play',orders:move?[move]:[]}})).progress
@@ -134,5 +134,35 @@ describe('Lantern Pass and the shared schedule', () => {
     expect([next.battle.you,next.battle.rival,ink(next)]).toEqual([gateHealth-2,gateHealth,12])
     expect(Array.isArray(next.battle.intent)).toBe(true)
     expect(await load()).toEqual(next)
+  })
+  it('keeps a paid booster and a discard across reloads and rejects double spends',async()=>{
+    await (await getDB()).put('settings',18,reviewCounter)
+    const p=await load()
+    const card=p.battle.deck[0]
+    const draw={type:'discard',card,orders:[]} as const
+    const next=(await lanternProgress({version:p.version,action:{...draw,orders:[]}})).progress
+    expect(ink(next)).toBe(18)
+    expect((await load()).battle.discarded?.out).toBe(card)
+    await expect(lanternProgress({version:next.version,action:{...draw,orders:[]}})).rejects.toThrow()
+    const bought=(await lanternProgress({version:next.version,action:{type:'pack'}})).progress
+    const saved=await load()
+    expect(saved.offer).toEqual(bought.offer)
+    expect(ink(saved)).toBe(0)
+    const claim={type:'claim',card:saved.offer![0]} as const
+    const chosen=(await lanternProgress({version:saved.version,action:claim})).progress
+    expect(chosen.collection).toEqual([claim.card])
+    expect(ink(chosen)).toBe(0)
+    await expect(lanternProgress({version:chosen.version,action:claim})).rejects.toThrow()
+  })
+
+  it('pays exactly one daily bonus after 12 Again ratings, including a corrected rating',async()=>{
+    for (let i=0;i<12;i++) {
+      const a={id:'event:'+i,before:await word(String(i))}
+      await rate(a,'again')
+      if (i===11) await rate({...a,correcting:true},'again')
+    }
+    const p=await load()
+    expect(p.daily).toMatchObject({count:12,bonus:6})
+    expect([p.reviews,ink(p),turns(p)]).toEqual([12,18,4])
   })
 })

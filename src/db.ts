@@ -1,4 +1,4 @@
-import { reviewCounter, type Attempt } from './lantern/reviews'
+import { dailyKey, earnReview, reviewCounter, type Attempt, type Daily } from './lantern/reviews'
 import {validReviewDays} from './scheduler'
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import JSZip from 'jszip'
@@ -1050,6 +1050,7 @@ export async function rateWordFsrs(
   if (attempt && !previous) {
     const store = tx.objectStore('settings')
     await store.put(Number(await store.get(reviewCounter) ?? 0) + 1, reviewCounter)
+    await store.put(earnReview(await store.get(dailyKey) as Daily | undefined,now),dailyKey)
   }
   const updatedWord = {
     ...word,
