@@ -1,0 +1,137 @@
+/* Bronze, jade, sapphire and gold. The numeral also identifies each tier. */
+.lp-app [data-rank] { --rim:#c58a4d; --gleam:#fff0bb; --enamel:#774426; --stock:#ffe5b6 }
+.lp-app [data-rank="II"] { --rim:#299c82; --gleam:#aaffde; --enamel:#075c52; --stock:#d6f8e2 }
+.lp-app [data-rank="III"] { --rim:#5895f3; --gleam:#d6f3ff; --enamel:#203f83; --stock:#dcecff }
+.lp-app [data-rank="IV"] { --rim:#ffc34d; --gleam:#fff7ad; --enamel:#912d21; --stock:#ffdb83 }
+.lp-hand .lp-card[data-rank] { border-color:var(--rim); background:linear-gradient(145deg,#fffcec,var(--stock)); box-shadow:0 1px 5px #0008,inset 0 0 0 1px var(--gleam) }
+.lp-hand .lp-card[data-rank="IV"]:not([aria-pressed=true]),.lp-print[data-rank="IV"] { outline:1px solid #a14125; box-shadow:0 0 9px #ffad365c,inset 0 0 0 1px #ffffd2 }
+.lp-hand-grade,.lp-grade { position:absolute; top:0; right:4px; background:var(--enamel); color:white; font:700 12px/1 Georgia,serif; padding:3px 3px 5px; min-width:18px; clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%); box-shadow:inset 0 0 0 1px var(--gleam) }
+.lp-app .lp-art[data-rank] .lp-painting { box-shadow:0 0 0 2px var(--rim),0 0 0 4px var(--gleam),0 0 0 6px var(--enamel) }
+.lp-mini { display:block; position:relative; aspect-ratio:1; border-radius:10px; padding:2px; background:linear-gradient(140deg,var(--gleam),var(--rim) 43%,var(--enamel) 65%,var(--gleam)); box-shadow:0 2px 5px #04111b88 }
+.lp-deck .lp-mini .lp-painting,.lp-mini .lp-painting { display:block; border-radius:8px; box-shadow:none; width:100%; background:none }
+.lp-deck .lp-thumb { display:block; align-self:start; background:none; border:0; padding:0 }
+.lp-deck .lp-edit button { padding:5px; min-height:39px; font-size:12px }
+.lp-deck .lp-edit button[aria-pressed=true] { color:var(--jade); border-color:var(--jade) }
+
+/* A pinned goal replaces only the compact meter on the board. */
+.lp-app .lp-compact-goal { display:flex; flex:1; min-height:22px; font-size:inherit; padding:0; gap:6px; white-space:nowrap; border:0; background:none; color:var(--jade) }
+.lp-compact-goal span { color:var(--paper); min-width:0; overflow:hidden; text-overflow:ellipsis }
+.lp-compact-goal progress { min-width:22px }
+.lp-saving-for { display:grid; align-items:center; grid-template-columns:42px minmax(0,1fr) auto; gap:9px; background:linear-gradient(115deg,#123e46,#0a2b3d); border:1px solid #a9dbbf7a; border-radius:14px; padding:10px; font-size:14px }
+.lp-shell>.lp-saving-for { margin:9px 2px 0 }
+.lp-saving-for>div { display:grid; gap:4px }
+.lp-saving-for strong { color:var(--paper); line-height:1.15 }
+.lp-saving-for small { color:var(--jade); font-size:12px }
+.lp-saving-for progress,.lp-book-title progress { display:block; width:100%; height:7px; appearance:none; border:none; background:#041a2c; border-radius:9px; overflow:hidden }
+.lp-saving-for progress::-webkit-progress-bar,.lp-book-title progress::-webkit-progress-bar { background:#041a2c }
+.lp-saving-for progress::-webkit-progress-value,.lp-book-title progress::-webkit-progress-value { background:linear-gradient(90deg,#309c86,#a6f7cd); transition:width .34s ease-out; border-radius:9px }
+.lp-saving-for progress::-moz-progress-bar,.lp-book-title progress::-moz-progress-bar { background:#82e3c0 }
+.lp-saving-for button { padding:6px 8px; font-size:12px; color:var(--gold) }
+
+/* The book and the card face inside a booster share one printable frame. */
+.lp-book-title { display:grid; align-items:center; grid-template-columns:1fr auto; gap:10px }
+.lp-book-title strong { color:var(--jade); font-size:14px }
+.lp-book-title progress { grid-column:1/-1 }
+.lp-families { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px }
+.lp-families button { flex-direction:column; border:1px solid #9fccdf3b; padding:4px 0; min-height:48px; font-size:clamp(9px,2.68cqw,12px); font-weight:600; letter-spacing:-.03em }
+.lp-families .lp-crest { font-size:16px }
+.lp-families button[aria-pressed=true] { border-color:var(--gold); background:#72532066 }
+.lp-album,.lp-reveal { display:grid; gap:13px 9px; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start }
+.lp-album button,.lp-reveal button { display:block; width:100%; padding:0; border:none; border-radius:10px; background:transparent; position:relative; perspective:650px }
+.lp-print { display:flex; flex-direction:column; width:100%; position:relative; padding:4px; border-radius:10px; border:2px solid var(--rim); color:#252023; background:linear-gradient(160deg,var(--rim),var(--gleam) 35%,#fff9e7 66%,var(--stock)); box-shadow:inset 0 0 0 1px var(--gleam),0 4px 7px #00101ebb; text-align:center; isolation:isolate }
+.lp-print .lp-window { position:relative; display:grid; width:100%; overflow:hidden; border-radius:6px; aspect-ratio:1.11; box-shadow:0 1px 0 var(--rim) }
+.lp-print .lp-window>.lp-painting { position:absolute; top:-5%; width:100%; border-radius:0; background:none }
+.lp-print .lp-stone { position:absolute; top:-4px; left:-4px; background:linear-gradient(#438ab8,#164270); box-shadow:0 2px 3px #11202c77; border:2px solid #fff0c4; color:white; width:23px; height:23px; border-radius:50%; font:bold 14px/19px system-ui }
+.lp-print>strong { font:bold clamp(12px,3.75cqw,17px)/1.05 Georgia,serif; min-height:2.1em; margin:3px 0 1px; display:grid; place-content:center; text-wrap:balance }
+.lp-print-stats { display:flex; align-items:center; justify-content:space-evenly; font:bold clamp(11px,3.4cqw,15px)/1.1 system-ui }
+.lp-print-stats>span { display:inline-flex; align-items:center; gap:1px }
+.lp-print-stats .lp-crest { color:var(--badge) }
+.lp-print-stats span:nth-child(2) { color:#953316 }
+.lp-print-stats span:nth-child(3) { color:#075148 }
+.lp-print-stats svg { width:1em; height:1em }
+.lp-print.lp-unknown { background:linear-gradient(140deg,#264659,#0a2536); color:#cfdee3; border-color:#618797; box-shadow:inset 0 0 0 1px #b8ced01c }
+.lp-unknown .lp-window { box-shadow:none; background:#052031 }
+.lp-unknown .lp-painting { filter:grayscale(.85); opacity:.28 }
+.lp-unknown .lp-window>svg { width:32%; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#ffdda0 }
+.lp-unknown .lp-stone { background:#1d394b; border-color:#8baeb4 }
+.lp-unknown .lp-crest { color:var(--badge-light) }
+.lp-book-pin { position:absolute; top:40%; left:0; background:#005547; color:#d9ffed; padding:3px 8px; font-size:11px; border-radius:0 7px 7px 0 }
+.lp-deck .lp-key { text-align:center; font-size:12px; color:var(--muted) }
+
+/* River booster. The fronts are always the saved offer, including short packs. */
+.lp-deck .lp-pack { position:relative; padding:18px 10px; gap:13px; background:radial-gradient(ellipse at 50% 27%,#48685a70,transparent 58%),linear-gradient(165deg,#103847,#041929); border-color:#dbac61b0; box-shadow:inset 0 0 0 3px #0b2633,inset 0 0 0 4px #cb964531 }
+.lp-pack small,.lp-panel small { color:var(--muted) }
+.lp-pack .lp-text-btn { background:none; color:var(--gold); border:0; min-height:35px }
+.lp-bundle { display:grid; place-items:center; padding:11px 0 15px; isolation:isolate }
+.lp-card-back { display:grid; place-items:center; border-radius:9px; background:repeating-radial-gradient(circle at 50% 50%,transparent 0 6px,#95dfc210 7px 8px),linear-gradient(155deg,#185763,#103341 53%,#061d34); border:2px solid #f5c782; color:#f8cf83; position:relative; box-shadow:0 6px 10px #0007; overflow:hidden }
+.lp-card-back>svg:first-child { width:100%; height:100%; position:absolute; inset:0 }
+.lp-card-back .lp-emblem { width:36%; background:none; z-index:1; filter:drop-shadow(0 0 7px #ff9d36a8) }
+.lp-bundle .lp-card-back { grid-area:1/1; width:min(30cqw,130px); aspect-ratio:5/7; transform-origin:bottom center }
+.lp-bundle .lp-card-back:first-child { transform:translate(-35%,6%) rotate(-16deg) }
+.lp-bundle .lp-card-back:nth-child(2) { transform:translate(35%,6%) rotate(16deg) }
+.lp-bundle .lp-card-back:last-child { transform:translateY(-6px) }
+.lp-reveal { display:flex; justify-content:center; gap:7px; padding:5px 0 }
+.lp-reveal button { width:calc((100% - 14px)/3) }
+.lp-flip { display:block; transform-style:preserve-3d; position:relative }
+.lp-flip .lp-card-back { position:absolute; inset:0; transform:rotateY(180deg); backface-visibility:hidden }
+.lp-flip .lp-print { backface-visibility:hidden; padding:3px }
+.lp-reveal [aria-pressed=true] .lp-print { outline:2px solid #ffffca; outline-offset:2px; box-shadow:0 0 15px #ffcb68a8 }
+.lp-opening .lp-flip { animation:lp-unseal .8s cubic-bezier(.24,.66,.25,1.08) both }
+.lp-opening button:nth-child(2) .lp-flip { animation-delay:.12s }
+.lp-opening button:nth-child(3) .lp-flip { animation-delay:.24s }
+.lp-opening button:first-child:not(:only-child) { --spread:72% }
+.lp-opening button:last-child:not(:only-child) { --spread:-72% }
+.lp-sealed .lp-card-back:last-child::after,.lp-opening .lp-print::after,.lp-celebrate .lp-print::after {
+  content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(115deg,transparent 32%,#fff6d495 47%,transparent 62%) 100% 0/340% 100%; pointer-events:none; animation:lp-shine .76s ease-out .65s both }
+@keyframes lp-unseal {
+  from { transform:translate(var(--spread,0),15%) rotateY(180deg) scale(.92) }
+  35% { transform:translateY(-7%) rotateY(177deg) }
+  to { transform:none }
+}
+@keyframes lp-shine { to { background-position:0 0 } }
+
+/* Upgrade ceremony and scouting. Dialogs use the viewport, even on a long page. */
+.lp-panel { margin:auto; padding:0; width:min(92vw,372px); max-height:94dvh; overflow:auto; overscroll-behavior:contain; border-radius:21px; background:radial-gradient(ellipse at 50% 18%,#275658,#082638 60%,#041928); border:1px solid var(--gold); box-shadow:0 14px 55px #0008,inset 0 0 0 4px #061b28,inset 0 0 0 5px #eabb6250; color:var(--paper); text-align:center }
+.lp-panel::backdrop { background:#000d19d9 }
+.lp-panel>div { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:20px 17px; overflow:hidden }
+.lp-panel button { width:100% }
+.lp-deck .lp-panel .lp-eyebrow { color:var(--gold); text-transform:uppercase; font-size:12px; letter-spacing:.15em; font-weight:bold }
+.lp-panel h2 { font-size:23px }
+.lp-trophy { position:relative; display:grid; place-items:center; isolation:isolate; padding:9px 0 }
+.lp-trophy .lp-print { width:clamp(105px,19svh,162px); transform:rotate(-3deg) }
+.lp-trophy .lp-print>strong { font-size:16px }
+.lp-trophy .lp-print-stats { font-size:14px }
+.lp-trophy .lp-grade { font-size:15px; min-width:24px }
+.lp-celebrate .lp-print { animation:lp-rise-card .74s cubic-bezier(.18,.66,.28,1.1) both; box-shadow:0 0 0 1px var(--gleam),0 0 24px var(--rim),0 10px 18px #061827a6 }
+.lp-rays,.lp-stars { position:absolute; width:min(100%,36svh); aspect-ratio:1; z-index:-1; pointer-events:none }
+.lp-rays { background:repeating-conic-gradient(from 15deg,#ffdb8f70 0 4deg,transparent 8deg 17deg); mask-image:radial-gradient(closest-side,#000,transparent); animation:lp-rays 1.7s ease-out both }
+.lp-stars i { position:absolute; left:49%; top:0; height:50%; transform-origin:50% 100%; color:#ffde8e }
+.lp-stars .lp-icon { display:block; filter:drop-shadow(0 0 3px #ffbb37); animation:lp-scatter 1.35s ease-out both }
+.lp-stars i:nth-child(even) .lp-icon { animation-delay:.18s; width:10px }
+@keyframes lp-rays { from { opacity:0; transform:rotate(-48deg) scale(.4) } 40% { opacity:1 } to { opacity:.67; transform:rotate(4deg) scale(1.36) } }
+@keyframes lp-scatter { from { opacity:0; transform:translateY(76px) scale(.2) } 40% { opacity:1 } to { opacity:0; transform:translateY(-5px) scale(.6) } }
+@keyframes lp-rise-card { from { opacity:0; transform:translateY(24px) scale(.45) rotate(9deg) } 68% { opacity:1; transform:translateY(-3px) scale(1.05) rotate(-5deg) } }
+.lp-offer-info,.lp-latest { display:grid; gap:5px; text-align:left }
+.lp-offer-info h3 { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.lp-offer-info .lp-crest { font:600 12px system-ui }
+.lp-panel .lp-lineup,.lp-slot>.lp-lineup { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px }
+.lp-lineup .lp-mini,.lp-lineup .lp-mini .lp-emblem { border-radius:6px }
+.lp-lineup .lp-mini { padding:1px }
+.lp-plan-deck>div>.lp-crest { font-size:12px }
+.lp-plan-deck>small { color:var(--muted) }
+.lp-plan-deck h3 { font:bold 18px Georgia,serif }
+.lp-deck .lp-pair-tip { display:grid; grid-template-columns:37px 1fr; align-items:start; gap:9px; padding:10px; border:1px solid #c89b503d; border-radius:12px; background:#031c2d99; font-size:13px; text-align:left }
+.lp-pair-tip strong { color:var(--gold) }
+.lp-deck .lp-pair-tip p { font-size:13px; margin-top:3px }
+@media(max-width:360px) {
+  .lp-deck .lp-pack { padding-inline:7px }
+  .lp-print>strong { font-size:11.5px }
+  .lp-print-stats { font-size:10.5px }
+  .lp-saving-for { grid-template-columns:34px minmax(0,1fr) auto; padding:8px; gap:6px }
+  .lp-saving-for small { font-size:11px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .lp-opening .lp-flip,.lp-celebrate .lp-print,.lp-sealed .lp-card-back:last-child::after,.lp-opening .lp-print::after,.lp-celebrate .lp-print::after,.lp-rays,.lp-stars .lp-icon { animation:none }
+  .lp-stars,.lp-print::after,.lp-card-back::after { display:none }
+  .lp-saving-for progress::-webkit-progress-value { transition:none }
+}

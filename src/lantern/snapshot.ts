@@ -1,7 +1,7 @@
 import { getDB } from '../db'
-import { gateHealth, isSpell, maxTurns, recruits, roster, trail, validTeam, type Card, type Move } from './battle'
+import { gateHealth, isSpell, maxTurns, nextPrice, recruits, roster, trail, validTeam, type Card, type Move } from './battle'
 import { lanternProgress } from './progress'
-import { ink, turns, type Save } from './session'
+import { ink, owns, turns, type Save } from './session'
 import {
   adoptLegacy, dailyKey, markChanged, recoveryKey, reviewCounter, revisionKey, saveKey, scoped, today,
   type Daily, type Revision, type SettingsStore,
@@ -27,6 +27,7 @@ export function validateSnapshot(input:unknown): Snapshot {
       roster.some(c=>s.levels.filter(x=>c===x).length>3)) return invalid()
   const b=s.battle, owned=s.collection??[], offer=s.offer??[], cleared=s.cleared??[]
   if (!cards(owned,recruits) || !cards(offer,recruits) || offer.length>3 || !unique([...owned,...offer]) ||
+      (s.goal!==undefined && (!owns(s,s.goal) || !nextPrice(s.goal,s.levels))) ||
       !Array.isArray(cleared) || !cleared.every(id=>trail.includes(id)) || !unique(cleared) ||
       (s.bounty!==undefined && !cleared.includes(s.bounty)) ||
       (s.teams!==undefined && (!s.teams || typeof s.teams!=='object' || !Object.keys(s.teams).every(k=>['1','2','3'].includes(k)))) ||

@@ -179,3 +179,20 @@ it('accepts game backups throughout each campaign battle, including final result
     }
   }
 })
+
+it('restores a pinned upgrade on another device and in a backup, including an unclaimed booster',async()=>{
+  const cloud=new Remote()
+  await review(32,phone)
+  await act({type:'track',card:'hare'},phone)
+  const before=await act({type:'pack'},phone)
+  const backup=await exportBackup(phone)
+  await reconcile(phone,cloud)
+  await reconcile(laptop,cloud)
+  expect(await progress(laptop)).toMatchObject({goal:'hare',offer:before.offer})
+  await importBackup(backup,user)
+  expect(await progress(user)).toMatchObject({goal:'hare',offer:before.offer})
+  const invalid=JSON.parse(backup)
+  invalid.lantern.save.goal='viper'
+  await expect(importBackup(JSON.stringify(invalid),user)).rejects.toThrow('Invalid Lantern')
+  expect((await progress(user)).goal).toBe('hare')
+})

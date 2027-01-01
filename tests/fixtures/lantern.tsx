@@ -6,7 +6,7 @@ import { deal } from '../../src/lantern/battle'
 import LanternPass from '../../src/lantern/LanternPass'
 import { saveKey, reviewCounter, today } from '../../src/lantern/reviews'
 
-const owner=['?effects','?local'].includes(location.search)?'guest':'00000000-0000-4000-a000-000000000001'
+const owner=['?effects','?collect','?local'].includes(location.search)?'guest':'00000000-0000-4000-a000-000000000001'
 async function start() {
   if (location.search==='?start') {
     const battle=deal()
@@ -42,9 +42,24 @@ async function start() {
     await importBackup(JSON.stringify({lantern:{format:1,save,reviews:60,daily:today()}}),owner)
     history.replaceState(null,'',location.pathname+'?local')
   }
+  const words=[]
+  if(location.search==='?collect') {
+    const db=await getDB()
+    if(await db.get('settings',saveKey) || await db.get('settings',reviewCounter) || await db.count('vocabWords')) {
+      throw new Error('Use a new browser context for this fixture.')
+    }
+    const battle=deal()
+    battle.deck=['panda','hare','tower','heron','frog','moth','ox','lynx']
+    const time=new Date().toISOString()
+    words.push({id:'test-lamp',word:'灯',meaning:'lamp',status:'new' as const,createdAt:time,updatedAt:time,
+      seenCount:0,correctCount:0,wrongCount:0,listenedSeconds:0})
+    const save={version:8,spent:0,levels:['panda','panda','panda','tower','tower','hare'],wins:0,matches:0,battle}
+    await importBackup(JSON.stringify({vocabWords:words,lantern:{format:1,save,reviews:236,daily:{...today(),count:11}}}),owner)
+    history.replaceState(null,'',location.pathname+'?local')
+  }
   const hotkeys=await getHotkeys()
   const settings=await getUserSettings()
   createRoot(document.getElementById('root')!).render(<LanternPass owner={owner} onExit={()=>{}}
-    words={[]} hotkeys={hotkeys} settings={settings} onReview={()=>{}} playAudio={async()=>{}} stopAudio={()=>{}}/>)
+    words={words} hotkeys={hotkeys} settings={settings} onReview={()=>{}} playAudio={async()=>{}} stopAudio={()=>{}}/>)
 }
 void start()
