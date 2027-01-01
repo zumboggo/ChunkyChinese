@@ -1,38 +1,22 @@
 import { useEffect, useState } from 'react'
 import {
-  isSpell, isBuilding, opponent, rank, resolve, rivalLevels, type Rival, cards, coordinate, deployment, front, gateHealth, lanes, legal, lit, maxTurns, remaining, result,
-  sameTile, skill, supply, type Card, type Frame, type Move, type Piece, type Tile,
+  isSpell, isBuilding, opponent, rank, resolve, rivalLevels, type Rival, cards, coordinate, deployment, front, lanes, legal, lit, maxTurns, remaining, result,
+  sameTile, skill, supply, type Card, type Move, type Piece, type Tile,
 } from './battle'
 import { CardFace, Details, Mark } from './CardFace'
 import { aim } from './aim'
+import { Formation, Gate } from './BattleMotion'
+import type { Beat } from './replay'
 import { factionOf, linked } from './factions'
 import { Crest, Emblem, Icon } from './Emblem'
 import { firstWinPrize, turns, type Progress } from './session'
 import { keys } from './study'
 import type { HotkeySettings } from '../types'
 
-function Gate({ health, rival }: { health: number; rival?: string }) {
-  return <div className={'lp-gate ' + (rival ? 'lp-rival' : 'lp-you')}>
-    <span>{rival ?? 'Your gate'}</span>
-    <div aria-hidden="true">{Array.from({length: gateHealth}, (_,i) => <i key={i} className={health > i ? 'full' : ''}/>)}</div>
-    <strong>{health} / {gateHealth}</strong>
-  </div>
-}
-
-function Token({ piece, preview }: { piece: Piece; preview: boolean }) {
-  const { side, row, lane, card, power } = piece
-  return <span aria-hidden="true" className={['lp-token','lp-'+side,preview?'is-order':'',isBuilding(card)?'is-fixed':''].join(' ')}
-    style={{ left: (10 + 20*lane)+'%', top: 'calc('+(12.5 + (3-row)*25)+'% '+(row>=2?'-':'+')+' 3px)' }}>
-    <Emblem card={card}/><b>{power}</b>
-    {(piece.frozen || piece.status || piece.swift) && <small className="lp-mark">
-      {piece.swift?'»':''}{piece.frozen?'❄':''}{piece.status==='growth'?'+1':piece.status==='poison'?'−1':''}
-    </small>}
-  </span>
-}
-
 interface BoardProps {
   progress: Progress
-  frame?: Frame
+  beat?: Beat
+  steps?: number
   busy: boolean
   hotkeys: HotkeySettings
   orders: Move[]
@@ -52,7 +36,8 @@ const pairLabel = {
 const tiles = [3,2,1,0].flatMap(row => lanes.map((_,lane) => ({row,lane})))
 type Inspection = {card: Card; hp?: number; rival?: boolean; status?: Piece['status']}
 
-export function Board({ progress, frame, busy, hotkeys, orders, stage, play, study, skip, rematch, discard, trail }: BoardProps) {
+export function Board({ progress, beat, steps, busy, hotkeys, orders, stage, play, study, skip, rematch, discard, trail }: BoardProps) {
+  const frame=beat?.frame
   const { battle:b, levels } = progress
   const hand = b.deck.slice(0,4)
   const options = legal(b,'you',orders)
@@ -161,7 +146,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
       <button disabled={busy || !!frame || !!future} onClick={trail}>Challenges ›</button>
     </div>
     <div className="lp-field">
-      <Gate health={shown.rival} rival={opponent(b).name}/>
+      <Gate key={'rival-'+beat?.index} beat={beat} health={shown.rival} rival={opponent(b).name}/>
       <div className="lp-columns" aria-label="Lanes">
         {lanes.map((l,i) => i===light ? <button key={l} className="is-lit"
           aria-expanded={explainLight} aria-label={'Lit lane '+l+', explain bonus'} onClick={()=>explain(!explainLight)}>
@@ -180,7 +165,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
             const target = !frame && !future && !end && match
             const enemySpell = !frame && !future && b.intent.find(m=>isSpell(m.card) && sameTile(t,m))
             const cast = order && isSpell(order.card)
-            const struck = marks.some(m=>sameTile(m,t))
+            const struck = !beat && marks.some(m=>sameTile(m,t))
             const desc = piece ? (piece.side==='you'?'Your ':'Rival ')+cards[piece.card].name+
               ', '+piece.power+' HP'+(piece.status?', '+piece.status:'')+(piece.frozen?', frozen':'')+
               (enemySpell?', rival casts '+cards[enemySpell.card].name:'')+(plans.includes(piece)?', planned':'') : ''
@@ -201,9 +186,9 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
             </button>
           })}
         </div>
-        {pieces.map(p=><Token key={p.id} piece={p} preview={plans.includes(p)}/>)}
+        <Formation pieces={pieces} plans={plans} beat={beat}/>
       </div>
-      <Gate health={shown.you}/>
+      <Gate key={'you-'+beat?.index} beat={beat} health={shown.you}/>
     </div>
     {future && final ? <section className="lp-result lp-forecast">
         <h2>Turn preview</h2>
@@ -215,7 +200,13 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
         <p>Final damage · {opponent(b).name} −{b.rival-final.rival} · You −{b.you-final.you}</p>
         <p>No turn spent.</p>
         <button className="lp-primary" autoFocus onClick={()=>showForecast(false)}>Back to orders</button>
-      </section> : frame ? <div className="lp-result"><p role="status">{frame.label}</p><button onClick={skip}>Skip replay</button></div>
+      </section> : beat ? <section className="lp-result lp-march">
+        <div><span>{beat.frame.moving==='you'?'Your march':beat.frame.moving==='rival'?'Rival march':'Battle'} · {beat.index+1}/{steps}</span>
+          <button onClick={skip}>Skip replay</button>
+        </div>
+        <progress max={steps} value={beat.index+1} aria-label="Battle replay"/>
+        <p role="status">{beat.frame.label}</p>
+      </section>
       : end ? <section className="lp-result">
         <h2>{end}</h2>
         <p>{end==='Victory'?opponent(b).name+' carries the mayor home.':end==='Draw'?'The mayor may have to fly.':'Your team carries the mayor uphill.'} You keep all earned Ink.</p>
