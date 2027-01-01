@@ -43,6 +43,7 @@ export interface CloudAuthState {
 }
 
 export interface CloudSyncResult {
+  lantern?: 'synced'|'updated'|'pending'|'conflict'
   pushedReaderTexts: number
   pulledReaderTexts: number
   pushedWords: number
@@ -180,6 +181,14 @@ async function runSyncNow(): Promise<CloudSyncResult> {
   const user = userData.user
   if (!user) throw new Error('Sign in before syncing.')
 
+  // The small game snapshot can sync even if a larger library transfer fails.
+  // An unavailable game service must not block word or reader sync.
+  let lantern: CloudSyncResult['lantern']='pending'
+  try {
+    const { syncGame } = await import('./lantern/cloud')
+    lantern = (await syncGame(supabase,user.id)).status
+  } catch { /* A later sync retries the durable local revision. */ }
+
   const [remoteWords, remoteEvents, remoteReaderProgress, remoteReaderSessions, localWords, localEvents, localReaderProgress, localReaderSessions, metadata] = await Promise.all([
     fetchRemoteWords(),
     fetchRemoteEvents(),
@@ -274,6 +283,7 @@ async function runSyncNow(): Promise<CloudSyncResult> {
   await saveSyncMetadata({ userId: user.id, lastSyncedAt: syncedAt })
 
   return {
+    lantern,
     ...textSync,
     pushedWords: wordRows.filter((row) => !remoteWordIds.has(row.word_id)).length,
     pulledWords: pulledWords.length,

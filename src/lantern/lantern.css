@@ -330,3 +330,37 @@
   .lp-selection .lp-draw span { font-size:12px }
 }
 @media (prefers-reduced-motion:reduce) { .lp-app * { transition:none } }
+
+/* Keep the hand, a short skill summary and the action row together. */
+.lp-selection .lp-hint { position:relative; min-width:0; padding-right:16px }
+.lp-selection .lp-hint::after { content:'›'; position:absolute; right:5px; color:var(--gold); font-size:18px }
+.lp-hint strong,.lp-hint small { width:100%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.lp-hint .lp-crest { vertical-align:top }
+.lp-tiles button.aim { outline:2px solid #ffdc81; outline-offset:1px }
+.lp-goal .lp-save-status { border:0; min-height:25px; padding:2px 4px; background:transparent; color:var(--gold); font-size:12px }
+.lp-storage { width:min(92vw,370px); max-height:92dvh; padding:18px; color:var(--paper); background:#0a2738; border:1px solid var(--gold); border-radius:18px; box-shadow:0 12px 40px #0009 }
+.lp-storage::backdrop { background:#031421c9 }
+.lp-storage[open] { display:grid; gap:12px }
+.lp-storage p { color:var(--muted); font:500 14px/1.45 system-ui,sans-serif }
+.lp-storage button { display:flex; flex-direction:column; gap:5px; color:var(--gold) }
+.lp-storage small { font-weight:500; color:var(--paper) }
+.lp-storage h2 { color:var(--gold) }
+@media (max-height:880px), (max-width:375px) {
+  .lp-goal .lp-save-status { min-height:22px; font-size:11px }
+  .lp-selection .lp-hint { padding:4px 13px 4px 6px }
+  .lp-selection .lp-hint::after { right:4px; font-size:15px }
+  .lp-app footer button { padding-inline:1px }
+  .lp-app footer .lp-icon { width:16px; margin-right:0 }
+  .lp-selection small.lp-linked { font-size:11px }
+}
+@media (max-height:880px) and (min-height:811px) {
+  .lp-river { height:clamp(190px,calc(100svh - 651px),226px) }
+  .lp-gate { min-height:26px }
+  .lp-plan,.lp-lamp-line { min-height:26px }
+  .lp-selection { margin-block:6px }
+}
+@media (max-height:760px) {
+  .lp-river { height:clamp(165px,calc(100svh - 566px),184px) }
+  .lp-initiative,.lp-caption { min-height:26px }
+  .lp-app footer { margin-top:2px }
+}

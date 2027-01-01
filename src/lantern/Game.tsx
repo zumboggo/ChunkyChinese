@@ -42,7 +42,7 @@ export default function Game(props: GameProps) {
       current = false
       window.removeEventListener('focus', load)
     }
-  }, [store])
+  }, [store, props.refreshToken])
 
   const studying = !!attempt
   useEffect(() => {
@@ -50,7 +50,7 @@ export default function Game(props: GameProps) {
   }, [page, studying])
 
   function finishReplay() {
-    if (replay) setProgress(replay.next)
+    if (replay) setProgress(p=>p && p.version>replay.next.version?p:replay.next)
     setReplay(undefined)
   }
   useEffect(() => {
@@ -58,7 +58,7 @@ export default function Game(props: GameProps) {
     const timer = window.setTimeout(() => {
       if (replay.frames.length > 1) setReplay({ ...replay, frames: replay.frames.slice(1) })
       else {
-        setProgress(replay.next)
+        setProgress(p=>p && p.version>replay.next.version?p:replay.next)
         setReplay(undefined)
       }
     }, 720)
@@ -140,6 +140,7 @@ export default function Game(props: GameProps) {
       <div className="lp-goal">
         <span>{todayCount>=dailyGoal?'✓ Daily bonus · +'+dailyPrize+' Ink':'Today · '+todayCount+'/'+dailyGoal+' for +'+dailyPrize+' Ink'}</span>
         <progress max={dailyGoal} value={Math.min(dailyGoal,todayCount)} aria-label="Daily review goal"/>
+        {props.saveControl}
       </div>
       {error && <p className="lp-alert" role="status">{error}</p>}
       {attempt ? <Review key={attempt.id + String(attempt.correcting)} {...props} attempt={attempt} onBack={leaveReview} onSaved={saved}/>
@@ -162,9 +163,9 @@ export default function Game(props: GameProps) {
           <p>Every review earns a light and one Ink. Three lights become a turn. Even Again counts. Your 12th in-game review each day earns 6 extra Ink. All ratings count equally.</p>
           <h3>Recruit and train</h3>
           <p>Open a booster for 18 Ink and keep one of up to three unowned cards. Go to My deck to swap it in. Each card starts at I. Train it to II, III and IV for 12, 36 and 96 Ink. Save up to three lineups and switch between battles before your first discard.</p>
-          <p>{props.onExit?'Your reviews use your selected flashcards and regular schedule. Your game saves on this device.':'This playtest uses sample words. Reloading resets the practice match.'}</p>
+          <p>{props.onExit?'Your reviews use your selected flashcards and regular schedule. Your game saves on this device after each review and move. Sign in for cloud sync. Tap the save indicator to check its status or recover a copy.':'This playtest uses sample words. Reloading resets the practice match.'}</p>
           <h3>Plan your purchases</h3>
-          <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again for details.</p>
+          <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again or tap the card summary for its full skill and faction effect.</p>
           <p>Jade is yours. Coral belongs to your rival. Dashed pieces are orders. The rival reserves its spaces first. Tap a glowing space to place a card. Tap the planned piece to take it back. You can place several different cards before you march.</p>
           <p>Once per turn, select an unplaced card and tap Discard to replace it with the named draw. The discarded card goes to the bottom. It costs nothing and cannot be undone. Tap Preview after placing an order to see the result or step through the march by row.</p>
           <h3>Push the front line</h3>
@@ -190,7 +191,7 @@ export default function Game(props: GameProps) {
           <p>Finish both armies’ moves before checking gates. A fallen gate loses. After eight turns, highest health wins. Two fallen gates or a tie at the limit are draws.</p>
           <p>Tap Challenges to scout all eight decks. One win opens Firefly Market, three open Goose Summit, then each win opens one more rival through Sky Citadel. Earn 6 bonus Ink the first time you defeat each rival. You can switch before your first placement or discard, or after the battle.</p>
           <h3>Controller</h3>
-          <p>Choice A reveals. Choices A–D rate or select a card. Use the arrows to aim and Play/Pause to place, then press it again to march. Choice E undoes your last order or discards the selected card if no orders are queued. D discards and V previews. Choice F starts reviews or repeats audio.</p>
+          <p>Choice A reveals. Choices A–D rate or select a card. Use left and right to cycle through every legal target, including diagonals. Up and down jump rows. Press Play/Pause to place, then press it again to march. Choice E undoes your last order or discards the selected card if no orders are queued. D discards and V previews. Choice F starts reviews or repeats audio.</p>
         </section>}
       {!attempt && !replay && <footer>
         <button onClick={() => navigate(page === 'battle' ? 'deck' : 'battle')} disabled={busy}>

@@ -1,17 +1,18 @@
 import { getDB } from '../db'
 import { choose, deal, gateHealth, maxTurns, type Frame } from './battle'
 import { advance, type Change, type Save } from './session'
-import { dailyKey, reviewCounter, today, type Daily } from './reviews'
+import { adoptLegacy, markChanged, scoped, saveKey, dailyKey, reviewCounter, today, type Daily } from './reviews'
 
-export const saveKey = 'lantern:game:v1'
+export { saveKey } from './reviews'
 
 // Serialize spending across tabs. The durable save always precedes the replay.
-export async function lanternProgress(change?: Change) {
+export async function lanternProgress(change?: Change, owner='guest') {
   const db = await getDB()
   const tx = db.transaction('settings', 'readwrite')
-  const reviews = Number(await tx.store.get(reviewCounter) ?? 0)
-  const daily = today(await tx.store.get(dailyKey) as Daily | undefined)
-  const saved = await tx.store.get(saveKey) as Save | undefined
+  await adoptLegacy(tx.store,owner)
+  const reviews = Number(await tx.store.get(scoped(reviewCounter,owner)) ?? 0)
+  const daily = today(await tx.store.get(scoped(dailyKey,owner)) as Daily | undefined)
+  const saved = await tx.store.get(scoped(saveKey,owner)) as Save | undefined
   let save: Save = saved ?? { version: 0, spent: 0, levels: [], wins: 0, matches: 0, battle: deal() }
   // Older saves had one home-row order and eight gate health. Preserve the
   // existing board, damage, deck, counters and result when moving to Supply.
@@ -30,7 +31,8 @@ export async function lanternProgress(change?: Change) {
     save = update.save
     frames = update.frames
   }
-  if (!saved || change || legacy) await tx.store.put(save, saveKey)
+  if (!saved || change || legacy) await tx.store.put(save, scoped(saveKey,owner))
+  if (change || legacy) await markChanged(tx.store,owner)
   await tx.done
   return { progress: { ...save, reviews, daily }, frames }
 }

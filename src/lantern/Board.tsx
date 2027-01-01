@@ -4,7 +4,8 @@ import {
   sameTile, skill, supply, type Card, type Frame, type Move, type Piece, type Tile,
 } from './battle'
 import { CardFace, Details, Mark } from './CardFace'
-import { factionOf, factions, linked } from './factions'
+import { aim } from './aim'
+import { factionOf, linked } from './factions'
 import { Crest, Emblem, Icon } from './Emblem'
 import { firstWinPrize, turns, type Progress } from './session'
 import { keys } from './study'
@@ -44,6 +45,10 @@ interface BoardProps {
   discard: (card: Card) => void
 }
 
+const pairLabel = {
+  reed:'Poison or hatch a Frog', frost:'Freeze one enemy', gear:'+1 HP to Clockwork',
+  wind:'+1 step for Windborne', neutral:'',
+}
 const tiles = [3,2,1,0].flatMap(row => lanes.map((_,lane) => ({row,lane})))
 type Inspection = {card: Card; hp?: number; rival?: boolean; status?: Piece['status']}
 
@@ -84,9 +89,9 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
   const canDiscard = !placed && !b.discarded && !busy && !end && !frame && !future
   const light = lit(turn)
   const short = (c: Card) => c==='tower'?'Tower':cards[c].name.split(' ').at(-1)
-  const hint = placed && isSpell(card)?'Spell queued at '+coordinate(placed)+'. Tap the target to undo.':placed ? 'Placed on '+coordinate(placed)+' · '+preview!.power+' health. Tap the piece to undo.' :
-    price>left ? 'Needs '+(price-left)+' more Supply. '+skill(card,levels) :
-    isSpell(card)?(free.length?'Tap a highlighted target. ':'No valid targets yet. ')+skill(card,levels) :
+  const hint = placed && isSpell(card)?'Spell at '+coordinate(placed)+' · Tap to undo':placed ? coordinate(placed)+' · '+preview!.power+' HP · Tap to undo' :
+    price>left ? 'Needs '+(price-left)+' more Supply.' :
+    isSpell(card) && !free.length?'No valid targets yet.' :
     !free.length ? isBuilding(card) && b.pieces.some(p=>p.side==='you'&&p.card===card) ? 'Your '+cards[card].name+' is already standing.' : 'No open space for this card.' :
     skill(card,levels)
   const choose = (c: Card) => {
@@ -127,18 +132,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
       else if (k==='d' && canDiscard) discard(card)
       else if (k==='v' && (orders.length || forced)) startForecast()
       else if (k.startsWith('arrow')) {
-        const vertical = k==='arrowup'||k==='arrowdown'
-        const sign = k==='arrowup'||k==='arrowright'?1:-1
-        let dest = free[0]
-        if (cursor) {
-          for (let step=1;step<=5;step++) {
-            const next = vertical ? { ...cursor,row:(cursor.row+4+sign*step)%4 } :
-              { ...cursor,lane:(cursor.lane+5+sign*step)%5 }
-            const match = free.find(m=>sameTile(m,next))
-            if (match) { dest=match; break }
-          }
-        }
-        if (dest) point(dest)
+        point(aim(free,cursor,k))
       } else if (k===hotkeys.choiceF) study()
       else if (k===hotkeys.choiceE || k==='backspace') {
         const last = orders.at(-1)
@@ -235,7 +229,7 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
           <small className="lp-intent">{b.intent.length?'Rival · '+b.intent.map(coordinate).join(' + '):'Rival passes'}</small>
         </div>
         <div className="lp-plan">
-          <span>{orders.length ? orders.map(coordinate).join(' · ')+' queued' :
+          <span aria-live="polite">{cursor ? (isSpell(card)?'Cast at ':'Place at ')+coordinate(cursor) : orders.length ? orders.map(coordinate).join(' · ')+' queued' :
             !options.length?'March without placing a card':free.length?isSpell(card)?'Tap a marked piece':'Tap a glowing space':isSpell(card)?'No spell target':'Choose an affordable card'}</span>
           {(orders.length>0 || forced) && <button onClick={startForecast} disabled={busy}>Preview</button>}
           {orders.length>0 && <button disabled={busy} onClick={()=>undo(orders.at(-1)!)}>↶ Undo</button>}
@@ -251,8 +245,9 @@ export function Board({ progress, frame, busy, hotkeys, orders, stage, play, stu
         <div className="lp-selection">
           <button className="lp-hint" onClick={()=>inspect({card})} aria-label={'Inspect '+cards[card].name}>
             <strong>{cards[card].name} {rank(card,levels)} · <Crest id={factionOf[card]} label/></strong>
-            <small>{hint}</small>
-            {paired && <small className="lp-linked">{placed?'Paired':'Pair ready'} · {factions[factionOf[card]].effect}</small>}
+            {paired && (placed || free.length>0)
+              ? <small className="lp-linked">{placed?'Paired':'Ready'} · {pairLabel[factionOf[card]]}</small>
+              : <small>{hint}</small>}
           </button>
           <button className="lp-draw" disabled={!canDiscard} onClick={()=>discard(card)} aria-label={b.discarded?'Discard used':'Discard '+cards[card].name+', draw '+cards[b.deck[4]].name+' for free'}>
             <span><Icon kind="draw"/> {b.discarded?'Discard used':'Discard '+short(card)}</span>
