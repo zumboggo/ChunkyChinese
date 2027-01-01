@@ -8,6 +8,7 @@ export interface Save {
   version: number
   spent: number
   levels: Card[]
+  goal?: Card
   wins: number
   matches: number
   battle: Battle
@@ -41,6 +42,8 @@ export type Action =
   | { type: 'discard'; card: Card; orders: Move[] }
   | { type: 'level' | 'claim'; card: Card }
   | { type: 'pack' }
+  | { type: 'track'; card?: Card }
+  | { type: 'equip'; team: Card[] }
   | { type: 'rematch'; rival?: Rival }
   | { type: 'challenge'; rival: Rival }
   | { type: 'swap'; out: Card; into: Card }
@@ -48,7 +51,7 @@ export type Action =
 
 export function advance(p: Progress, action: Action, random = Math.random): { save: Save; frames: Frame[] } {
   const { version, spent, levels, wins, matches, battle, collection, offer, teams, cleared, bounty } = p
-  const save: Save = { version:version+1, spent, levels, wins, matches, battle, collection, offer, teams, cleared, bounty }
+  const save: Save = { version:version+1, spent, levels, goal:p.goal, wins, matches, battle, collection, offer, teams, cleared, bounty }
   const finished = result(battle)
   let frames: Frame[] = []
   switch (action.type) {
@@ -73,6 +76,13 @@ export function advance(p: Progress, action: Action, random = Math.random): { sa
     case 'discard':
       save.battle = discard(battle,action.card,action.orders)
       break
+    case 'track': {
+      if (action.card!==undefined && (!owns(p,action.card) || !nextPrice(action.card,levels))) {
+        throw new Error('Choose an owned card below level IV.')
+      }
+      save.goal=action.card
+      break
+    }
     case 'level': {
       if (!canTrain(battle)) throw new Error('Train between battles.')
       if (!owns(p,action.card)) throw new Error('Recruit this card first.')
@@ -80,6 +90,7 @@ export function advance(p: Progress, action: Action, random = Math.random): { sa
       if (!price) throw new Error('This card is fully trained.')
       if (ink(p)<price) throw new Error('This upgrade costs '+price+' Ink.')
       save.levels = [...levels,action.card]
+      if (save.goal===action.card) delete save.goal
       break
     }
     case 'pack': {
@@ -106,9 +117,10 @@ export function advance(p: Progress, action: Action, random = Math.random): { sa
     case 'saveTeam':
       save.teams = {...teams,[action.slot]:[...battle.deck]}
       break
+    case 'equip':
     case 'loadTeam': {
-      const team = teams?.[action.slot]
-      if (!canEdit(battle) || !team || !validTeam(team) || team.some(c=>!owns(p,c))) throw new Error('Choose a saved deck between battles.')
+      const team = action.type==='equip'?action.team:teams?.[action.slot]
+      if (!canEdit(battle) || !team || !validTeam(team) || team.some(c=>!owns(p,c))) throw new Error('Choose an available deck between battles.')
       save.battle = replaceTeam(battle,team)
       break
     }

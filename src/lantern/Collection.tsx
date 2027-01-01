@@ -1,24 +1,32 @@
 import { useState } from 'react'
-import { cardLabel, cards, gifts, nextBenefit, nextPrice, opener, rank, ranks, recruits, roster, skill, stats, training, type Card } from './battle'
+import { cardLabel, cards, gifts, nextBenefit, nextPrice, opener, rank, ranks, roster, skill, stats, training, type Card } from './battle'
 import { factionIds, factionOf, factionRule, factions, partners, type Faction } from './factions'
-import { Crest, Emblem } from './Emblem'
-import { canEdit, canTrain, ink, missing, owns, packPrice, swapAllowed, type Action, type Progress, type Slot } from './session'
+import { Crest } from './Emblem'
+import { canEdit, canTrain, ink, owns, swapAllowed, type Action, type Progress } from './session'
+import { goalInfo } from './collect'
+import { GoalMeter, PairTip, Panel, Portrait, Trophy } from './CollectArt'
+import { Book, Packs } from './Discover'
+import { Lineups } from './Lineups'
 
-type Tab = 'Cards' | 'Boosters' | 'Saved'
+const tabs=['Cards','Book','Packs','Decks'] as const
+type Tab=typeof tabs[number]
+type Mode='inspect'|'confirm'|'upgraded'|'recruited'
 interface Props {
-  p: Progress
-  busy: boolean
-  act: (action: Action) => void
-  openPacks: boolean
+  p:Progress
+  busy:boolean
+  act:(action:Action)=>Promise<Progress|undefined>
+  openPacks:boolean
+  review:()=>void
+  queued:boolean
 }
 
-export function Collection({p,busy,act,openPacks}: Props) {
-  const [tab,setTab] = useState<Tab>(openPacks || p.offer?.length ? 'Boosters' : 'Cards')
+export function Collection({p,busy,act,openPacks,review,queued}:Props) {
+  const [tab,setTab]=useState<Tab>(openPacks?'Packs':'Cards')
   const [filter,setFilter]=useState('All')
   const [family,setFamily]=useState<Faction>()
-  const [out,swap] = useState<Card>()
-  const [confirm,setConfirm] = useState<Card>()
-  const [overwrite,setOverwrite] = useState<Slot>()
+  const [out,swap]=useState<Card>()
+  const [panel,setPanel]=useState<{card:Card;mode:Mode;version:number}>()
+  const goal=goalInfo(p)
   const team = roster.filter(c=>p.battle.deck.includes(c))
   const reserve = roster.filter(c=>!team.includes(c) && owns(p,c))
   const cheap = team.filter(opener).length
@@ -47,24 +55,34 @@ export function Collection({p,busy,act,openPacks}: Props) {
     return <small className="lp-partners"><Crest id={factionOf[c]} label/>
       {count?' · '+count+(count===1?' partner':' partners'):''}</small>
   }
-  const left = missing(p)
-  const edit = canEdit(p.battle), train = canTrain(p.battle)
-  const wallet = ink(p)
-  const selectTab = (next: Tab) => {
+  const edit=canEdit(p.battle), train=canTrain(p.battle)
+  const wallet=ink(p)
+  function selectTab(next:Tab) {
     setFilter('All')
     setFamily(undefined)
     swap(undefined)
-    setConfirm(undefined)
-    setOverwrite(undefined)
+    setPanel(undefined)
     setTab(next)
     window.scrollTo(0,0)
+  }
+  function show(card:Card,mode:Mode='inspect') {
+    setPanel({card,mode,version:p.version})
+  }
+  async function track(card:Card) {
+    const next=await act({type:'track',card:p.goal===card?undefined:card})
+    setPanel(undefined)
+    if(next?.goal) selectTab('Cards')
+  }
+  async function purchase(card:Card,type:'claim'|'level') {
+    const next=await act({type,card})
+    setPanel(next?{card,mode:type==='claim'?'recruited':'upgraded',version:next.version}:undefined)
   }
   function row(card: Card) {
     const c = cards[card], bench = reserve.includes(card)
     const cost = nextPrice(card,p.levels)
     const valid = out && swapAllowed(p,out,card)
     return <article key={card} className={out===card?'is-out':''}>
-      <Emblem card={card}/>
+      <button className="lp-thumb" aria-label={'Inspect '+c.name} onClick={()=>show(card)}><Portrait card={card} levels={p.levels}/></button>
       <div><strong>{c.name} · {rank(card,p.levels)}</strong>
         {badge(card)}<small>{stats(card,p.levels)}</small>
         <p>{skill(card,p.levels)}</p>
@@ -73,93 +91,90 @@ export function Collection({p,busy,act,openPacks}: Props) {
       <div className="lp-edit">
         {edit && (!bench || out) && <button disabled={busy || (bench && !valid)}
           onClick={()=>{
-            if (!bench) { setFilter('All'); setFamily(undefined); swap(out===card?undefined:card); setConfirm(undefined); window.scrollTo(0,0) }
-            else if (out) { act({type:'swap',out,into:card}); selectTab('Cards') }
+            if (!bench) { setFilter('All'); setFamily(undefined); swap(out===card?undefined:card); window.scrollTo(0,0) }
+            else if (out) { void act({type:'swap',out,into:card}); selectTab('Cards') }
           }}>{bench?valid?'Bring in':'Blocked':out===card?'Cancel':'Swap'}</button>}
-        {cost && !out && <button disabled={busy || !train || wallet<cost}
-          aria-label={'Train '+c.name+' for '+cost+' Ink'}
-          onClick={()=>setConfirm(card)}>↑ {cost} Ink</button>}
+        {cost && !out && <>
+          {train && wallet>=cost && <button disabled={busy} aria-label={'Train '+c.name+' for '+cost+' Ink'}
+            onClick={()=>show(card,'confirm')}>↑ {cost} Ink</button>}
+          <button disabled={busy} aria-label={(p.goal===card?'Clear goal for ':'Set goal for ')+c.name}
+            aria-pressed={p.goal===card} onClick={()=>void track(card)}>{p.goal===card?'✓ Goal':'Set goal'}</button>
+        </>}
       </div>
     </article>
   }
 
+
+  function detail() {
+    if(!panel || panel.version!==p.version) return null
+    const {card,mode}=panel
+    const owned=owns(p,card)
+    const confirming=mode==='confirm'
+    const upgraded=mode==='upgraded'
+    const celebrate=upgraded || mode==='recruited'
+    const info=goalInfo(p,card)
+    const close=()=>setPanel(undefined)
+    const title=confirming?'Confirm upgrade':upgraded?'Upgrade complete':celebrate?'New recruit':cards[card].name
+    const levels=confirming?[...p.levels,card]:p.levels
+    return <Panel key={mode} title={title} busy={busy} close={close}>
+      <small className="lp-eyebrow">{mode==='inspect'?(owned?team.includes(card)?'In your deck':'Reserve':'Undiscovered'):title}</small>
+      <Trophy card={card} levels={levels} celebrate={celebrate}/>
+      <h2>{cards[card].name}{owned && ' · '+rank(card,levels)}</h2>
+      <small><Crest id={factionOf[card]} label/> · {stats(card,levels)}</small>
+      {confirming && info ? <>
+        <strong>Level {rank(card,p.levels)} → {info.level}</strong>
+        <p>{nextBenefit(card,p.levels)}</p>
+        <small>{wallet} Ink → {wallet-info.cost} Ink{p.goal && p.goal!==card && ' · Also used for your '+cards[p.goal].name+' goal'}</small>
+        <button className="lp-primary" disabled={busy || !train || info.remaining>0}
+          onClick={()=>void purchase(card,'level')}>Spend {info.cost} Ink</button>
+      </> : <>
+        <p>{upgraded?nextBenefit(card,p.levels.slice(0,-1)):skill(card,p.levels)}</p>
+        {upgraded && <strong>Level {rank(card,p.levels.slice(0,-1))} → {rank(card,p.levels)} · All decks</strong>}
+        {!upgraded && <PairTip p={p} card={card}/>}
+        {!owned && <button className="lp-primary" onClick={()=>selectTab('Packs')}>Find in packs</button>}
+        {owned && !info && <strong>Fully trained</strong>}
+        {info && <>
+          <small>Next · {info.level} · {info.cost} Ink · {nextBenefit(card,p.levels)}</small>
+          {!celebrate && train && !info.remaining && <button className="lp-primary" disabled={busy}
+            onClick={()=>show(card,'confirm')}>Upgrade to {info.level} · {info.cost} Ink</button>}
+          <button disabled={busy} onClick={()=>void track(card)}>{p.goal===card?'Clear goal':'Set goal for level '+info.level}</button>
+        </>}
+        {mode==='recruited' && <button className="lp-primary" onClick={()=>selectTab('Cards')}>View my cards</button>}
+      </>}
+      <button disabled={busy} onClick={close}>{confirming?'Cancel':celebrate?'Done':'Close'}</button>
+    </Panel>
+  }
+
   return <section className="lp-deck">
     <div className="lp-tabs">
-      {(['Cards','Boosters','Saved'] as const).map(t=><button key={t} aria-pressed={tab===t}
-        onClick={()=>selectTab(t)}>{t}{t==='Boosters' && p.offer?.length?' •':''}</button>)}
+      {tabs.map(t=><button key={t} aria-pressed={tab===t} disabled={busy}
+        onClick={()=>selectTab(t)}>{t}{t==='Packs' && p.offer?.length?' •':''}</button>)}
     </div>
-    {tab==='Boosters' ? <>
-      <div className="lp-pack">
-        <div className="lp-fan">{(p.offer ?? ['wall','crane','monkey'] as Card[]).map(c=><Emblem key={c} card={c}/>)}</div>
-        <h2>{p.offer?'Choose one to keep':left.length?'River booster':'Collection complete'}</h2>
-        <p>{p.offer?'Your choices are saved until you pick a card.':left.length?
-          'Reveal up to three different recruits. Keep one forever. You’ll only see cards you don’t own.':'All '+roster.length+' cards are yours. Spend Ink on training.'}</p>
-        {!p.offer && !!left.length && <>
-          <button className="lp-primary" disabled={busy || wallet<packPrice}
-            onClick={()=>act({type:'pack'})}>Open pack · {packPrice} Ink</button>
-          {wallet<packPrice && <small>{packPrice-wallet} more Ink needed</small>}
-        </>}
-        <small>{roster.length-left.length} / {roster.length} collected</small>
-      </div>
-      {p.offer ? p.offer.map(c=><article key={c}>
-        <Emblem card={c}/><div><strong>{cards[c].name}</strong>
-          {badge(c)}<small>{stats(c,[])}</small>
-          <p>{cards[c].skill}</p></div>
-        <button disabled={busy} aria-label={'Keep '+cards[c].name} onClick={()=>act({type:'claim',card:c})}>Keep</button>
-      </article>) : <>
-        {p.collection?.length ? <p role="status">Latest recruit · {cards[p.collection.at(-1)!].name}. {edit?'Swap it into your deck under Cards.':'Swap it in after battle.'}</p> : null}
-        <h3>River collection</h3>
-        {filters}
-        {!recruits.some(visible) && <p>No recruits match both filters.</p>}
-        {recruits.filter(visible).map(c=><article key={c}><Emblem card={c}/><div><strong>{cards[c].name}</strong>
-          {badge(c)}<small>{stats(c,[])}</small>
-          <p>{cards[c].skill}</p></div><small>{owns(p,c)?'Owned':'In packs'}</small></article>)}
-      </>}
-    </> : tab==='Saved' ? <>
-      <h2>Saved decks</h2>
-      <p>Keep three lineups. Card upgrades apply to all of them. Load a lineup between battles, before discarding.</p>
-      {([1,2,3] as const).map(slot=>{
-        const group = p.teams?.[slot]
-        const current = !!group && team.every(c=>group.includes(c))
-        return <div className="lp-slot" key={slot}>
-          <strong>Deck {slot}{current?' · Active':group?'':' · Empty'}</strong>
-          {group && <><div>{group.map(c=><Emblem card={c} key={c}/>)}</div>
-            <p>{group.map(c=>cards[c].name).join(' · ')}</p></>}
-          <div>
-            <button disabled={busy || current} onClick={()=>{
-              if (group && overwrite!==slot) setOverwrite(slot)
-              else { act({type:'saveTeam',slot}); setOverwrite(undefined) }
-            }}>{group?overwrite===slot?'Confirm replace':'Replace':'Save current deck'}</button>
-            {overwrite===slot && <button onClick={()=>setOverwrite(undefined)}>Cancel</button>}
-            {group && !current && <button disabled={!edit || busy} onClick={()=>{
-              act({type:'loadTeam',slot}); setOverwrite(undefined)
-            }}>Load</button>}
-          </div>
-        </div>
-      })}
-    </> : <>
+    {tab==='Book'?<Book p={p} inspect={c=>show(c)}/>:
+      tab==='Packs'?<Packs p={p} busy={busy} open={()=>act({type:'pack'})} keep={card=>void purchase(card,'claim')}
+        book={()=>selectTab('Book')} review={review}/>:
+      tab==='Decks'?<Lineups p={p} busy={busy} act={act} queued={queued} done={()=>selectTab('Cards')}/>:<>
+      {goal && !out && <GoalMeter p={p}>
+        <button disabled={busy} onClick={()=>goal.remaining?review():show(goal.card,train?'confirm':'inspect')}>
+          {goal.remaining?'Review':train?'Upgrade':'View'}
+        </button>
+      </GoalMeter>}
       <h2>My deck</h2>
       <p>8 cards · {cheap} affordable on turn 1 · {team.length-cheap} for later</p>
       <p>{!train?'Finish this battle to swap and upgrade.':!edit?'You’ve discarded this turn. Change decks after battle.':
-        'Keep at least two couriers or buildings costing 1 or 2. Tap Swap to choose a reserve.'}</p>
+        'Keep two low-cost couriers or buildings. Tap Swap to choose a reserve.'}</p>
       {out ? <><h3>Replace {cards[out].name}</h3>{row(out)}<h3>Choose a reserve</h3>{filters}{reserve.filter(visible).map(row)}
-          {!reserve.some(visible) && <p>No matching reserves. Try another card type.</p>}</> :
-        <><p>Upgrades cost 12, 36 and 96 Ink.</p>
-          <p className="lp-gifts">Included for free · {gifts.map(c=>cards[c].name).join(', ')}</p>
+        {!reserve.some(visible) && <p>No matching reserves. Try another card type.</p>}</> :
+        <>
+          {!goal && <p className="lp-gifts">Tap Set goal on a card to track its next upgrade while you review.</p>}
           {filters}<h3>In your deck</h3>{team.filter(visible).map(row)}
-          {!team.some(visible) && <p>No matches in this deck.</p>}<h3>Reserves</h3>{reserve.filter(visible).map(row)}
-          {!reserve.some(visible) && <p>No matching reserves.</p>}</>}
+          {!team.some(visible) && <p>No matches in this deck.</p>}
+          <h3>Reserves</h3>
+          <small>Included for free · {gifts.map(c=>cards[c].name).join(', ')}</small>
+          {reserve.filter(visible).map(row)}
+          {!reserve.some(visible) && <p>No matching reserves.</p>}
+        </>}
     </>}
-    {confirm && <div className="lp-shade" onClick={()=>setConfirm(undefined)}>
-      <section className="lp-details" role="dialog" aria-modal="true" aria-label="Confirm upgrade" onClick={e=>e.stopPropagation()}>
-        <div className="lp-art"><Emblem card={confirm}/></div>
-        <h2>{cards[confirm].name} · {ranks[training(confirm,p.levels)+1]}</h2>
-        <p>{nextBenefit(confirm,p.levels)}</p>
-        <button className="lp-primary" disabled={busy} onClick={()=>{
-          act({type:'level',card:confirm}); setConfirm(undefined)
-        }}>Spend {nextPrice(confirm,p.levels)} Ink</button>
-        <button className="lp-cancel" onClick={()=>setConfirm(undefined)}>Cancel</button>
-      </section>
-    </div>}
+    {detail()}
   </section>
 }

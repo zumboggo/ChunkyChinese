@@ -1,0 +1,35 @@
+name: Lantern collection checks
+on:
+  push:
+    branches: [codex/lantern-phase3-verify]
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- src/lantern src/scheduledFlashcards.test.ts
+      - run: |
+          sed -i "s/trace: 'on-first-retry'/channel: 'chrome', trace: 'off'/" playwright.config.ts
+          npx playwright test tests/lantern-collection.spec.ts tests/lantern-phase1.spec.ts tests/lantern-effects.spec.ts --project=chromium --reporter=list --retries=0
+      - name: Inspect demo phone screens
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          for (const file of fs.readdirSync('test-results',{recursive:true})) {
+            if(file.endsWith('error-context.md')) console.log(fs.readFileSync('test-results/'+file,'utf8').slice(0,3500))
+            if(!/(goal|book|sealed|offer|upgrade|decks)\.jpg$/.test(file)) continue
+            const name=file.split('/').at(-1).split('.')[0]
+            for(const part of fs.readFileSync('test-results/'+file).toString('base64').match(/.{1,4500}/g)) console.log('LP-'+name+' '+part)
+          }
+          JS

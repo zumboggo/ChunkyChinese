@@ -218,9 +218,9 @@
 .lp-directions { display: flex; justify-content: space-around; font-weight: 600; font-size: 14px }
 .lp-directions small { display: block; color: var(--muted) }
 .lp-review .lp-actions button { flex: 1 }
-.lp-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
-.lp-app .lp-tabs button { color:var(--muted) }
-.lp-tabs button[aria-pressed=true],.lp-rival-pick[aria-pressed=true] { color:var(--jade); background:#78d1a718; border-color:var(--jade) }
+.lp-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+.lp-app .lp-tabs button { color:var(--muted); font-size:13px; padding:6px 2px }
+.lp-app .lp-tabs button[aria-pressed=true],.lp-rival-pick[aria-pressed=true] { color:var(--jade); background:#78d1a718; border-color:var(--jade) }
 .lp-pack,.lp-slot { padding:14px; border-radius:16px; display:grid; gap:10px; border:1px solid var(--line); background:#0d2935a1 }
 .lp-pack { text-align:center; background:radial-gradient(ellipse at top,#366961,#163943 70%) }
 .lp-pack .lp-fan { display:flex; align-items:center; justify-content:center; padding:10px 0 4px }

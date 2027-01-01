@@ -6,6 +6,8 @@ import { Crest, Emblem, Icon } from './Emblem'
 import { canTrain, ink, missing, owns, packPrice, turns, type Action, type Progress } from './session'
 import { Campaign } from './Campaign'
 import { Collection } from './Collection'
+import { GoalMeter } from './CollectArt'
+import { goalInfo } from './collect'
 import { dailyGoal, dailyPrize } from './reviews'
 import { Review } from './Review'
 import type { GameProps } from './study'
@@ -13,6 +15,7 @@ import type { Attempt } from './reviews'
 import { makeBeat } from './replay'
 import { useFeedback } from './feedback'
 import './lantern.css'
+import './collection.css'
 
 type Page = 'battle' | 'trail' | 'deck' | 'packs' | 'rules'
 interface Replay { frames: Frame[]; next: Progress; start:Field; index:number }
@@ -89,12 +92,13 @@ export default function Game(props: GameProps) {
       } else {
         if(action.type==='play' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) unlock()
         const { progress: next, frames } = await store({ version: progress.version, action })
-        if (!['play','rematch','challenge','loadTeam','swap'].includes(action.type)) {
+        if (!['play','rematch','challenge','loadTeam','swap','equip'].includes(action.type)) {
           setDraft(d=>d?.version===progress.version?{...d,version:next.version}:undefined)
         }
         if (frames.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           setReplay({ frames,next,index:0,start:progress.battle })
         } else setProgress(next)
+        return next
       }
     } catch (e) {
       report(e)
@@ -130,6 +134,7 @@ export default function Game(props: GameProps) {
   const canUpgrade = canTrain(progress.battle) && roster.some(c=>owns(progress,c) &&
     (nextPrice(c,progress.levels) ?? Infinity)<=ink(progress))
   const todayCount = progress.daily?.count ?? 0
+  const goal=goalInfo(progress)
   const packReady = !!missing(progress).length && ink(progress)>=packPrice
   return <main className="lp-app">
     <section className="lp-shell" aria-label="Lantern Pass">
@@ -150,11 +155,20 @@ export default function Game(props: GameProps) {
         <span><Icon kind="ink"/> {ink(progress)} Ink</span>
       </div>
       <div className="lp-goal">
-        <span>{todayCount>=dailyGoal?'✓ Daily bonus · +'+dailyPrize+' Ink':'Today · '+todayCount+'/'+dailyGoal+' for +'+dailyPrize+' Ink'}</span>
-        <progress max={dailyGoal} value={Math.min(dailyGoal,todayCount)} aria-label="Daily review goal"/>
+        {goal && page==='battle' && !attempt && !replay ?
+          <button className="lp-compact-goal" disabled={busy} onClick={()=>navigate('deck')}
+            aria-label={goal.name+' · '+goal.text+' · Open my deck'}>
+            <span>{goal.name}</span>
+            <progress value={Math.min(goal.cost,goal.wallet)} max={goal.cost} aria-label="Upgrade Ink"/>
+            {goal.remaining?goal.remaining+' review'+(goal.remaining===1?'':'s'):'Ready'} ›
+          </button> : <>
+          <span>{todayCount>=dailyGoal?'✓ Daily bonus · +'+dailyPrize+' Ink':'Today · '+todayCount+'/'+dailyGoal+' for +'+dailyPrize+' Ink'}</span>
+          <progress max={dailyGoal} value={Math.min(dailyGoal,todayCount)} aria-label="Daily review goal"/>
+        </>}
         {props.saveControl}
       </div>
       {error && <p className="lp-alert" role="status">{error}</p>}
+      {attempt && goal && <GoalMeter p={progress}/>}
       {attempt ? <Review key={attempt.id + String(attempt.correcting)} {...props} attempt={attempt} onBack={leaveReview} onSaved={saved}/>
         : page==='trail' ? <Campaign p={progress} busy={busy} queued={!!orders.length}
           challenge={rival=>{
@@ -167,7 +181,8 @@ export default function Game(props: GameProps) {
           trail={()=>navigate('trail')} discard={card=>void act({type:'discard',card,orders})}
           skip={finishReplay} study={() => void act()} rematch={rival => void act({ type:'rematch',rival })}/>
         : page === 'deck' || page==='packs' ? <Collection p={progress} busy={busy}
-          openPacks={page==='packs'} act={action=>void act(action)}/>
+          openPacks={page==='packs'} act={act} queued={!!orders.length}
+          review={()=>{navigate('battle');void act()}}/>
         : <section className="lp-rules">
           <h2>Race to the gate</h2>
           <p>The losing village carries the mayor up the mountain. The mayor is a goose. He can fly.</p>
@@ -186,6 +201,8 @@ export default function Game(props: GameProps) {
           <h3>Recruit and train</h3>
           <p>Open a booster for 18 Ink and keep one of up to three unowned cards. Go to My deck to swap it in. Each card starts at I. Train it to II, III and IV for 12, 36 and 96 Ink. Save up to three lineups and switch between battles before your first discard.</p>
           <p>{props.onExit?'Your reviews use your selected flashcards and regular schedule. Your game saves on this device after each review and move. Sign in for cloud sync. Tap the save indicator to check its status or recover a copy.':'This playtest uses sample words. Reloading resets the practice match.'}</p>
+          <p>Set a goal under My deck to see how many reviews you need today. Your available Ink and the daily bonus count. Choosing a goal doesn’t spend or reserve Ink.</p>
+          <p>Open Book to scout all 36 cards and their combinations. Decks suggests lineups you can field with your collection. Save your current lineup there before trying another.</p>
           <h3>Plan your purchases</h3>
           <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again or tap the card summary for its full skill and faction effect.</p>
           <p>Jade is yours. Coral belongs to your rival. Dashed pieces are orders. The rival reserves its spaces first. Tap a glowing space to place a card. Tap the planned piece to take it back. You can place several different cards before you march.</p>

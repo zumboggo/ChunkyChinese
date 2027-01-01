@@ -3,9 +3,9 @@ import { factions, factionOf } from './factions'
 import { Crest, Emblem } from './Emblem'
 
 const short = (c: Card) => c === 'tower' ? 'Tower' : cards[c].name.split(' ').at(-1)
-export function Mark({ kind }: { kind: 'cost' | 'health' | 'speed' }) {
+export function Mark({ kind }: { kind: 'cost' | 'health' | 'speed' | 'spell' }) {
   return <svg aria-hidden="true" viewBox="0 0 20 20" width="15" height="15" fill="currentColor">
-    {kind === 'cost' ? <path d="M10 0 19 10 10 20 1 10Zm0 4-5 6h10Z" fillRule="evenodd"/> :
+    {kind==='spell' ? <path d="M10 0L13 7 20 10 13 13 10 20 7 13 0 10 7 7Z"/> : kind === 'cost' ? <path d="M10 0 19 10 10 20 1 10Zm0 4-5 6h10Z" fillRule="evenodd"/> :
       kind === 'health' ? <path d="M10 18 2 10C-3 3 6-1 10 5 14-1 23 3 18 10Z"/> :
       <path d="m3 8 7-6 7 6v4l-7-6-7 6Zm0 7 7-6 7 6v4l-7-6-7 6Z"/>}
   </svg>
@@ -17,13 +17,14 @@ export function CardFace({card,levels,selected,placed,blocked,choose,disabled,li
 }) {
   const c = cards[card], hp = baseHealth(card,levels)
   const faction=factionOf[card]
-  return <button aria-label={c.name+', '+stats(card,levels)+', '+factions[faction].name+(linked?', combo ready':'')+
+  return <button data-rank={rank(card,levels)} aria-label={c.name+', '+stats(card,levels)+', level '+rank(card,levels)+', '+factions[faction].name+(linked?', combo ready':'')+
     (placed?', placed':blocked?', unavailable':'')} aria-pressed={selected}
     className={'lp-card'+(isSpell(card)?' lp-spell':'')+(placed?' placed':blocked?' blocked':'')} onClick={choose} disabled={disabled}>
     <b className="lp-price">{c.cost}</b>
     <span className="lp-portrait"><Emblem card={card}/></span>
     <span className={'lp-seal'+(linked?' ready':'')}><Crest id={faction}/></span>
-    <strong>{short(card)}{levels.includes(card) && ' '+rank(card,levels)}</strong>
+    <strong>{short(card)}</strong>
+    {levels.includes(card) && <span className="lp-hand-grade">{rank(card,levels)}</span>}
     <span className="lp-card-stats">
       {isSpell(card)?<span>✦ {card==='spring'?'+':'−'}{hp}</span>:
         <><span><Mark kind="health"/>{hp}</span><span><Mark kind="speed"/>{c.speed}</span></>}
@@ -36,7 +37,7 @@ export function Details({card,levels,hp,status,close}: { card: Card; levels: Car
   const c = cards[card], health = hp ?? baseHealth(card,levels)
   return <div className="lp-shade" onClick={close}>
     <section className="lp-details" role="dialog" aria-modal="true" aria-label={c.name} onClick={e=>e.stopPropagation()}>
-      <div className="lp-art"><Emblem card={card}/></div>
+      <div className="lp-art" data-rank={rank(card,levels)}><Emblem card={card}/></div>
       <h2>{c.name} · {rank(card,levels)}</h2>
       <div className="lp-attributes">
         <div><b><Mark kind="cost"/>{c.cost}</b>Supply cost</div>
