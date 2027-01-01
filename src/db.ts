@@ -1,4 +1,4 @@
-import { dailyKey, earnReview, reviewCounter, type Attempt, type Daily } from './lantern/reviews'
+import { adoptLegacy, scoped, markChanged, dailyKey, earnReview, reviewCounter, type Attempt, type Daily } from './lantern/reviews'
 import {validReviewDays} from './scheduler'
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import JSZip from 'jszip'
@@ -981,6 +981,7 @@ export async function importCsvTtsPack(
 
 export interface RatingContext {
   lantern?: Attempt
+  lanternOwner?: string
   source?: ListeningEvent['source']
   sessionId?: string
   seconds?: number
@@ -1049,8 +1050,13 @@ export async function rateWordFsrs(
   const next = applyFsrsRating(attempt?.correcting ? attempt.before : word, rating, now)
   if (attempt && !previous) {
     const store = tx.objectStore('settings')
-    await store.put(Number(await store.get(reviewCounter) ?? 0) + 1, reviewCounter)
-    await store.put(earnReview(await store.get(dailyKey) as Daily | undefined,now),dailyKey)
+    const owner = context.lanternOwner ?? 'guest'
+    await adoptLegacy(store,owner)
+    const counter = scoped(reviewCounter,owner)
+    const daily = scoped(dailyKey,owner)
+    await store.put(Number(await store.get(counter) ?? 0) + 1, counter)
+    await store.put(earnReview(await store.get(daily) as Daily | undefined,now),daily)
+    await markChanged(store,owner)
   }
   const updatedWord = {
     ...word,
@@ -2267,9 +2273,12 @@ export async function getAllRenderedLessons(): Promise<RenderedLesson[]> {
   )
 }
 
-export async function exportBackup(): Promise<string> {
+export async function exportBackup(owner='guest'): Promise<string> {
+  const {loadLocal}=await import('./lantern/snapshot')
+  const {snapshot:lantern}=await loadLocal(owner)
   const db = await getDB()
   const backup = {
+    lantern,
     exportedAt: new Date().toISOString(),
     vocabWords: await db.getAll('vocabWords'),
     sentences: await db.getAll('sentences'),
@@ -2291,8 +2300,9 @@ export async function exportBackup(): Promise<string> {
   return JSON.stringify(backup, null, 2)
 }
 
-export async function importBackup(text: string): Promise<ImportSummary> {
+export async function importBackup(text: string, owner='guest'): Promise<ImportSummary> {
   const backup = JSON.parse(text) as {
+    lantern?: unknown
     vocabWords?: VocabWord[]
     sentences?: Sentence[]
     listeningEvents?: ListeningEvent[]
@@ -2310,9 +2320,12 @@ export async function importBackup(text: string): Promise<ImportSummary> {
       studyTimeAdjustment?: StudyTimeAdjustment
     }
   }
+  const storage=backup.lantern!==undefined ? await import('./lantern/snapshot') : undefined
+  const game=storage?.validateSnapshot(backup.lantern)
   const db = await getDB()
   const tx = db.transaction(
     [
+      'settings',
       'vocabWords',
       'sentences',
       'listeningEvents',
@@ -2353,6 +2366,11 @@ export async function importBackup(text: string): Promise<ImportSummary> {
   }
   for (const session of backup.readerSessions ?? []) {
     await tx.objectStore('readerSessions').put(session)
+  }
+  if (game && storage) {
+    const settings=tx.objectStore('settings')
+    await adoptLegacy(settings,owner)
+    await storage.replaceLocal(settings,owner,game)
   }
   await tx.done
   if (backup.settings?.activePackId) await db.put('settings', backup.settings.activePackId, 'activePackId')

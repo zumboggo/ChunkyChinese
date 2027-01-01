@@ -1010,6 +1010,7 @@ function App() {
         }))
       } catch (error) {
         if (cancelled) return
+        setGameIdentity(current=>current??'guest')
         setCloudSync((current) => ({
           ...current,
           status: 'error',
@@ -2627,7 +2628,7 @@ function App() {
   })
 
   async function handleBackupExport() {
-    const text = await exportBackup()
+    const text = await exportBackup(gameIdentity)
     downloadText(`chunky-chinese-backup-${new Date().toISOString().slice(0, 10)}.json`, text)
   }
 
@@ -2855,8 +2856,16 @@ function App() {
   async function handleBackupImport(files: FileList | null) {
     const file = files?.[0]
     if (!file) return
-    const summary = await importBackup(await file.text())
-    setLastSummary(formatSummary(summary))
+    try {
+      const text = await file.text()
+      const hasGame = JSON.parse(text)?.lantern !== undefined
+      if (hasGame && !window.confirm('Restore the Lantern Pass game in this backup? The current game will be kept as a recovery copy on this device.')) return
+      const summary = await importBackup(text, gameIdentity)
+      setLastSummary((hasGame ? 'Lantern Pass restored. ' : '') + formatSummary(summary))
+    } catch (error) {
+      setLastSummary(error instanceof Error ? error.message : 'Could not import backup.')
+      return
+    }
     await refresh()
     queueCloudSync()
   }
@@ -3028,7 +3037,7 @@ function App() {
     if (!dataHealthReport || dataHealthReport.healthy) return
     setDataHealthBusy(true)
     try {
-      const backup = await exportBackup()
+      const backup = await exportBackup(gameIdentity)
       downloadText(`chunky-chinese-before-repair-${new Date().toISOString().slice(0, 10)}.json`, backup)
       const result = await repairDataHealth()
       await refresh()
@@ -3077,7 +3086,7 @@ function App() {
   if (screen === 'lantern') {
     const loading = <section className="screen-loading" role="status">Opening Lantern Pass…</section>
     return <Suspense fallback={loading}>
-      {initialDataReady ? <LanternPass
+      {initialDataReady && gameIdentity ? <LanternPass key={gameIdentity} owner={gameIdentity}
         words={selectedFlashcardWords} settings={userSettings} hotkeys={hotkeys}
         onExit={leaveLantern} playAudio={playFlashcardWordTwice} stopAudio={stopLanternAudio}
         onReview={updated => {
@@ -4556,9 +4565,9 @@ function App() {
                 </section>
                 <section className="panel">
                   <h2>JSON backup</h2>
-                  <p>Back up words, sentences, progress, and events. Audio blobs stay importable separately.</p>
+                  <p>Back up words, sentences, progress, events and your Lantern Pass game. Audio blobs stay importable separately.</p>
                   <div className="button-row">
-                    <button type="button" onClick={handleBackupExport}>
+                    <button type="button" onClick={handleBackupExport} disabled={!gameIdentity}>
                       Export backup
                     </button>
                     <label className="file-button">
@@ -4566,7 +4575,8 @@ function App() {
                       <input
                         type="file"
                         accept=".json,application/json"
-                        onChange={(event) => handleBackupImport(event.target.files)}
+                        disabled={!gameIdentity}
+                        onChange={(event) => { void handleBackupImport(event.target.files); event.target.value='' }}
                       />
                     </label>
                   </div>
@@ -6784,6 +6794,8 @@ function formatCloudSyncResult(result: CloudSyncResult): string {
     `${result.pushedReaderSessions} reading sessions sent`,
     `${result.pulledReaderSessions} reading sessions received`,
   ]
+  if (result.lantern==='conflict') parts.push('open Lantern Pass to choose a save')
+  if (result.lantern==='pending') parts.push('Lantern Pass sync pending')
   return `Synced. ${parts.join(', ')}.`
 }
 

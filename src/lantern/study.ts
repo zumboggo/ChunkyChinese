@@ -16,6 +16,8 @@ export function keys(h: HotkeySettings) {
 }
 
 export interface GameProps extends Omit<StudyProps, 'words' | 'settings'> {
+  saveControl?: React.ReactNode
+  refreshToken?: number
   store: GameStore
   loadReviews: (count: number) => Promise<Attempt[]>
   rateReview: (attempt: Attempt, rating: FsrsRating, seconds: number) => Promise<VocabWord | undefined>
