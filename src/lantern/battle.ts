@@ -54,9 +54,11 @@ function march(field: Field,p: Piece,fx: Effects) {
     if (field.pieces.some(q=>q.row===row && q.lane===p.lane)) return
     if (row<0 || row>3) {
       const gate=other(p.side)
-      fx.notes.push((gate==='you'?'Your':'Rival')+' gate −'+p.power)
-      fx.cue('gate',p,-Math.min(p.power,field[gate]))
-      field[gate]=Math.max(0,field[gate]-p.power)
+      const loss=Math.min(p.power,field[gate])
+      const name=gate==='you'?'Your gate':'Rival gate'
+      fx.notes.push(name+(loss?' −'+loss:' already down'))
+      fx.cue('gate',p,loss ? -loss : 0)
+      field[gate]-=loss
       field.pieces=field.pieces.filter(q=>q!==p)
       return
     }

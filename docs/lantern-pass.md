@@ -21,6 +21,16 @@ Play a card while a **different** friendly card of its faction is on the board, 
 
 Tap **Preview** after placing a card to check what will happen without spending a turn. The opening army moves through all its rows first. On the final row a courier with a step left attacks the gate, even when an enemy is beside it.
 
+## Reading a replay
+
+After you march, follow each row across the five bridges. Gold flashes mark hits. Coral numbers show damage and green numbers show healing or a power gain. A gate that reaches zero breaks, but the other army still finishes its march.
+
+- Ice surrounds a frozen unit until it thaws. It can still defend.
+- Bubbles mark poison. Vines mark growth. Watch for the −1 or +1 at the start of the next turn.
+- Brass gears show which Clockwork pieces gained health. Mint trails follow Windborne couriers using their extra movement.
+
+Open **Rules → Battle effects** to change sound or vibration on this device. Sound starts on, and vibration starts off. Some browsers do not offer vibration. Preview and flashcard study never play battle effects. Choose **Skip replay** to go straight to the saved result. Enabling reduced motion on your device skips replays automatically.
+
 ## Saves and recovery
 
 Open Lantern Pass on the device where you already play. Sign in to ChunkyChinese and wait for **Saved** beside the daily goal. Then sign in with the same account on the other device. Tap the indicator to check the connection or choose **Sync now**.

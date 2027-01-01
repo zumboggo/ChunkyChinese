@@ -1,10 +1,10 @@
 // Vite test page, opened only in isolated Playwright contexts with a mock server.
 import '../../src/index.css'
 import { createRoot } from 'react-dom/client'
-import { getHotkeys, getUserSettings, importBackup } from '../../src/db'
+import { getDB, getHotkeys, getUserSettings, importBackup } from '../../src/db'
 import { deal } from '../../src/lantern/battle'
 import LanternPass from '../../src/lantern/LanternPass'
-import { today } from '../../src/lantern/reviews'
+import { saveKey, reviewCounter, today } from '../../src/lantern/reviews'
 
 const owner=['?effects','?local'].includes(location.search)?'guest':'00000000-0000-4000-a000-000000000001'
 async function start() {
@@ -22,6 +22,11 @@ async function start() {
     history.replaceState(null,'',location.pathname)
   }
   if(location.search==='?effects') {
+    // This scenario only runs on a fresh guest profile in the local test server.
+    const db=await getDB()
+    if(await db.get('settings',saveKey) || await db.get('settings',reviewCounter)) {
+      throw new Error('Use a new browser context for this fixture.')
+    }
     const battle=deal()
     Object.assign(battle,{
       turn:7,rival:3,deck:['flurry','tower','hare','mantis','frog','ox','panda','moth'],

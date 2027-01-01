@@ -11,6 +11,11 @@ test.beforeEach(async({page,baseURL})=>{
   await page.addInitScript(()=>{
     const stats={taps:[] as number[],sounds:0}
     Object.assign(window,{stats})
+    if(sessionStorage.getItem('missingOutputs')) {
+      Object.defineProperty(navigator,'vibrate',{value:undefined})
+      Object.defineProperty(window,'AudioContext',{value:undefined})
+      return
+    }
     Object.defineProperty(navigator,'vibrate',{value:(ms:number)=>{if(ms)stats.taps.push(ms);return true}})
     const play=AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start=function(...args:Parameters<typeof play>){
@@ -64,6 +69,7 @@ test('shows ice, growth, poison, gears, wind, a shattered gate and clash damage 
   await shot('gears',385)
   await expect(page.locator('.lp-fallen')).toBeAttached()
   await expect(page.locator('.lp-gate-number')).toHaveText('−3')
+  await expect(page.locator('.lp-march p')).toContainText('Rival gate −3')
   await expect(page.locator('.lp-ray.lp-fx-wind')).toHaveCount(1)
   await shot('gate',595)
   await expect(page.locator('.lp-spark.lp-fx-strike')).toBeAttached()
@@ -104,5 +110,21 @@ test('reduced motion goes straight to the same result without audio or vibration
   await expect(page.locator('.lp-march')).toHaveCount(0)
   await expect(page.getByText('13 turns')).toBeVisible()
   expect(await feedback(page)).toEqual({taps:[],sounds:0})
+  expect(problems).toEqual([])
+})
+
+test('an unavailable device output cannot block a turn',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.evaluate(()=>sessionStorage.setItem('missingOutputs','yes'))
+  await page.reload()
+  await page.getByRole('button',{name:'Rules'}).click()
+  await expect(page.getByRole('switch',{name:'Battle sounds'})).toBeDisabled()
+  await expect(page.getByRole('switch',{name:'Battle vibration'})).toBeDisabled()
+  await page.getByRole('button',{name:'Close'}).click()
+  await queue(page)
+  await march(page)
+  await expect(page.locator('.lp-march')).toBeVisible()
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect(page.getByRole('heading',{name:'Victory'})).toBeVisible()
   expect(problems).toEqual([])
 })

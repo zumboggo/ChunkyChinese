@@ -63,7 +63,8 @@ function Token({p,order,beat}:{p:Piece;order:boolean;beat?:Beat}) {
     swift:p.swift || prior?.swift || activated.some(c=>c.kind==='wind'),
     frozen:p.frozen || prior?.frozen || activated.some(c=>c.kind==='frost')} : p
   const changing=!!prior && prior.power!==p.power
-  const when=activated.find(c=>c.amount)?.time??beat?.impact??0
+  const change=activated.find(c=>c.amount)
+  const when=change?.time??beat?.impact??0
   return <span ref={ref} aria-hidden="true"
     className={['lp-token','lp-'+p.side,order?'is-order':'',isBuilding(p.card)?'is-fixed':'',gone?'lp-departing':''].join(' ')}
     style={{...spot(p),...delay(when)}}>
@@ -71,10 +72,18 @@ function Token({p,order,beat}:{p:Piece;order:boolean;beat?:Beat}) {
     <Condition p={shown}/>
     <b key={'hp-'+beat?.index} className={changing?'lp-after':''}>{p.power}</b>
     {changing && <b key={'prev-'+beat?.index} className="lp-before">{prior.power}</b>}
-    {(shown.frozen || p.status || shown.swift) && <small className="lp-mark">
+    {(shown.frozen || p.status || shown.swift) && <small key={'mark-'+beat?.index} className={'lp-mark'+(change?' lp-yield':'')}>
       {shown.swift?'»':''}{shown.frozen?'❄':''}{p.status==='growth'?'+1':p.status==='poison'?'−1':''}
     </small>}
   </span>
+}
+
+function Cog() {
+  return <svg viewBox="0 0 40 40" fill="currentColor" stroke="#6e3a0f" strokeWidth="1.3">
+    <path d="M16 1H24L25 6L28 7L33 5L36 8L33 13L35 16L39 17V23L35 24L33 27L36 32L32 36L27 33L24 35L23 39H17L16 35L13 33L8 36L4 32L7 27L5 24L1 23V17L5 16L7 13L4 8L8 4L13 7L16 5Z"/>
+    <circle cx="20" cy="20" r="10" fill="#643416" stroke="#ffefb0" strokeWidth="2"/>
+    <circle cx="20" cy="20" r="4.5"/>
+  </svg>
 }
 
 function Sparks({beat}:{beat:Beat}) {
@@ -88,7 +97,7 @@ function Sparks({beat}:{beat:Beat}) {
         const dx=20*(at.lane-from.lane),dy=25*(from.row-at.row)
         return <g key={i} className={'lp-ray lp-fx-'+(swift?'wind':kind)} style={delay(time)}>
           {(swift?[-2,0,2]:[0]).map(d=><path key={d} pathLength="1" vectorEffect="non-scaling-stroke"
-            d={'M'+(x+d)+' '+y+' q'+(dx*.5+d*.6)+' '+(dy*.5-(swift?0:5))+' '+dx+' '+dy}/>)}
+            d={'M'+(x+d)+' '+y+' q'+(dx*.5+d*.6+(dy && !swift?3:0))+' '+(dy*.5-(swift?0:5))+' '+dx+' '+dy}/>)}
         </g>
       })}
     </svg>
@@ -96,7 +105,7 @@ function Sparks({beat}:{beat:Beat}) {
       if(kind==='step') return null
       return <span key={i} className={'lp-spark lp-fx-'+kind} style={{...spot(at),...delay(time)}}>
         <i/>
-        {kind==='gear' ? <><Icon kind="gear"/><Icon kind="gear"/></> :
+        {kind==='gear' ? <><Cog/><Cog/></> :
           kind==='wind' || kind==='frost'? <Icon kind={kind}/> :
           <svg viewBox="0 0 60 60" fill="currentColor">
             {kind==='growth' || kind==='heal'? <path d="M25 10H35V25H50V35H35V50H25V35H10V25H25Z"/> :

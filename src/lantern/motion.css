@@ -13,6 +13,7 @@
 @keyframes lp-bob { 0% { transform:scale(.5) } 70% { opacity:1 } 100% { transform:translate(2px,-17px) scale(.75); opacity:0 } }
 .lp-gust { position:absolute; color:#cefff7; bottom:0; left:-5px; filter:drop-shadow(0 0 3px #118870) }
 .lp-token .lp-mark { z-index:2 }
+.lp-mark.lp-yield { animation:lp-hide .14s calc(var(--lp-at) + .36s) reverse both }
 .lp-token b { z-index:1 }
 .lp-token .lp-before { animation:lp-hide 1ms var(--lp-at) both }
 .lp-token .lp-after { animation:lp-hide 1ms var(--lp-at) reverse both }
@@ -35,9 +36,11 @@
 .lp-spark>i,.lp-spark>svg { position:absolute; inset:0; width:100%; height:100% }
 .lp-spark>i { border:2px solid; border-radius:50%; box-shadow:0 0 7px var(--fx),inset 0 0 6px var(--fx); animation:lp-ripple .4s ease-out var(--lp-at) both }
 .lp-spark>svg { filter:drop-shadow(0 0 3px var(--fx)); animation:lp-spark .34s ease-out var(--lp-at) both }
-.lp-spark.lp-fx-gear svg { width:70%; height:70%; left:-6%; top:-8%; animation-name:lp-cog; animation-duration:.52s }
-.lp-spark.lp-fx-gear svg+svg { top:36%; left:48%; width:48%; height:48%; animation-direction:reverse }
-.lp-spark.lp-fx-wind svg { animation-name:lp-gale; animation-duration:.49s }
+.lp-spark.lp-fx-gear svg { width:77%; height:77%; left:-13%; top:-5%; filter:drop-shadow(0 1px 2px #352008); animation-name:lp-cog; animation-duration:.52s }
+.lp-spark.lp-fx-gear svg+svg { top:45%; left:32%; width:51%; height:51%; animation-direction:reverse }
+.lp-spark.lp-fx-wind svg { animation-name:lp-gale; animation-duration:.49s; filter:drop-shadow(0 1px 2px #054537) }
+.lp-spark:is(.lp-fx-gear,.lp-fx-growth,.lp-fx-heal,.lp-fx-poison,.lp-fx-frost) { opacity:.9 }
+.lp-spark:is(.lp-fx-growth,.lp-fx-heal,.lp-fx-poison,.lp-fx-frost) svg { filter:drop-shadow(0 1px 1px #032d34); opacity:.68; animation-duration:.29s }
 .lp-spark.lp-fx-burst,.lp-spark.lp-fx-gate { height:32% }
 @keyframes lp-ripple { from { transform:scale(.2); opacity:0 } 28% { opacity:1 } to { transform:scale(1.32); opacity:0 } }
 @keyframes lp-spark { 0% { opacity:0; transform:scale(.3) rotate(-16deg) } 31% { opacity:1; transform:scale(1.08) } 100% { transform:scale(.85) rotate(8deg); opacity:0 } }
@@ -48,7 +51,7 @@
 @keyframes lp-rise { from { transform:translate(var(--offset),-25%) scale(.55); opacity:0 } 22% { transform:translate(var(--offset),-84%) scale(1.14); opacity:1 } 75% { opacity:1 } to { transform:translate(var(--offset),-164%); opacity:0 } }
 
 .lp-gate .lp-meter { position:relative; pointer-events:none }
-.lp-gate-number { left:50%; top:50%; --offset:-50%; animation-duration:.78s }
+.lp-gate-number { left:83%; top:50%; --offset:-50%; animation-duration:.78s }
 .lp-gate .lp-lost { background:var(--team); animation:lp-splinter .52s var(--lp-at) both }
 .lp-breached { animation:lp-recoil .32s var(--lp-at) both }
 @keyframes lp-splinter { 0% { transform:translateY(0) } 25% { background:#fff7be; transform:translateY(-3px) } 100% { opacity:0; transform:translate(var(--drop),15px) rotate(var(--spin)) } }
