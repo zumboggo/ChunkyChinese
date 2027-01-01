@@ -27,3 +27,47 @@ jobs:
           name: lantern-phone-check
           path: test-results/**/*.jpg
           retention-days: 3
+      - name: Reopen the installed game entirely offline
+        env:
+          GITHUB_PAGES: 'true'
+        run: |
+          npm run build > /tmp/lantern-build.log
+          node_modules/.bin/vite preview --host 127.0.0.1 --port 4198 --strictPort &
+          server=$!
+          trap 'kill "$server"' EXIT
+          sleep 2
+          node --input-type=module <<'JS'
+          import { chromium, expect } from '@playwright/test'
+          const browser=await chromium.launch({channel:'chrome'})
+          const context=await browser.newContext({viewport:{width:360,height:780},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
+          try {
+            const p=await context.newPage()
+            p.on('pageerror',e=>console.log('Game error',e.message.slice(0,180)))
+            p.on('requestfailed',req=>{const path=new URL(req.url()).pathname;if(path.startsWith('/ChunkyChinese/assets/'))console.log('Asset failed',path)})
+            const url='http://127.0.0.1:4198/ChunkyChinese/#lantern-pass'
+            await p.goto(url)
+            const game=p.getByRole('button',{name:'Game saves · Local'})
+            await expect(game).toBeVisible({timeout:25000})
+            await p.waitForFunction(()=>!!navigator.serviceWorker.controller)
+            const art=await p.evaluate(async()=>{
+              const cache=await caches.open((await caches.keys()).find(k=>k.startsWith('chunky-chinese-')))
+              return (await cache.keys()).map(r=>r.url).filter(u=>u.endsWith('.webp')).length
+            })
+            console.log('Artwork in offline cache',art)
+            expect(art).toBeGreaterThanOrEqual(4)
+            await context.setOffline(true)
+            await p.locator('.lp-draw').click()
+            await expect(p.getByText('Discard used')).toBeVisible()
+            const draw=await p.locator('.lp-draw small').innerText()
+            const other=await context.newPage()
+            await p.close()
+            await other.goto(url)
+            await expect(other.getByText('Discard used')).toBeVisible({timeout:20000})
+            await expect(other.locator('.lp-draw small')).toHaveText(draw)
+            await other.getByRole('button',{name:'Game saves · Local'}).click()
+            const file=other.waitForEvent('download')
+            await other.getByText('Download game backup').click()
+            expect((await file).suggestedFilename()).toContain('lantern-pass')
+            console.log('Offline restart and game-only backup passed in production build')
+          } finally { await browser.close() }
+          JS

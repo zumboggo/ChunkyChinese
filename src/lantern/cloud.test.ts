@@ -1,11 +1,11 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, expect, it } from 'vitest'
 import { exportBackup, getDB, importBackup, rateWordFsrs } from '../db'
-import { legal } from './battle'
+import { deal, legal, result, takeTurn, trail } from './battle'
 import { lanternProgress } from './progress'
 import { ink, turns, type Action } from './session'
 import { recoveryKey, scoped } from './reviews'
-import { loadLocal, type Snapshot } from './snapshot'
+import { loadLocal, validateSnapshot, type Snapshot } from './snapshot'
 import { reconcile, type CloudStore, type Row } from './cloud'
 
 const user='sample'
@@ -139,4 +139,43 @@ it('retries a stale cloud write and a lost acknowledgement without duplicating c
   await reconcile(user,cloud)
   expect(cloud.row?.snapshot.reviews).toBe(4)
   expect((await loadLocal(user)).revision?.base).toBe(cloud.row?.revision)
+})
+
+it('preserves an earlier login’s game when another account refreshes the sync metadata',async()=>{
+  const db=await getDB()
+  await review(6,'guest')
+  await db.put('settings',{userId:phone},'syncMetadata')
+  expect((await progress(laptop)).reviews).toBe(0)
+  await db.put('settings',{userId:laptop},'syncMetadata')
+  expect((await progress(phone)).reviews).toBe(6)
+  expect((await progress(laptop)).reviews).toBe(0)
+})
+
+it('keeps a concurrent review pending until the next upload',async()=>{
+  const cloud=new Remote()
+  await review(3)
+  const status=await reconcile(user,{read:()=>cloud.read(),write:async(row,expected)=>{
+    await review()
+    return cloud.write(row,expected)
+  }})
+  expect(status.status).toBe('pending')
+  expect(cloud.row?.snapshot.reviews).toBe(3)
+  expect((await progress()).reviews).toBe(4)
+  expect((await reconcile(user,cloud)).status).toBe('synced')
+  expect(cloud.row?.snapshot.reviews).toBe(4)
+})
+
+it('accepts game backups throughout each campaign battle, including final results',async()=>{
+  await review(24)
+  const snapshot=(await loadLocal(user)).snapshot!
+  const fixed=()=>0.37
+  for(const rival of trail){
+    let battle=deal(fixed,undefined,rival)
+    for(;;){
+      const data={...snapshot,save:{...snapshot.save,battle,spent:battle.turn-1}}
+      expect(validateSnapshot(JSON.parse(JSON.stringify(data)))).toEqual(data)
+      if(result(battle)) break
+      battle=takeTurn(battle,legal(battle,'you').slice(0,1),[],fixed).next
+    }
+  }
 })

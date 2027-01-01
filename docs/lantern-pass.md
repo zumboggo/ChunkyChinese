@@ -21,6 +21,22 @@ Play a card while a **different** friendly card of its faction is on the board, 
 
 Tap **Preview** after placing a card to check what will happen without spending a turn. The opening army moves through all its rows first. On the final row a courier with a step left attacks the gate, even when an enemy is beside it.
 
+## Saves and recovery
+
+Open Lantern Pass on the device where you already play. Sign in to ChunkyChinese and wait for **Saved** beside the daily goal. Then sign in with the same account on the other device. Tap the indicator to check the connection or choose **Sync now**.
+
+Every completed review and committed action saves locally. The save includes your lights, Ink, banked turns, deck order, upgrades, recruits, open booster, saved decks, campaign progress and current battle. Orders you are still arranging are temporary. **Local** means you are playing as a guest. **Offline** means the game will try again when your connection returns.
+
+If both devices changed while apart, **Choose save** lets you compare them. The game keeps the one you select and stores the other as a recovery copy on the device where you made the choice. The balances stay separate. Download the previous game before another restore or conflict replaces that copy.
+
+- For a game-only file, tap the save indicator and choose **Download game backup**. For the last recovery copy, choose **Download previous game**.
+- For the game and your study data together, use **Settings → JSON backup → Export backup**.
+- Import either file under **Settings → JSON backup**. A game-only file leaves your flashcard schedule alone. Older app backups without a game leave your current game intact.
+
+## Controller targeting
+
+Select a card with choices A–D. Left and right cycle through every legal square, including diagonally separated spell targets. Up and down jump to the closest available column in the next row that has a target. Check the coordinate above your hand, press Play/Pause to queue the order and press it again to march. Choice E undoes the last order, or discards the selected card if you have no orders.
+
 ## Artwork
 
 The built-in image generator created the background and three portrait sheets for this game. Each sheet has twelve square cells. [Emblem.tsx](../src/lantern/Emblem.tsx) maps cards to cells. The board, labels, badges and hit targets are rendered separately.
