@@ -1,0 +1,29 @@
+name: Lantern recovery checks
+on:
+  push:
+    branches: [codex/lantern-phase1-verify]
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- src/lantern src/scheduledFlashcards.test.ts
+      - run: |
+          sed -i "s/trace: 'on-first-retry'/channel: 'chrome', trace: 'off'/" playwright.config.ts
+          npx playwright test tests/lantern-phase1.spec.ts --project=chromium --reporter=list --retries=0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lantern-phone-check
+          path: test-results/**/*.jpg
+          retention-days: 3
