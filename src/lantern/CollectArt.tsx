@@ -4,6 +4,7 @@ import { Crest, Emblem, Icon } from './Emblem'
 import { Mark } from './CardFace'
 import { factionOf } from './factions'
 import { goalInfo, partnerTip } from './collect'
+import { dailyPrize } from './reviews'
 import { owns, type Progress } from './session'
 
 export function Portrait({card,levels}:{card:Card;levels:Card[]}) {
@@ -68,7 +69,7 @@ export function GoalMeter({p,card,children}:{p:Progress;card?:Card;children?:Rea
       <strong>{goal.name}</strong>
       <progress value={Math.min(goal.wallet,goal.cost)} max={goal.cost} aria-label={goal.name+' Ink'}/>
       <small aria-live="polite">{goal.text} · {Math.min(goal.wallet,goal.cost)}/{goal.cost} Ink</small>
-      {goal.bonus && <small>Includes today’s +6 Ink bonus</small>}
+      {goal.bonus && <small>Includes today’s +{dailyPrize} Ink bonus</small>}
     </div>
     {children}
   </section>

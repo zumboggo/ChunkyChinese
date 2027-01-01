@@ -83,7 +83,7 @@ export function Packs({p,busy,open,keep,book,review}:PackProps) {
           const next=await open()
           if(next?.offer) reveal(next.offer)
         }}>Open pack · {packPrice} Ink</button>
-        {!!reviews && <button disabled={busy} onClick={review}>Review for Ink · {reviews} more today</button>}
+        {!!reviews && <button disabled={busy} onClick={review}>Review for Ink · {reviews} more review{reviews===1?'':'s'}</button>}
       </>}
       <button className="lp-text-btn" onClick={book}>Collection book · {roster.length-remaining}/{roster.length} ›</button>
     </section>

@@ -8,6 +8,23 @@ Three flashcard reviews earn a turn. Every rating counts, including **Again**. T
 
 The screenshot shows the playable board in Chrome with a sample deck and review count.
 
+## Collecting and upgrading
+
+**My deck → Cards** lets you pin one upgrade with **Set goal**. The meter shows your available Ink and estimates how many reviews would cover the rest. It includes today’s bonus when relevant. Future bonuses can get you there sooner. Every rating, including Again, earns the same Ink. Changing a rating never pays twice. Your goal travels with your save. It never reserves or spends Ink.
+
+Tap the goal on the board to return to the upgrade. Confirm the purchase between battles or at the start of turn one. Every deck shares the upgrade.
+
+| Level | Frame | Ink for this step |
+| --- | --- | ---: |
+| I | Bronze | Starting level |
+| II | Jade | 12 |
+| III | Sapphire | 36 |
+| IV | Gold | 96 |
+
+- **Book** shows all 36 cards. Filter by faction or ownership, then tap a portrait for its ability and a combination to try.
+- In **Packs**, each booster costs 18 Ink. Tap the revealed cards to compare them and keep one. You can leave before deciding. The offer stays saved and reopening it is free.
+- **Decks** recommends eight-card lineups from cards you own. Save your current deck in one of three slots first if you want to return to it. Applying a suggestion leaves every saved slot intact.
+
 ## Making a pair
 
 Play a card while a **different** friendly card of its faction is on the board, or queue both on the same turn. A gold ring around the faction symbol shows a potential pair. Each faction can activate once per round for each side. Mix all four in one deck if you like. Neutral cards keep their own skills.
@@ -35,7 +52,7 @@ Open **Rules → Battle effects** to change sound or vibration on this device. S
 
 Open Lantern Pass on the device where you already play. Sign in to ChunkyChinese and wait for **Saved** beside the daily goal. Then sign in with the same account on the other device. Tap the indicator to check the connection or choose **Sync now**.
 
-Every completed review and committed action saves locally. The save includes your lights, Ink, banked turns, deck order, upgrades, recruits, open booster, saved decks, campaign progress and current battle. Orders you are still arranging are temporary. **Local** means you are playing as a guest. **Offline** means the game will try again when your connection returns.
+Every completed review and committed action saves locally. The save includes your lights, Ink, banked turns, deck order, upgrades, upgrade goal, recruits, open booster, saved decks, campaign progress and current battle. Orders you are still arranging are temporary. **Local** means you are playing as a guest. **Offline** means the game will try again when your connection returns.
 
 If both devices changed while apart, **Choose save** lets you compare them. The game keeps the one you select and stores the other as a recovery copy on the device where you made the choice. The balances stay separate. Download the previous game before another restore or conflict replaces that copy.
 

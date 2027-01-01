@@ -160,7 +160,7 @@ export default function Game(props: GameProps) {
             aria-label={goal.name+' · '+goal.text+' · Open my deck'}>
             <span>{goal.name}</span>
             <progress value={Math.min(goal.cost,goal.wallet)} max={goal.cost} aria-label="Upgrade Ink"/>
-            {goal.remaining?goal.remaining+' review'+(goal.remaining===1?'':'s'):'Ready'} ›
+            {goal.remaining?goal.remaining+' review'+(goal.remaining===1?'':'s'):canTrain(progress.battle)?'Ready':'After battle'} ›
           </button> : <>
           <span>{todayCount>=dailyGoal?'✓ Daily bonus · +'+dailyPrize+' Ink':'Today · '+todayCount+'/'+dailyGoal+' for +'+dailyPrize+' Ink'}</span>
           <progress max={dailyGoal} value={Math.min(dailyGoal,todayCount)} aria-label="Daily review goal"/>
@@ -201,7 +201,7 @@ export default function Game(props: GameProps) {
           <h3>Recruit and train</h3>
           <p>Open a booster for 18 Ink and keep one of up to three unowned cards. Go to My deck to swap it in. Each card starts at I. Train it to II, III and IV for 12, 36 and 96 Ink. Save up to three lineups and switch between battles before your first discard.</p>
           <p>{props.onExit?'Your reviews use your selected flashcards and regular schedule. Your game saves on this device after each review and move. Sign in for cloud sync. Tap the save indicator to check its status or recover a copy.':'This playtest uses sample words. Reloading resets the practice match.'}</p>
-          <p>Set a goal under My deck to see how many reviews you need today. Your available Ink and the daily bonus count. Choosing a goal doesn’t spend or reserve Ink.</p>
+          <p>Set a goal under My deck to estimate how many reviews you need. Today’s bonus counts, and future bonuses can get you there sooner. Choosing a goal doesn’t spend or reserve Ink.</p>
           <p>Open Book to scout all 36 cards and their combinations. Decks suggests lineups you can field with your collection. Save your current lineup there before trying another.</p>
           <h3>Plan your purchases</h3>
           <p>Supply refills each turn. Start with 2, then gain 1 more each turn up to 7. Leftovers expire. Tap a card to see its cost, health and movement. Tap again or tap the card summary for its full skill and faction effect.</p>

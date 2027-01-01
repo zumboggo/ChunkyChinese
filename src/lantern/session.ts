@@ -90,7 +90,7 @@ export function advance(p: Progress, action: Action, random = Math.random): { sa
       if (!price) throw new Error('This card is fully trained.')
       if (ink(p)<price) throw new Error('This upgrade costs '+price+' Ink.')
       save.levels = [...levels,action.card]
-      if (save.goal===action.card) delete save.goal
+      if (save.goal===action.card) save.goal=undefined
       break
     }
     case 'pack': {

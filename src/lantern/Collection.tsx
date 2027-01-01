@@ -86,7 +86,7 @@ export function Collection({p,busy,act,openPacks,review,queued}:Props) {
       <div><strong>{c.name} · {rank(card,p.levels)}</strong>
         {badge(card)}<small>{stats(card,p.levels)}</small>
         <p>{skill(card,p.levels)}</p>
-        <small>{cost?'Level '+ranks[training(card,p.levels)+1]+' · '+nextBenefit(card,p.levels):'Fully trained'}</small>
+        <small>{cost?'Level '+ranks[training(card,p.levels)+1]+' · '+cost+' Ink · '+nextBenefit(card,p.levels):'Fully trained'}</small>
       </div>
       <div className="lp-edit">
         {edit && (!bench || out) && <button disabled={busy || (bench && !valid)}
@@ -103,7 +103,6 @@ export function Collection({p,busy,act,openPacks,review,queued}:Props) {
       </div>
     </article>
   }
-
 
   function detail() {
     if(!panel || panel.version!==p.version) return null

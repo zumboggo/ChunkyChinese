@@ -223,16 +223,9 @@
 .lp-app .lp-tabs button[aria-pressed=true],.lp-rival-pick[aria-pressed=true] { color:var(--jade); background:#78d1a718; border-color:var(--jade) }
 .lp-pack,.lp-slot { padding:14px; border-radius:16px; display:grid; gap:10px; border:1px solid var(--line); background:#0d2935a1 }
 .lp-pack { text-align:center; background:radial-gradient(ellipse at top,#366961,#163943 70%) }
-.lp-pack .lp-fan { display:flex; align-items:center; justify-content:center; padding:10px 0 4px }
-.lp-fan .lp-emblem { width:64px; border-radius:9px; padding:6px 2px; border:2px solid #c69e56; box-shadow:0 4px 8px #082a35a1; transform:rotate(-10deg) }
-.lp-fan .lp-emblem:nth-child(2) { z-index:1; margin:-15px -6px 0; transform:rotate(0) }
-.lp-fan .lp-emblem:nth-child(3) { transform:rotate(10deg) }
 .lp-slot>div { display:flex; gap:5px; align-items:center; justify-content:space-between }
 .lp-slot .lp-emblem { width:calc((100% - 35px)/8) }
 .lp-slot button { flex:1 }
-.lp-deck .lp-details .lp-cancel { background:transparent; color:#193a35; border-color:#193a3555 }
-.lp-deck .lp-details h2,.lp-deck .lp-details p { color:#193a35 }
-.lp-deck .lp-art .lp-emblem { background:none; width:min(130px,21svh) }
 .lp-deck article { grid-template-columns:40px minmax(0,1fr) auto }
 .lp-deck .lp-edit button { min-width:72px }
 .lp-deck .lp-primary { background:var(--gold); color:#392c17 }

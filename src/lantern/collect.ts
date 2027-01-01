@@ -1,5 +1,5 @@
 import { cards, nextPrice, opener, ranks, training, validTeam, type Card } from './battle'
-import { factionOf, type Faction } from './factions'
+import { factionOf, factions, type Faction } from './factions'
 import { dailyGoal, dailyPrize } from './reviews'
 import { canTrain, ink, owns, type Progress, type Save } from './session'
 
@@ -19,7 +19,8 @@ export function goalInfo(p:Progress, card=p.goal) {
   const remaining=reviewEstimate(cost-wallet,p.daily?.count??0)
   const level=ranks[training(card,p.levels)+1]
   const name=cards[card].name+' '+level
-  const text=remaining?remaining+' more review'+(remaining>1?'s':'')+' today':
+  const text=remaining>dailyGoal?'Up to '+remaining+' more reviews':
+    remaining?remaining+' more review'+(remaining>1?'s':'')+' today':
     canTrain(p.battle)?'Ready to upgrade':'Ready after battle'
   return {card,cost,wallet,name,text,level,remaining,bonus:remaining<cost-wallet}
 }
@@ -61,7 +62,11 @@ export function partnerTip(p:Save,card:Card,deck=p.battle.deck) {
     const other=a===card?b:a
     return {other,text,score:deck.includes(other)?2:owns(p,other)?1:0}
   })
-  return options.sort((a,b)=>b.score-a.score)[0]
+  const best=options.sort((a,b)=>b.score-a.score)[0]
+  const faction=factionOf[card]
+  const teammate=deck.find(c=>c!==card && faction!=='neutral' && factionOf[c]===faction)
+  if (teammate && (!best || best.score<2)) return {other:teammate,text:factions[faction].effect,score:2}
+  return best
 }
 
 export interface Plan {
