@@ -32,7 +32,7 @@ export function combos(field:Field,orders:Move[],side:Side) {
   return new Set(orders.filter(m=>linked(m.card,field,orders,side)).map(m=>factionOf[m.card]))
 }
 
-type Log = { notes:string[]; mark:(p:Piece)=>void }
+type Log = Pick<import('./effects').Effects,'notes'|'mark'|'cue'|'change'>
 export function applyCombos(field:Field,side:Side,active:Set<Faction>,turn:number,fx:Log) {
   if (!active.size) return
   const tag=side==='you'?'Your ':'Rival '
@@ -43,6 +43,7 @@ export function applyCombos(field:Field,side:Side,active:Set<Faction>,turn:numbe
     const q=foes.find(p=>!p.frozen)
     if (q) {
       q.frozen=true
+      fx.cue('frost',q)
       fx.mark(q)
       fx.notes.push(tag+'Frostpeak freezes '+coordinate(q))
     }
@@ -51,6 +52,7 @@ export function applyCombos(field:Field,side:Side,active:Set<Faction>,turn:numbe
     const q=foes[0]
     if (q.status!=='poison') {
       q.status='poison'
+      fx.cue('poison',q)
       fx.mark(q)
       fx.notes.push(tag+'Reedkin poison '+coordinate(q))
     } else {
@@ -73,8 +75,8 @@ export function applyCombos(field:Field,side:Side,active:Set<Faction>,turn:numbe
     if (!active.has(id)) continue
     const group=allies.filter(p=>factionOf[p.card]===id)
     for (const p of group) {
-      if (id==='gear') p.power++
-      else p.swift=true
+      if (id==='gear') fx.change(p,1,'gear')
+      else { p.swift=true; fx.cue('wind',p) }
       fx.mark(p)
     }
     if (group.length) fx.notes.push(tag+factions[id].name+(id==='gear'?' +1 HP':' +1 move'))

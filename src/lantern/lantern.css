@@ -238,7 +238,7 @@
 .lp-deck .lp-primary { background:var(--gold); color:#392c17 }
 /* Initiative, spell targets and the challenge trail */
 .lp-initiative,.lp-scrub,.lp-filters { display:flex; align-items:center; justify-content:space-between; gap:5px }
-.lp-token { transition:top .4s ease-in-out,left .4s ease-in-out }
+.lp-token.is-order { transition:top .25s ease-out,left .25s ease-out }
 .lp-token .lp-mark { position:absolute; top:-5px; left:-7px; padding:2px 4px; font:bold 11px/1 system-ui; color:#fff; background:#3d3560; border:1px solid #dcb3fd; border-radius:6px }
 .lp-hand .lp-card.lp-spell { background:linear-gradient(155deg,#fff1ea,#cbc1e6); border-color:#a49ac9 }
 .lp-spell .lp-portrait { background:linear-gradient(150deg,#2d445d,#837ca7); border-radius:7px }

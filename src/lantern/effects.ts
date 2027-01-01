@@ -1,6 +1,6 @@
 import {
   baseHealth, cards, coordinate, direction, home, isBuilding, isSpell, lanes, other,
-  rivalLevels, sameTile, type Battle, type Card, type Field, type Move, type Piece, type Side, type Tile,
+  rivalLevels, sameTile, type Battle, type Card, type Cue, type CueKind, type Point, type Field, type Move, type Piece, type Side, type Tile,
 } from './field'
 
 import { applyCombos, type Faction } from './factions'
@@ -11,7 +11,16 @@ const weakest = (a: Piece,b: Piece) => a.power-b.power || a.lane-b.lane
 
 export function effects() {
   const notes: string[] = [], hits: Tile[] = []
-  return {notes,hits,mark(p: Tile) { hits.push({row:p.row,lane:p.lane}) }}
+  const cues: Cue[] = []
+  const point = ({id,lane,row}:Point) => ({id,lane,row})
+  function cue(kind:CueKind, p:Point, amount=0, source?:Point) {
+    cues.push({kind,at:point(p),amount,from:source && point(source)})
+  }
+  function change(p:Piece, amount:number, kind:CueKind, source?:Piece) {
+    p.power+=amount
+    cue(kind,p,amount,source)
+  }
+  return {notes,hits,cues,cue,change,mark(p: Tile) { hits.push({row:p.row,lane:p.lane}) }}
 }
 export type Effects = ReturnType<typeof effects>
 
@@ -21,9 +30,10 @@ export function defeated(field: Field, fx: Effects) {
     const bursts=field.pieces.filter(p=>p.card==='beetle' && p.power<=0)
     field.pieces=field.pieces.filter(p=>p.power>0)
     for (const p of bursts) {
+      fx.cue('burst',p)
       fx.notes.push('Burst at '+coordinate(p))
       for (const q of field.pieces) if (q.side!==p.side && bordering(p,q)) {
-        q.power-=2
+        fx.change(q,-2,'hit',p)
         fx.mark(q)
       }
     }
@@ -34,7 +44,7 @@ export function cast(field: Field,b: Battle,moves: Move[],levels: Card[]) {
   const fx=effects()
   // Tick only marks carried into the round. Spells resolve before new arrivals.
   for (const p of field.pieces) if (p.status) {
-    p.power+=p.status==='growth'?1:-1
+    fx.change(p,p.status==='growth'?1:-1,p.status)
     fx.notes.push(coordinate(p)+(p.status==='growth'?' grows +1':' poison −1'))
     fx.mark(p)
   }
@@ -44,10 +54,10 @@ export function cast(field: Field,b: Battle,moves: Move[],levels: Card[]) {
       if (!victim) continue
       const power=baseHealth(m.card,training)
       if (m.card==='spring') {
-        victim.power+=power
+        fx.change(victim,power,'growth')
         victim.status='growth'
       } else {
-        victim.power-=power
+        fx.change(victim,-power,m.card==='flurry'?'frost':'hit')
         if (m.card==='flurry') victim.frozen=true
       }
       fx.mark(victim)
@@ -90,7 +100,7 @@ export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses:
       if (!q) continue
       const row=q.row+direction(p.side)
       const blocked=row<0 || row>3 || field.pieces.some(t=>t.row===row && t.lane===q.lane)
-      if (blocked) q.power-=2
+      if (blocked) fx.change(q,-2,'hit',p)
       else q.row=row
       fx.mark(q)
       fx.notes.push('Yak '+(blocked?'hits −2 at ':'pushes to ')+coordinate(q))
@@ -108,10 +118,11 @@ export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses:
       .sort((a,b)=>Math.abs(a.row-p.row)-Math.abs(b.row-p.row))[0]
     if (p.card==='wolf') {
       const pack=friends.filter(q=>bordering(p,q)).length
-      if (pack) { p.power+=pack; fx.notes.push('Wolf +'+pack) }
+      if (pack) { fx.change(p,pack,'heal'); fx.notes.push('Wolf +'+pack) }
     }
     if (p.card==='deer') for (const q of friends.filter(q=>!isBuilding(q.card) && bordering(p,q))) {
       q.status='growth'
+      fx.cue('growth',q,0,p)
       fx.notes.push('Growth at '+coordinate(q))
       fx.mark(q)
     }
@@ -119,7 +130,7 @@ export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses:
       const q=friends.filter(q=>!isBuilding(q.card)).sort(weakest)[0]
       if (q) {
         if (q.status==='poison') delete q.status
-        q.power+=2
+        fx.change(q,2,'heal',p)
         fx.notes.push('Monk heals '+coordinate(q)+' +2')
         fx.mark(q)
       }
@@ -127,6 +138,7 @@ export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses:
     if (courier && (p.card==='viper' || p.card==='owl')) {
       if (p.card==='viper') courier.status='poison'
       else courier.frozen=true
+      fx.cue(p.card==='viper'?'poison':'frost',courier,0,p)
       fx.mark(courier)
       fx.notes.push((p.card==='viper'?'Poison at ':'Frost at ')+coordinate(courier))
     }
@@ -144,7 +156,7 @@ export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses:
     })
     if (targets.length) {
       const n=p.card==='quail'?1:2
-      for (const q of targets) { q.power-=n; fx.mark(q) }
+      for (const q of targets) { fx.change(q,-n,'hit',p); fx.mark(q) }
       fx.notes.push(cards[p.card].name+' −'+n+' at '+targets.map(coordinate).join(', '))
     }
   }
@@ -152,7 +164,7 @@ export function arrivals(field: Field, incoming: Piece[], turn: number, bonuses:
   // Resolve combinations independent of the order the player tapped the cards.
   for (const p of fresh.filter(p=>p.card==='gecko')) {
     for (const q of field.pieces.filter(q=>q.side!==p.side && (q.status==='poison' || q.frozen))) {
-      q.power-=2
+      fx.change(q,-2,'hit',p)
       fx.mark(q)
       fx.notes.push('Gecko −2 at '+coordinate(q))
     }
@@ -170,7 +182,7 @@ export function fire(field: Field, turn: number, first: Side) {
     }
     if (p.card==='shrine') {
       const friend=field.pieces.filter(q=>q.side===p.side && q.row===p.row && !isBuilding(q.card)).sort(weakest)[0]
-      if (friend) { friend.power++; fx.mark(friend); fx.notes.push('Shrine +1 at '+coordinate(friend)) }
+      if (friend) { fx.change(friend,1,'heal',p); fx.mark(friend); fx.notes.push('Shrine +1 at '+coordinate(friend)) }
     }
     if (p.card!=='tower' && p.card!=='mortar') continue
     const dist = (q: Piece) => Math.abs(q.row-p.row)
@@ -182,7 +194,7 @@ export function fire(field: Field, turn: number, first: Side) {
         .sort((a,b)=>priority(a)-priority(b))[0]
       : enemies.filter(q=>q.row===p.row+2*direction(p.side)).sort((a,b)=>b.power-a.power || a.lane-b.lane)[0]
     if (target) {
-      target.power-=tower?1:2
+      fx.change(target,tower?-1:-2,'hit',p)
       fx.mark(target)
       fx.notes.push((tower?'Tower −1':'Mortar −2')+' at '+coordinate(target))
     }

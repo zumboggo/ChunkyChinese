@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { nextPrice, roster, type Frame, type Move } from './battle'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { nextPrice, roster, type Field, type Frame, type Move } from './battle'
 import { Board } from './Board'
 import { factionIds, factionRule, factions } from './factions'
 import { Crest, Emblem, Icon } from './Emblem'
@@ -10,10 +10,12 @@ import { dailyGoal, dailyPrize } from './reviews'
 import { Review } from './Review'
 import type { GameProps } from './study'
 import type { Attempt } from './reviews'
+import { makeBeat } from './replay'
+import { useFeedback } from './feedback'
 import './lantern.css'
 
 type Page = 'battle' | 'trail' | 'deck' | 'packs' | 'rules'
-interface Replay { frames: Frame[]; next: Progress }
+interface Replay { frames: Frame[]; next: Progress; start:Field; index:number }
 
 export default function Game(props: GameProps) {
   const { store } = props
@@ -21,6 +23,9 @@ export default function Game(props: GameProps) {
   const [progress, setProgress] = useState<Progress>()
   const [page, setPage] = useState<Page>('battle')
   const [replay, setReplay] = useState<Replay>()
+  const beat=useMemo(()=>replay && makeBeat(replay.frames[replay.index-1]??replay.start,
+    replay.frames[replay.index],replay.index),[replay])
+  const {prefs,toggle,unlock,canPlay,canVibrate}=useFeedback(beat)
   const [queue, setQueue] = useState<Attempt[]>([])
   const [last, setLast] = useState<Attempt>()
   const [error, setError] = useState('')
@@ -54,16 +59,22 @@ export default function Game(props: GameProps) {
     setReplay(undefined)
   }
   useEffect(() => {
-    if (!replay) return
+    if (!replay || !beat) return
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+    const stop=()=>{
+      setProgress(p=>p && p.version>replay.next.version?p:replay.next)
+      setReplay(undefined)
+    }
     const timer = window.setTimeout(() => {
-      if (replay.frames.length > 1) setReplay({ ...replay, frames: replay.frames.slice(1) })
-      else {
-        setProgress(p=>p && p.version>replay.next.version?p:replay.next)
-        setReplay(undefined)
-      }
-    }, 720)
-    return () => window.clearTimeout(timer)
-  }, [replay])
+      if (replay.index+1<replay.frames.length) setReplay({...replay,index:replay.index+1})
+      else stop()
+    }, beat.duration)
+    reduced.addEventListener('change',stop)
+    return () => {
+      window.clearTimeout(timer)
+      reduced.removeEventListener('change',stop)
+    }
+  }, [replay,beat])
 
   async function act(action?: Action) {
     if (locked.current || !progress || replay) return
@@ -76,12 +87,13 @@ export default function Game(props: GameProps) {
         setQueue(batch)
         if (!batch.length) setError('Caught up for now. Your board and lights are saved. Return when more cards are due.')
       } else {
+        if(action.type==='play' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) unlock()
         const { progress: next, frames } = await store({ version: progress.version, action })
         if (!['play','rematch','challenge','loadTeam','swap'].includes(action.type)) {
           setDraft(d=>d?.version===progress.version?{...d,version:next.version}:undefined)
         }
         if (frames.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          setReplay({ frames, next })
+          setReplay({ frames,next,index:0,start:progress.battle })
         } else setProgress(next)
       }
     } catch (e) {
@@ -149,7 +161,7 @@ export default function Game(props: GameProps) {
             void act({type:progress.battle.turn===1?'challenge':'rematch',rival})
             navigate('battle')
           }}/>
-        : page === 'battle' ? <Board key={progress.version} progress={progress} frame={replay?.frames[0]}
+        : page === 'battle' ? <Board key={progress.version} progress={progress} beat={beat} steps={replay?.frames.length}
           busy={busy} hotkeys={props.hotkeys} orders={orders} stage={moves=>setDraft({version:progress.version,orders:moves})}
           play={() => void act({ type:'play', orders })}
           trail={()=>navigate('trail')} discard={card=>void act({type:'discard',card,orders})}
@@ -159,6 +171,16 @@ export default function Game(props: GameProps) {
         : <section className="lp-rules">
           <h2>Race to the gate</h2>
           <p>The losing village carries the mayor up the mountain. The mayor is a goose. He can fly.</p>
+          <section className="lp-feedback" aria-label="Battle feedback">
+            <h3>Battle effects</h3>
+            <div>
+              <button type="button" role="switch" aria-label="Battle sounds" aria-checked={prefs.sound && canPlay}
+                disabled={!canPlay} onClick={()=>toggle('sound')}>Sound <b>{canPlay?(prefs.sound?'On':'Off'):'Unavailable'}</b></button>
+              <button type="button" role="switch" aria-label="Battle vibration" aria-checked={prefs.vibration && canVibrate}
+                disabled={!canVibrate} onClick={()=>toggle('vibration')}>Vibration <b>{canVibrate?(prefs.vibration?'On':'Off'):'Unavailable'}</b></button>
+            </div>
+            <p>Saved on this device. Previews stay silent. Your device’s reduced motion setting skips replays.</p>
+          </section>
           <h3>Earn a turn</h3>
           <p>Every review earns a light and one Ink. Three lights become a turn. Even Again counts. Your 12th in-game review each day earns 6 extra Ink. All ratings count equally.</p>
           <h3>Recruit and train</h3>

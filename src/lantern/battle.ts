@@ -18,12 +18,15 @@ export function targetFor(p: Piece, pieces: Piece[]) {
 }
 
 function advancePiece(p: Piece, lane: number, row: number, fx: Effects) {
-  if ((p.row<2)!==(row<2)) {
+  const from={id:p.id,row:p.row,lane:p.lane}
+  const crossing=(p.row<2)!==(row<2)
+  if (crossing) {
     p.power+=2
     fx.notes.push(lanes[lane]+' crosses +2')
   }
   p.lane=lane
   p.row=row
+  fx.cue('step',p,crossing?2:0,from)
 }
 
 function march(field: Field,p: Piece,fx: Effects) {
@@ -33,10 +36,13 @@ function march(field: Field,p: Piece,fx: Effects) {
     if (target) {
       const flank=target.row===p.row
       const start=coordinate(p), end=coordinate(target)
+      const defending=target.power
       if (p.card==='boar' && isBuilding(target.card)) target.power=Math.max(0,target.power-3)
       const damage=Math.min(p.power,target.power)
       p.power-=damage
       target.power-=damage
+      fx.cue('strike',target,target.power-defending,p)
+      if (damage) fx.cue('hit',p,-damage)
       fx.mark(target)
       fx.notes.push((flank?'Flank ':'Clash ')+start+' → '+end)
       // A destroyed Beetle bursts before the victor occupies its square.
@@ -49,6 +55,7 @@ function march(field: Field,p: Piece,fx: Effects) {
     if (row<0 || row>3) {
       const gate=other(p.side)
       fx.notes.push((gate==='you'?'Your':'Rival')+' gate −'+p.power)
+      fx.cue('gate',p,-Math.min(p.power,field[gate]))
       field[gate]=Math.max(0,field[gate]-p.power)
       field.pieces=field.pieces.filter(q=>q!==p)
       return
@@ -62,6 +69,7 @@ export function resolve(b: Battle, moves: Move[], levels: Card[]): Frame[] {
   const frames: Frame[]=[]
   const snap=(label: string,fx?: Effects,moving?: Side)=>{
     frames.push({...field,pieces:field.pieces.map(p=>({...p})),label,
+      ...(fx?.cues.length?{cues:fx.cues}:{}),
       ...(fx?.hits.length?{hits:fx.hits}:{}),...(moving?{moving}:{})})
   }
   const first=b.first??'you'

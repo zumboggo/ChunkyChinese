@@ -82,7 +82,13 @@ export interface Battle extends Field {
 }
 export const opponent = (b: Battle) => rivals[b.rivalId ?? 'wharf']
 export const rivalLevels = (b: Battle): Card[] => Array.from({length:opponent(b).training},()=>b.enemyDeck).flat()
-export type Frame = Field & { label: string; hits?: Tile[]; moving?: Side }
+// Transient effects belong to a replay frame only. Capture the coordinates
+// when an action happens, before the attacker advances or the victim vanishes.
+export type Point = Tile & { id:string }
+export type CueKind = 'step' | 'strike' | 'hit' | 'burst' | 'gate' | 'heal' |
+  'frost' | 'poison' | 'growth' | 'gear' | 'wind'
+export type Cue = { kind:CueKind; at:Point; amount:number; from?:Point }
+export type Frame = Field & { label: string; hits?: Tile[]; moving?: Side; cues?: Cue[] }
 export const home = (side: Side) => side === 'you' ? 0 : 3
 export const lit = (turn: number) => (turn - 1) % lanes.length
 export const direction = (s: Side) => s==='you'?1:-1
